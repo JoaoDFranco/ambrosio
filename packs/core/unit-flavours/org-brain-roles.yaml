@@ -1,0 +1,24 @@
+key: core/org-brain-roles
+kind: org-role-catalogue
+roles:
+  - key: position
+    orgRole: position
+    description: >-
+      The frontmatter field that states where a unit sits in the organisation: the scope or
+      team it belongs to and the level of detail it covers.
+  - key: taxonomy
+    orgRole: taxonomy
+    description: >-
+      The frontmatter field that lists the controlled topic terms a unit is filed under, so
+      readers and retrieval use the same vocabulary.
+  - key: routing-index
+    orgRole: routing-index
+    description: >-
+      The frontmatter field that tells a reader which other units to open next for a given
+      question, in the order they help.
+  - key: gateway
+    orgRole: gateway
+    description: >-
+      The short entry summary placed at the top of a scope so a reader can decide in a few
+      lines whether to read further. Keep it within the token limit.
+    maxTokens: 120

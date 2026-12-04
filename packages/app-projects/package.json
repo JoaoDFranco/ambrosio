@@ -1,0 +1,22 @@
+{
+  "name": "@ambrosio/app-projects",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-projects",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/book-compiler": "workspace:*",
+    "@ambrosio/domain-projects": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  }
+}

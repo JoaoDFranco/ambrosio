@@ -1,0 +1,650 @@
+{
+  "$id": "ambrosio.knowledge-reference@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "agents": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "appliesWhen": {
+          "additionalProperties": false,
+          "properties": {
+            "flavours": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "labels": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "languages": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "paths": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repos": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "body": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z0-9-]+/ref/[a-z0-9-]+@r[1-9][0-9]*$",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "const": "exemplar",
+              "type": "string"
+            },
+            {
+              "const": "convention",
+              "type": "string"
+            },
+            {
+              "const": "pitfall",
+              "type": "string"
+            },
+            {
+              "const": "check",
+              "type": "string"
+            },
+            {
+              "const": "source",
+              "type": "string"
+            },
+            {
+              "const": "note",
+              "type": "string"
+            },
+            {
+              "const": "counter_example",
+              "type": "string"
+            }
+          ]
+        },
+        "lastVerifiedSha": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "layer": {
+          "const": "public",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "const": "human",
+              "type": "string"
+            },
+            {
+              "const": "machine",
+              "type": "string"
+            },
+            {
+              "const": "mixed",
+              "type": "string"
+            }
+          ]
+        },
+        "pointers": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "pr",
+                    "type": "string"
+                  },
+                  "mergedSha": {
+                    "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "code",
+                    "type": "string"
+                  },
+                  "path": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "repo": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sha": {
+                    "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                    "type": "string"
+                  },
+                  "symbol": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "repo",
+                  "path",
+                  "sha"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "ku",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "pattern": "^[a-z0-9][a-z0-9._-]*@r[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "thread",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "const": "my_note",
+                  "type": "string"
+                },
+                {
+                  "const": "review_comment",
+                  "type": "string"
+                },
+                {
+                  "const": "verdict",
+                  "type": "string"
+                },
+                {
+                  "const": "run_outcome",
+                  "type": "string"
+                },
+                {
+                  "const": "import",
+                  "type": "string"
+                },
+                {
+                  "const": "manual",
+                  "type": "string"
+                }
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "review": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "candidate",
+              "type": "string"
+            },
+            {
+              "const": "active",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            },
+            {
+              "const": "retired",
+              "type": "string"
+            }
+          ]
+        },
+        "usage": {
+          "additionalProperties": false,
+          "properties": {
+            "cited": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "injected": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "lastCitedRun": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "injected",
+            "cited"
+          ],
+          "type": "object"
+        },
+        "weight": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "key",
+        "agents",
+        "kind",
+        "body",
+        "pointers",
+        "appliesWhen",
+        "origin",
+        "status",
+        "weight",
+        "usage",
+        "layer",
+        "source"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "agents": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "appliesWhen": {
+          "additionalProperties": false,
+          "properties": {
+            "flavours": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "labels": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "languages": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "paths": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repos": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "body": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z0-9-]+/ref/[a-z0-9-]+@r[1-9][0-9]*$",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "const": "exemplar",
+              "type": "string"
+            },
+            {
+              "const": "convention",
+              "type": "string"
+            },
+            {
+              "const": "pitfall",
+              "type": "string"
+            },
+            {
+              "const": "check",
+              "type": "string"
+            },
+            {
+              "const": "source",
+              "type": "string"
+            },
+            {
+              "const": "note",
+              "type": "string"
+            },
+            {
+              "const": "counter_example",
+              "type": "string"
+            }
+          ]
+        },
+        "lastVerifiedSha": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "const": "team",
+              "type": "string"
+            },
+            {
+              "const": "personal",
+              "type": "string"
+            }
+          ]
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "const": "human",
+              "type": "string"
+            },
+            {
+              "const": "machine",
+              "type": "string"
+            },
+            {
+              "const": "mixed",
+              "type": "string"
+            }
+          ]
+        },
+        "pointers": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "pr",
+                    "type": "string"
+                  },
+                  "mergedSha": {
+                    "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "code",
+                    "type": "string"
+                  },
+                  "path": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "repo": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "sha": {
+                    "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                    "type": "string"
+                  },
+                  "symbol": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "repo",
+                  "path",
+                  "sha"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "ku",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "pattern": "^[a-z0-9][a-z0-9._-]*@r[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "thread",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ref"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "const": "my_note",
+                  "type": "string"
+                },
+                {
+                  "const": "review_comment",
+                  "type": "string"
+                },
+                {
+                  "const": "verdict",
+                  "type": "string"
+                },
+                {
+                  "const": "merged_code",
+                  "type": "string"
+                },
+                {
+                  "const": "run_outcome",
+                  "type": "string"
+                },
+                {
+                  "const": "import",
+                  "type": "string"
+                },
+                {
+                  "const": "manual",
+                  "type": "string"
+                }
+              ]
+            },
+            "note": {
+              "type": "string"
+            },
+            "review": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "candidate",
+              "type": "string"
+            },
+            {
+              "const": "active",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            },
+            {
+              "const": "retired",
+              "type": "string"
+            }
+          ]
+        },
+        "usage": {
+          "additionalProperties": false,
+          "properties": {
+            "cited": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "injected": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "lastCitedRun": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "injected",
+            "cited"
+          ],
+          "type": "object"
+        },
+        "weight": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "key",
+        "agents",
+        "kind",
+        "body",
+        "pointers",
+        "appliesWhen",
+        "origin",
+        "status",
+        "weight",
+        "usage",
+        "layer",
+        "source"
+      ],
+      "type": "object"
+    }
+  ]
+}

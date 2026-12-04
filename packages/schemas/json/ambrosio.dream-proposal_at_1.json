@@ -1,0 +1,100 @@
+{
+  "$id": "ambrosio.dream-proposal@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "diff": {
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "op": {
+      "anyOf": [
+        {
+          "const": "ADD",
+          "type": "string"
+        },
+        {
+          "const": "UPDATE",
+          "type": "string"
+        },
+        {
+          "const": "NOOP",
+          "type": "string"
+        },
+        {
+          "const": "DEPRECATE",
+          "type": "string"
+        },
+        {
+          "const": "LINK",
+          "type": "string"
+        },
+        {
+          "const": "MERGE",
+          "type": "string"
+        },
+        {
+          "const": "SPLIT",
+          "type": "string"
+        },
+        {
+          "const": "MOVE",
+          "type": "string"
+        }
+      ]
+    },
+    "riskClass": {
+      "anyOf": [
+        {
+          "const": "A",
+          "type": "string"
+        },
+        {
+          "const": "B",
+          "type": "string"
+        },
+        {
+          "const": "C",
+          "type": "string"
+        },
+        {
+          "const": "D",
+          "type": "string"
+        }
+      ]
+    },
+    "units": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "op",
+    "riskClass",
+    "units",
+    "evidence",
+    "confidence"
+  ],
+  "type": "object"
+}

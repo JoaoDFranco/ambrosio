@@ -1,0 +1,22 @@
+[
+  {
+    "id": "64b000000000000000000009",
+    "name": "New work",
+    "desc": "Details here.\n\n<!-- ambrosio:idem:idem-1 -->",
+    "idList": "list-todo",
+    "idBoard": "5f0a1b2c3d4e5f6a7b8c9d0e",
+    "labels": [
+      {
+        "id": "label-ambrosio",
+        "name": "ambrosio"
+      }
+    ],
+    "dateLastActivity": "2026-01-15T12:00:00.000Z",
+    "shortLink": "kL7mN9pQ",
+    "shortUrl": "https://trello.com/c/kL7mN9pQ",
+    "url": "https://trello.com/c/kL7mN9pQ/9-card",
+    "pos": 5000,
+    "checklists": [],
+    "members": []
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "schema": "ambrosio.ticket/spike@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567899",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/spike",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Spike",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "[Spike] Maybe do loading",
+  "sections": {
+    "goal": "Decide how Ticket Studio loads exemplar JSON from packs.",
+    "background": "Ticket Studio needs few-shot guidance without bundling large prompts.",
+    "investigation_areas": ["Pack discovery order", "Path resolution relative to manifest"],
+    "deliverables": ["Broken-out tickets only"],
+    "acceptance_criteria": [
+      {
+        "id": "ac1",
+        "text": "Recommendation lists risks and a fallback path."
+      }
+    ],
+    "references": ["https://example.com/docs/packs"],
+    "timebox": "2 days"
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal",
+  "antiExample": true,
+  "violatedRule": "deliverables-include-written-summary"
+}

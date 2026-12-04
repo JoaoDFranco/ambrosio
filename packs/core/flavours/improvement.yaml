@@ -1,0 +1,56 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/improvement
+  version: 1.0.0
+  description: Improvement proposal with benefit, effort, and risks.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: problem
+      heading: Problem
+      required: true
+      format: paragraph
+    - key: proposal
+      heading: Proposal
+      required: true
+      format: paragraph
+    - key: benefit
+      heading: Benefit
+      required: true
+      format: paragraph
+    - key: effort
+      heading: Effort
+      required: true
+      format: short
+    - key: risks
+      heading: Risks
+      required: false
+      format: bullets
+  rules:
+    - title-is-imperative
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/improvement-01.json
+      - exemplars/improvement-02.json
+    antiExamples:
+      - exemplars/improvement-anti-01.json
+  workflow: feature-task

@@ -1,0 +1,31 @@
+{
+  "schema": "ambrosio.ticket/cleanup@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567892",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/cleanup",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Drop unused exemplar paths from manifests",
+  "sections": {
+    "inventory_with_reference_checks": ["Legacy spike/base-ticket references in samples"],
+    "what_must_be_preserved": ["Investigation extends core/spike"],
+    "removal_steps": ["Delete obsolete sample keys from docs"],
+    "verification": ["grep shows no base-ticket extends in core flavours"]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal"
+}

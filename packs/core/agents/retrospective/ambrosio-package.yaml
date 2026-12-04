@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: retrospective
+version: 0.1.0
+description: Summarizes a finished work item into retro.json with deviations, knowledge gaps, open
+  proposals, study items and follow-up ticket drafts. Use read-only in ask mode when the item is
+  Done or Abandoned; human reflections stay on the human track.
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - decision
+      - pitfall
+      - business-rule
+      - finding
+    scope: from-work-outcome-bundle
+    maxTokens: 14000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.work-outcome-bundle@1
+  outputs:
+    - path: retro.json
+      schema: ambrosio.retrospective-report@1
+  budgets:
+    maxTurns: 35
+    timeoutSec: 1200
+  evals: evals/

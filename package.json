@@ -1,0 +1,56 @@
+{
+  "name": "ambrosio",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoaoDFranco/ambrosio.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ambrosio/server dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "node scripts/run-workspace.mjs typecheck && tsc --noEmit && tsc --noEmit -p db/migrations/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsbuildinfo/db-migrations.tsbuildinfo",
+    "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --project packages --project apps --project apps-web --project apps-vscode-ext --project root-scripts --project packs-core --project db-migrations",
+    "test:db": "node --env-file=.env node_modules/vitest/vitest.mjs run --project db-migrations --project packages db/migrations packages/adapters/src/postgres",
+    "lint": "node scripts/run-workspace.mjs lint && eslint . --ignore-pattern 'packages/**' --ignore-pattern 'apps/**'",
+    "check:affected": "node scripts/check-affected.mjs",
+    "format": "prettier --write .",
+    "depcruise": "depcruise --config .dependency-cruiser.cjs packages apps",
+    "check:identifiers": "node scripts/check-identifiers.mjs",
+    "check:migrations": "node scripts/lint-migrations.mjs",
+    "check:qualified-sql": "node scripts/check-qualified-sql.mjs",
+    "check:stubs": "node scripts/check-no-stubs.mjs",
+    "check:references": "node scripts/check-references.mjs",
+    "check:spdx": "node scripts/check-spdx-headers.mjs",
+    "check:zero-jira-core": "node scripts/check-zero-jira-core.mjs",
+    "check:oss-licenses": "node scripts/check-oss-licenses.mjs",
+    "schemas:export": "tsx packages/schemas/scripts/export-json-schemas.ts",
+    "test:e2e": "pnpm --filter @ambrosio/web e2e",
+    "check:barrels": "python3 tools/barrels.py --root . --check",
+    "test:tools": "python3 -m unittest discover -s tools -p 'test_*.py'",
+    "check:graph": "node scripts/verify-v2-monorepo-graph.mjs",
+    "sbom": "node scripts/generate-sbom.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.2.0",
+    "dependency-cruiser": "^16.10.0",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.2.0",
+    "prettier": "^3.5.3",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.4",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.33.0",
+    "vitest": "^3.2.0"
+  }
+}

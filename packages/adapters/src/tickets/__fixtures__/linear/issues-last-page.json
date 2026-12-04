@@ -1,0 +1,49 @@
+{
+  "data": {
+    "issues": {
+      "nodes": [
+        {
+          "id": "6f1c0000-0000-4000-8000-000000000012",
+          "identifier": "ENG-12",
+          "title": "Add login page",
+          "description": "## Goal\n\nUsers can sign in.",
+          "url": "https://linear.app/example-org/issue/ENG-12",
+          "updatedAt": "2026-01-15T11:00:00.000Z",
+          "state": {
+            "id": "state-started-in-progress",
+            "name": "In Progress",
+            "type": "started"
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "ambrosio"
+              }
+            ]
+          },
+          "assignee": {
+            "name": "Ada Example"
+          },
+          "parent": {
+            "identifier": "ENG-10"
+          },
+          "cycle": {
+            "id": "cycle-7",
+            "name": "Cycle 7",
+            "number": 7,
+            "isActive": true,
+            "isFuture": false
+          },
+          "team": {
+            "id": "team-eng-id",
+            "key": "ENG"
+          }
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": null
+      }
+    }
+  }
+}

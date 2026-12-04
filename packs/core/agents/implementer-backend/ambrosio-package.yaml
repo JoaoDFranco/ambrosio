@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: implementer-backend
+version: 0.1.0
+description: Implements an approved plan step with strict TDD in the run worktree for JVM and Python
+  stacks. Use in agent mode after plan approval; writes code and changes.md only inside policy
+  bounds.
+license: Apache-2.0
+category: Implementer
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: fast-coder
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - code-map
+      - pitfall
+      - business-rule
+      - finding
+    scope: from-approved-plan
+    maxTokens: 20000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+        - git status
+        - git add
+        - git commit
+        - pnpm
+        - npm
+        - node
+        - python
+        - python3
+        - make
+        - java
+        - mvn
+        - gradle
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.implementation-plan@1
+  outputs:
+    - path: changes.md
+      schema: ambrosio.agent-changes@1
+  budgets:
+    maxTurns: 80
+    timeoutSec: 5400
+  evals: evals/

@@ -1,0 +1,58 @@
+{
+  "data": {
+    "teams": {
+      "nodes": [
+        {
+          "id": "team-eng-id",
+          "key": "ENG",
+          "states": {
+            "nodes": [
+              {
+                "id": "state-backlog",
+                "name": "Backlog",
+                "type": "backlog"
+              },
+              {
+                "id": "state-todo",
+                "name": "Todo",
+                "type": "unstarted"
+              },
+              {
+                "id": "state-progress",
+                "name": "In Progress",
+                "type": "started"
+              },
+              {
+                "id": "state-review",
+                "name": "In Review",
+                "type": "started"
+              },
+              {
+                "id": "state-done",
+                "name": "Done",
+                "type": "completed"
+              },
+              {
+                "id": "state-canceled",
+                "name": "Canceled",
+                "type": "canceled"
+              }
+            ]
+          },
+          "labels": {
+            "nodes": [
+              {
+                "id": "label-ambrosio",
+                "name": "ambrosio"
+              },
+              {
+                "id": "label-web",
+                "name": "web"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

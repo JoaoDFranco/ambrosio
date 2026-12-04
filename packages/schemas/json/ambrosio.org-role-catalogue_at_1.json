@@ -1,0 +1,71 @@
+{
+  "$id": "ambrosio.org-role-catalogue@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "type": "string"
+    },
+    "kind": {
+      "const": "org-role-catalogue",
+      "type": "string"
+    },
+    "roles": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "key": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxTokens": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "orgRole": {
+            "anyOf": [
+              {
+                "const": "position",
+                "type": "string"
+              },
+              {
+                "const": "taxonomy",
+                "type": "string"
+              },
+              {
+                "const": "routing-index",
+                "type": "string"
+              },
+              {
+                "const": "gateway",
+                "type": "string"
+              },
+              {
+                "const": "unit",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "orgRole",
+          "description"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "key",
+    "kind",
+    "roles"
+  ],
+  "type": "object"
+}

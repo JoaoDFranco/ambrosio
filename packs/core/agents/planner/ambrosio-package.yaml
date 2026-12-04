@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: planner
+version: 0.1.0
+description: Turns cited research into plan.json and plan.md with a PR stack, tests, and
+  verification commands. Use read-only in plan mode after research.md exists and before any
+  implementer writes.
+license: Apache-2.0
+category: Planner
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: planner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - decision
+      - pitfall
+      - business-rule
+      - code-map
+    scope: from-research-report
+    maxTokens: 16000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.research-report@1
+  outputs:
+    - path: plan.json
+      schema: ambrosio.implementation-plan@1
+    - path: plan.md
+      schema: ambrosio.implementation-plan-markdown@1
+  budgets:
+    maxTurns: 45
+    timeoutSec: 1800
+  evals: evals/

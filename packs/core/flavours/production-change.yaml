@@ -1,0 +1,80 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/production-change
+  version: 1.0.0
+  description: Production change with blast radius, rollback, and approval boundaries.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: change
+      heading: Change
+      required: true
+      format: paragraph
+    - key: blast_radius
+      heading: Blast radius
+      required: true
+      format: paragraph
+    - key: pre_checks
+      heading: Pre-checks
+      required: true
+      format: checklist
+    - key: dry_run
+      heading: Dry run
+      required: true
+      format: paragraph
+    - key: steps
+      heading: Steps
+      required: true
+      format: bullets
+    - key: rollback
+      heading: Rollback
+      required: true
+      format: paragraph
+    - key: approval_boundary
+      heading: Approval boundary
+      required: true
+      format: paragraph
+    - key: verification
+      heading: Verification
+      required: true
+      format: checklist
+    - id: featureFlagPlan
+      requiredWhen: changesUserVisibleBehaviour || touchesHotPath || changesDataSemantics
+      fields:
+        - flagName
+        - type
+        - scope
+        - default
+        - rolloutSteps
+        - cleanupTicket
+  rules:
+    - title-is-imperative
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/production-change-01.json
+      - exemplars/production-change-02.json
+    antiExamples:
+      - exemplars/production-change-anti-01.json
+  policyBundles:
+    - good-code
+    - feature-flags
+  workflow: production-change

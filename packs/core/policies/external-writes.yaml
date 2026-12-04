@@ -1,0 +1,70 @@
+# External write approval policy: single-use tokens bound to action, payload hash, and binding fields.
+
+policies:
+  externalWrites:
+    requireApproval: true
+
+approvals:
+  ttlMinutes: 15
+  binding:
+    payloadHash: required
+    singleUse: true
+  actions:
+    - ticket.issue.create
+    - ticket.issue.update
+    - ticket.issue.transition
+    - ticket.comment.create
+    - github.pr.create
+    - github.review.own
+    - github.review.colleague
+    - github.comment.blockers
+    - slack.post
+    - catalogue.propose
+    - files.write_outside
+    - ecosystem.apply
+    - export.confidential
+    - sql.execute
+    - intake.confirm
+    - plan.approve
+    - agent.trust
+    - privacy.purge
+    - knowledge.accept
+    - changeset.override_quality
+    - brain.promote
+    - package.activate
+    - shell.export
+    - collab.acl.update
+  destinationBinding:
+    description: Destination must match the approved preview at consume time.
+    actions:
+      slack.post: channel or destination identifier
+      ticket.issue.create: provider and container, as <provider>:<container>
+      ticket.issue.update: provider and external key, as <provider>:<external_key>
+      ticket.issue.transition: provider and external key, as <provider>:<external_key>
+      ticket.comment.create: provider and external key, as <provider>:<external_key>
+      privacy.purge: source id
+  headShaBinding:
+    description: Git head SHA must match the approved preview at consume time.
+    actions:
+      - github.review.own
+      - github.review.colleague
+  payloadHashBinding:
+    description: These actions carry their exactness inside the hashed payload, so a changed base revision or ground-truth reference fails the payload-hash check at consume time.
+    actions:
+      - knowledge.accept
+      - changeset.override_quality
+      - brain.promote
+
+github:
+  colleagueReview:
+    allowedEvents:
+      - COMMENT
+    forbiddenOutcomes:
+      - approve
+      - request-changes
+      - merge
+    description: Ambrosio never approves, requests changes on, or merges a pull request.
+
+unknownOutcome:
+  state: unknown
+  description: When an external system returns an unrecognized outcome, record unknown for human resolution; never blind retry.

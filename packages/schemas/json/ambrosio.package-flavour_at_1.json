@@ -1,0 +1,102 @@
+{
+  "$id": "ambrosio.package-flavour@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "ambrosio/v2",
+      "type": "string"
+    },
+    "basePackage": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+          "type": "string"
+        },
+        "versionRange": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "versionRange"
+      ],
+      "type": "object"
+    },
+    "key": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "type": "string"
+    },
+    "kind": {
+      "const": "PackageFlavour",
+      "type": "string"
+    },
+    "personaSkin": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "phrasing": {
+          "maxLength": 600,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "phrasing"
+      ],
+      "type": "object"
+    },
+    "promptOverlay": {
+      "maxLength": 4000,
+      "type": "string"
+    },
+    "strictness": {
+      "anyOf": [
+        {
+          "const": "lenient",
+          "type": "string"
+        },
+        {
+          "const": "standard",
+          "type": "string"
+        },
+        {
+          "const": "strict",
+          "type": "string"
+        }
+      ]
+    },
+    "tone": {
+      "anyOf": [
+        {
+          "const": "neutral",
+          "type": "string"
+        },
+        {
+          "const": "warm",
+          "type": "string"
+        },
+        {
+          "const": "direct",
+          "type": "string"
+        },
+        {
+          "const": "witty",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "key",
+    "basePackage"
+  ],
+  "type": "object"
+}

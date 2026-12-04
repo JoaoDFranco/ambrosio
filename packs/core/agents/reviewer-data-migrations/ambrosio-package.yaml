@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: reviewer-data-migrations
+version: 0.1.0
+description: Reviews schema changes, backfills, idempotency, and reversibility. Use read-only in ask
+  mode for diffs touching migrations or data backfills.
+license: Apache-2.0
+category: Reviewer
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: reviewer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics:
+    - rubrics/data-migrations.yaml
+  context:
+    knowledgeFlavours:
+      - pitfall
+      - check
+      - source
+    scope: from-diff
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-bundle@1
+  outputs:
+    - path: findings.json
+      schema: ambrosio.review-findings@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 900
+  evals: evals/

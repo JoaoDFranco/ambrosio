@@ -1,0 +1,69 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/investigation
+  version: 1.0.0
+  extends: core/spike
+  sectionsMode: replace
+  description: Operational investigation ticket with evidence, hypotheses, and next actions.
+spec:
+  target:
+    kind: Task
+    # A project overlay may map this flavour to the on-call issue type.
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+    prefix: ''
+    # Default chosen: no title prefix for this flavour when the standard is silent.
+  sections:
+    - key: context
+      heading: Context
+      required: true
+      format: paragraph
+    - key: symptoms_and_evidence
+      heading: Symptoms and evidence
+      required: true
+      format: bullets
+    - key: hypotheses
+      heading: Hypotheses
+      required: true
+      format: bullets
+    - key: steps_taken
+      heading: Steps taken
+      required: true
+      format: bullets
+    - key: findings
+      heading: Findings
+      required: true
+      format: paragraph
+    - key: next_actions
+      heading: Next actions
+      required: true
+      format: bullets
+    - key: customer_impact
+      heading: Customer impact
+      required: true
+      format: short
+  rules:
+    - title-is-imperative
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/investigation-01.json
+      - exemplars/investigation-02.json
+    antiExamples:
+      - exemplars/investigation-anti-01.json
+  workflow: investigation

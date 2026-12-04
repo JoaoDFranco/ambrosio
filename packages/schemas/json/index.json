@@ -1,0 +1,172 @@
+{
+  "schemas": [
+    {
+      "file": "ambrosio.agent-event_at_1.json",
+      "id": "ambrosio.agent-event@1"
+    },
+    {
+      "file": "ambrosio.agent-package-manifest_at_1.json",
+      "id": "ambrosio.agent-package-manifest@1"
+    },
+    {
+      "file": "ambrosio.agent-package-source-manifest_at_1.json",
+      "id": "ambrosio.agent-package-source-manifest@1"
+    },
+    {
+      "file": "ambrosio.agent-turn-request_at_1.json",
+      "id": "ambrosio.agent-turn-request@1"
+    },
+    {
+      "file": "ambrosio.blueprint-manifest_at_1.json",
+      "id": "ambrosio.blueprint-manifest@1"
+    },
+    {
+      "file": "ambrosio.colleague-review-brief_at_1.json",
+      "id": "ambrosio.colleague-review-brief@1"
+    },
+    {
+      "file": "ambrosio.colleague-review_at_1.json",
+      "id": "ambrosio.colleague-review@1"
+    },
+    {
+      "file": "ambrosio.context-manifest_at_1.json",
+      "id": "ambrosio.context-manifest@1"
+    },
+    {
+      "file": "ambrosio.dream-proposal_at_1.json",
+      "id": "ambrosio.dream-proposal@1"
+    },
+    {
+      "file": "ambrosio.dream-run-report_at_1.json",
+      "id": "ambrosio.dream-run-report@1"
+    },
+    {
+      "file": "ambrosio.ecosystem-manifest-entry_at_1.json",
+      "id": "ambrosio.ecosystem-manifest-entry@1"
+    },
+    {
+      "file": "ambrosio.event-envelope_at_1.json",
+      "id": "ambrosio.event-envelope@1"
+    },
+    {
+      "file": "ambrosio.explainer-document_at_1.json",
+      "id": "ambrosio.explainer-document@1"
+    },
+    {
+      "file": "ambrosio.home-config_at_1.json",
+      "id": "ambrosio.home-config@1"
+    },
+    {
+      "file": "ambrosio.intake-dossier_at_1.json",
+      "id": "ambrosio.intake-dossier@1"
+    },
+    {
+      "file": "ambrosio.knowledge-reference_at_1.json",
+      "id": "ambrosio.knowledge-reference@1"
+    },
+    {
+      "file": "ambrosio.knowledge-unit_at_1.json",
+      "id": "ambrosio.knowledge-unit@1"
+    },
+    {
+      "file": "ambrosio.model-profiles_at_1.json",
+      "id": "ambrosio.model-profiles@1"
+    },
+    {
+      "file": "ambrosio.orchestration-plan_at_1.json",
+      "id": "ambrosio.orchestration-plan@1"
+    },
+    {
+      "file": "ambrosio.org-role-catalogue_at_1.json",
+      "id": "ambrosio.org-role-catalogue@1"
+    },
+    {
+      "file": "ambrosio.output-contract_at_1.json",
+      "id": "ambrosio.output-contract@1"
+    },
+    {
+      "file": "ambrosio.pack-manifest_at_1.json",
+      "id": "ambrosio.pack-manifest@1"
+    },
+    {
+      "file": "ambrosio.package-flavour_at_1.json",
+      "id": "ambrosio.package-flavour@1"
+    },
+    {
+      "file": "ambrosio.package-manifest_at_2.json",
+      "id": "ambrosio.package-manifest@2"
+    },
+    {
+      "file": "ambrosio.policy-bundle_at_1.json",
+      "id": "ambrosio.policy-bundle@1"
+    },
+    {
+      "file": "ambrosio.policy-rule_at_1.json",
+      "id": "ambrosio.policy-rule@1"
+    },
+    {
+      "file": "ambrosio.posted-review-payload_at_1.json",
+      "id": "ambrosio.posted-review-payload@1"
+    },
+    {
+      "file": "ambrosio.pr-snapshot_at_1.json",
+      "id": "ambrosio.pr-snapshot@1"
+    },
+    {
+      "file": "ambrosio.proposal_at_1.json",
+      "id": "ambrosio.proposal@1"
+    },
+    {
+      "file": "ambrosio.review-comment-draft_at_1.json",
+      "id": "ambrosio.review-comment-draft@1"
+    },
+    {
+      "file": "ambrosio.review-finding_at_1.json",
+      "id": "ambrosio.review-finding@1"
+    },
+    {
+      "file": "ambrosio.review-findings_at_1.json",
+      "id": "ambrosio.review-findings@1"
+    },
+    {
+      "file": "ambrosio.run-event_at_1.json",
+      "id": "ambrosio.run-event@1"
+    },
+    {
+      "file": "ambrosio.run-step-spec_at_1.json",
+      "id": "ambrosio.run-step-spec@1"
+    },
+    {
+      "file": "ambrosio.slack-outbox-message_at_1.json",
+      "id": "ambrosio.slack-outbox-message@1"
+    },
+    {
+      "file": "ambrosio.step-result_at_1.json",
+      "id": "ambrosio.step-result@1"
+    },
+    {
+      "file": "ambrosio.ticket-flavour_at_1.json",
+      "id": "ambrosio.ticket-flavour@1"
+    },
+    {
+      "file": "ambrosio.ticket-spec_at_1.json",
+      "id": "ambrosio.ticket-spec@1"
+    },
+    {
+      "file": "ambrosio.tool-policy_at_1.json",
+      "id": "ambrosio.tool-policy@1"
+    },
+    {
+      "file": "ambrosio.unit-flavour_at_1.json",
+      "id": "ambrosio.unit-flavour@1"
+    },
+    {
+      "file": "ambrosio.unit-flavour_at_2.json",
+      "id": "ambrosio.unit-flavour@2"
+    },
+    {
+      "file": "ambrosio.workflow-definition_at_1.json",
+      "id": "ambrosio.workflow-definition@1"
+    }
+  ]
+}

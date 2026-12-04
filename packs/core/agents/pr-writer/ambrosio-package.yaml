@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: pr-writer
+version: 0.1.0
+description: Drafts pr.md from changes.md and test-report.md with tier-sized sections and PR-graph
+  markers. Use read-only before open-pr; never creates the GitHub PR (gated github.pr.create step).
+license: Apache-2.0
+category: Communicator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - decision
+      - business-rule
+      - finding
+    scope: from-agent-artifacts
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.agent-changes@1
+  outputs:
+    - path: pr.md
+      schema: ambrosio.agent-pr-body@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 900
+  evals: evals/

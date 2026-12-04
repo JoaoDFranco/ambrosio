@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: study-planner
+version: 0.1.0
+description: Recommends study items with explicit reasons and evidence from review signals, brain
+  units and literature sources. New items start in suggested state; topic levels are owner-set only.
+license: Apache-2.0
+category: Teacher/Rubber-Duck
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: planner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - concept
+      - literature-note
+      - pitfall
+      - code-map
+    scope: from-study-planner-input
+    maxTokens: 10000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.study-planner-input@1
+  outputs:
+    - path: study-recommendations.json
+      schema: ambrosio.study-recommendations@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 900
+  evals: evals/

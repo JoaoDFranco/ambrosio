@@ -1,0 +1,84 @@
+# Standard feature implementation: intake and plan gates, stack implement, PR, retrospective.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: feature-task
+  version: 1.0.0
+spec:
+  steps:
+    - id: intake
+      kind: agent
+      uses: intake
+      mandatory: true
+    - id: confirm-spec
+      kind: gate
+      mandatory: true
+      approvalAction: intake.confirm
+      skipWhen: baseline-unchanged
+    - id: orchestrate
+      kind: agent
+      uses: orchestrate
+      enabledBy: orchestrator.enabled
+    - id: approve-plan
+      kind: gate
+      mandatory: true
+      approvalAction: plan.approve
+    - id: refresh-spec
+      kind: deterministic
+      action: ticket.sync-spec
+    - id: research
+      kind: agent
+      blueprint: researcher
+      outputs:
+        - research.md
+    - id: plan
+      kind: agent
+      blueprint: planner
+      inputs:
+        - research.md
+      outputs:
+        - plan.json
+        - plan.md
+    - id: approve-impl-plan
+      kind: gate
+    - id: implement
+      kind: agent
+      blueprint: implementer-{stack}
+      foreach: plan.prStack
+    - id: verify
+      kind: deterministic
+      action: repo.test-and-lint
+    - id: fixer
+      kind: agent
+      blueprint: fixer
+      roundCap:
+        setting: review.roundCap
+    - id: preflight-review
+      kind: agent
+      uses: own-review
+      mode: self-review
+    - id: design-review
+      kind: agent
+      blueprint: design-reviewer
+      readOnly: true
+      skipWhen: risk-tier-trivial
+    - id: pr-write
+      kind: agent
+      blueprint: pr-writer
+      outputs:
+        - pr-body.md
+    - id: approve-pr
+      kind: gate
+    - id: open-pr
+      kind: deterministic
+      action: github.create-pr
+      approvalAction: github.pr.create
+      enabledBy: github.prCreation.enabled
+    - id: await-merge
+      kind: wait
+      until: pr.merged-or-closed
+    - id: retrospective
+      kind: agent
+      blueprint: retrospective
+    - id: approve-learning
+      kind: gate

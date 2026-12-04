@@ -1,0 +1,23 @@
+{
+  "name": "@ambrosio/domain-reviews",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/domain-reviews",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "PrCiState": "./src/pr/blocking.ts"
+    }
+  }
+}

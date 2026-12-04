@@ -1,0 +1,57 @@
+{
+  "$id": "ambrosio.colleague-review-brief@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "commentBudget": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "depth": {
+      "anyOf": [
+        {
+          "const": "quick",
+          "type": "string"
+        },
+        {
+          "const": "standard",
+          "type": "string"
+        },
+        {
+          "const": "deep",
+          "type": "string"
+        }
+      ]
+    },
+    "execution": {
+      "anyOf": [
+        {
+          "const": "off",
+          "type": "string"
+        },
+        {
+          "const": "sandboxed",
+          "type": "string"
+        }
+      ]
+    },
+    "focus": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "tone": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "focus",
+    "depth",
+    "tone",
+    "commentBudget",
+    "execution"
+  ],
+  "type": "object"
+}

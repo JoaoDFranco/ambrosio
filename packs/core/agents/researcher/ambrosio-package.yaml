@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: researcher
+version: 0.1.0
+description: Maps the codebase and prior work into cited research.md for a confirmed ticket spec.
+  Use as a read-only subagent before planning when spec questions need code-backed answers.
+license: Apache-2.0
+category: Investigator
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: fast-coder
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - code-map
+      - finding
+      - dependency
+      - business-rule
+    scope: from-ticket-spec
+    maxTokens: 14000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.ticket-spec@1
+  outputs:
+    - path: research.md
+      schema: ambrosio.research-report@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 1200
+  evals: evals/

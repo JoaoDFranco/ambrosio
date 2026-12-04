@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: reference-curator
+version: 0.1.0
+description: Proposes bag reference create, merge, re-anchor and retire changes tagged with risk
+  classes A–D. Colleague-code exemplars only when the pack enables colleague learning; no person
+  fields on output.
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - exemplar
+      - convention
+      - pitfall
+      - check
+    scope: from-bag-curation-input
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.bag-curation-input@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.bag-reference-proposals@1
+  budgets:
+    maxTurns: 30
+    timeoutSec: 1200
+  evals: evals/

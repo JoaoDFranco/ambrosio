@@ -1,0 +1,42 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/meeting-note
+memoryType: episodic
+schema:
+  required: [title, date, participants, agenda, decisions, actionItems, openQuestions, ticketKeys]
+  properties:
+    title: { type: string }
+    date: { type: string }
+    participants: { type: array }
+    agenda: { type: string }
+    decisions: { type: array }
+    actionItems:
+      type: array
+      items:
+        type: object
+        required: [text, owner, dueDate]
+        properties:
+          text: { type: string }
+          owner: { type: string }
+          dueDate: { type: string }
+    openQuestions: { type: array }
+    ticketKeys: { type: array }
+verification:
+  method: source-snapshot
+# Episodic snapshots are immutable, so there is no decay half-life.
+halfLifeDays: null
+verificationMode: truth
+ordering: none
+timePrecisionRule: required
+outcomeContractRequired: false
+dok: [1, 2]
+template: book/meeting-note
+# Default chosen: no generic extractors; the meeting extractor creates these units.
+extractors: []
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand].
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

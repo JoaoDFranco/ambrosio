@@ -1,0 +1,31 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/dependency
+memoryType: semantic
+schema:
+  required: [parties, contract, timing, contacts]
+  properties:
+    parties: { type: array }
+    contract: { type: string }
+    timing: { type: string }
+    contacts: { type: array }
+verification:
+  method: code-anchor
+# Short half-life: dependencies change often.
+halfLifeDays: 90
+verificationMode: truth
+ordering: commit-sha
+timePrecisionRule: required
+outcomeContractRequired: false
+dok: [1]
+template: book/dependency
+# Default chosen: extract only from sources that state this flavour directly.
+extractors: [doc, meeting-note]
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand]; condensation monthly on DOK1 flavours.
+# Code-pointer verification daily when verification.method is code-anchor.
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

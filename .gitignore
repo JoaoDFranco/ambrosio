@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.eslintcache
+.ambrosio/
+.dev/state/
+.DS_Store
+apps/web/test-results/
+apps/web/playwright-report/
+__pycache__/
+*.pyc
+
+# Generated software bill of materials
+sbom.cdx.json

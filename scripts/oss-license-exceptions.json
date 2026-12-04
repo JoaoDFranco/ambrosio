@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "name": "@fontsource-variable/inter",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "reason": "Bundled web font under the SIL Open Font License; fonts are served as assets and never linked into code."
+    },
+    {
+      "name": "@fontsource/fira-code",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "reason": "Bundled web font under the SIL Open Font License; fonts are served as assets and never linked into code."
+    },
+    {
+      "name": "big-integer",
+      "version": "1.6.52",
+      "license": "Unlicense",
+      "reason": "Public-domain dedication that places no restriction on use or redistribution."
+    },
+    {
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "license": "MIT-0",
+      "reason": "MIT No Attribution is more permissive than MIT; development tooling only."
+    },
+    {
+      "name": "argparse",
+      "version": "2.0.1",
+      "license": "Python-2.0",
+      "reason": "Permissive Python Software Foundation licence; development tooling only."
+    },
+    {
+      "name": "caniuse-lite",
+      "version": "1.0.30001819",
+      "license": "CC-BY-4.0",
+      "reason": "Browser-support data under an attribution-only licence; development tooling only and never redistributed."
+    },
+    {
+      "name": "tweetnacl",
+      "version": "1.0.3",
+      "license": "Unlicense",
+      "reason": "Public-domain dedication pulled in by the optional NATS client; no code from this package is re-exported."
+    }
+  ]
+}

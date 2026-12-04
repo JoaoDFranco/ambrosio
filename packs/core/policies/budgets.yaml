@@ -1,0 +1,25 @@
+# Default setting values aligned with the typed settings registry.
+
+settings:
+  intake.budgets:
+    baseline:
+      minutes: 5
+      researchers: 1
+    standard:
+      minutes: 15
+      researchers: 2
+    deep:
+      minutes: 45
+      researchers: 4
+  intake.maxQuestionsPerRound: 7
+  intake.maxRounds: 2
+  intake.importedMinimumDepth: deep
+  review.roundCap: 3
+  runs.maxConcurrent: 2
+  runs.reviewCapacityLimit: 3
+  runs.maxConcurrentPerRepo: 1
+  bags.maxActivePerAgentLayer: 150
+  bags.tokenBudgetPerStep: 1500
+  discovery.maxCards: 20
+  dream.reviewCapMinutes: 15
+  outbox.dailyPostLimit: 10

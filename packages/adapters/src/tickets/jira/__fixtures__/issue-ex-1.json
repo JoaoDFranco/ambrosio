@@ -1,0 +1,93 @@
+{
+  "id": "10001",
+  "key": "DEMO-1",
+  "self": "https://example.atlassian.invalid/rest/api/3/issue/10001",
+  "fields": {
+    "summary": "Add login page",
+    "description": {
+      "version": 1,
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Goal"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Users can sign in."
+            }
+          ]
+        }
+      ]
+    },
+    "issuetype": {
+      "id": "10002",
+      "name": "Task",
+      "subtask": false
+    },
+    "status": {
+      "id": "3",
+      "name": "In Progress",
+      "statusCategory": {
+        "key": "indeterminate",
+        "name": "In Progress"
+      }
+    },
+    "resolution": null,
+    "labels": ["ambrosio", "web"],
+    "parent": {
+      "id": "10000",
+      "key": "DEMO-0"
+    },
+    "assignee": {
+      "accountId": "acc-1",
+      "displayName": "Ada Example",
+      "emailAddress": "ada@example.invalid",
+      "avatarUrls": {
+        "48x48": "https://example.atlassian.invalid/avatar/1"
+      }
+    },
+    "reporter": {
+      "accountId": "acc-1",
+      "displayName": "Ada Example",
+      "emailAddress": "ada@example.invalid",
+      "avatarUrls": {
+        "48x48": "https://example.atlassian.invalid/avatar/1"
+      }
+    },
+    "updated": "2026-01-15T12:00:00.000+0000",
+    "created": "2026-01-10T09:00:00.000+0000",
+    "attachment": [
+      {
+        "id": "20001",
+        "filename": "spec.pdf",
+        "mimeType": "application/pdf",
+        "size": 2048,
+        "created": "2026-01-11T10:00:00.000+0000",
+        "content": "https://example.atlassian.invalid/rest/api/3/attachment/content/20001"
+      }
+    ],
+    "issuelinks": [
+      {
+        "id": "30001",
+        "type": {
+          "name": "Blocks"
+        },
+        "outwardIssue": {
+          "key": "DEMO-2"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"key":"implementer-frontend/ref/a11y-i18n@r1","agents":["implementer-frontend"],"layer":"public","kind":"check","body":"Plan tests should cover WCAG 2.2 AA checks and i18n strings on the production path, not snapshot-only mocks.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.4,"usage":{"injected":0,"cited":0}}

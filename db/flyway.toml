@@ -1,0 +1,14 @@
+[flyway]
+environment = "default"
+locations = ["filesystem:/flyway/sql"]
+validateMigrationNaming = true
+cleanDisabled = true
+outOfOrder = false
+validateOnMigrate = true
+
+[environments.default]
+url = "${env.FLYWAY_URL}"
+user = "${env.FLYWAY_USER}"
+password = "${env.FLYWAY_PASSWORD}"
+schemas = ["public"]
+defaultSchema = "public"

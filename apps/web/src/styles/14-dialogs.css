@@ -1,0 +1,293 @@
+/* Dialogs, popovers, tooltips, menus, toasts, and floating windows. */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-pop);
+  background-color: color-mix(in srgb, var(--c-bg) 60%, transparent);
+}
+
+.dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-pop);
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 92vw);
+  max-height: 85vh;
+  padding: var(--sp-8);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-pop);
+  font-family: var(--font-ui);
+  font-size: var(--fs-lg);
+  color: var(--c-text);
+  transform: translate(-50%, -50%);
+  overflow: auto;
+}
+
+.confirm-write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+  padding: var(--sp-5);
+  border: var(--bw) solid var(--c-warning);
+  border-radius: var(--r-md);
+  background-color: color-mix(in srgb, var(--c-warning) 8%, var(--c-surface));
+}
+
+.confirm-write-destination,
+.confirm-write-hash {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-strong);
+}
+
+.confirm-write-payload {
+  max-height: 240px;
+  overflow: auto;
+  padding: var(--sp-4);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-sm);
+  background-color: var(--syn-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-code);
+  color: var(--syn-fg);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.popover-content,
+.tooltip-content,
+.menu-content {
+  z-index: var(--z-pop);
+  padding: var(--sp-4);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-pop);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+}
+
+.tooltip-content {
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-xs);
+}
+
+.menu-content {
+  min-width: 160px;
+  padding: var(--sp-2);
+}
+
+.toast-viewport {
+  position: fixed;
+  top: var(--sp-8);
+  right: var(--sp-8);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: min(420px, 92vw);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-6);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-left: var(--bw-stripe) solid var(--c-accent);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+  animation: toast-slide-in var(--dur-base) var(--ease-out);
+}
+
+.toast[data-tone='success'] {
+  border-left-color: var(--c-success);
+}
+
+.toast[data-tone='warning'] {
+  border-left-color: var(--c-warning);
+}
+
+.toast[data-tone='danger'] {
+  border-left-color: var(--c-danger);
+}
+
+.toast[data-tone='info'] {
+  border-left-color: var(--c-info);
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--sp-8));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.floating-window {
+  position: fixed;
+  z-index: var(--z-window);
+  display: flex;
+  flex-direction: column;
+  min-width: 280px;
+  min-height: 160px;
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-drawer);
+  overflow: hidden;
+}
+
+.floating-window-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  border-bottom: var(--bw) solid var(--c-border-subtle);
+  background-color: var(--c-surface-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: grab;
+  user-select: none;
+}
+
+.floating-window-header:active {
+  cursor: grabbing;
+}
+
+.floating-window-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-4);
+}
+
+.floating-window-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--sp-8);
+  height: var(--sp-8);
+  cursor: nwse-resize;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    color-mix(in srgb, var(--c-accent) 35%, transparent) 50%
+  );
+}
+
+.floating-window[data-snapped='left'] {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  max-width: 640px;
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+}
+
+.floating-window[data-snapped='right'] {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  max-width: 640px;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+
+.floating-window[data-snapped='top'] {
+  top: 0;
+  left: var(--sp-8);
+  right: var(--sp-8);
+  height: 50%;
+  max-height: 480px;
+}
+
+.floating-window[data-snapped='maximised'] {
+  inset: var(--sp-4);
+  width: auto;
+  height: auto;
+  border-radius: var(--r-lg);
+}
+
+.floating-window[data-minimised='true'] {
+  display: none;
+}
+
+.floating-window-dock {
+  position: fixed;
+  bottom: var(--sp-6);
+  left: 50%;
+  z-index: var(--z-window);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  transform: translateX(-50%);
+}
+
+.floating-window-chip {
+  padding: var(--sp-2) var(--sp-5);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-pill);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .dialog-content {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 95dvh;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    transform: none;
+  }
+
+  .floating-window:not([data-minimised='true']) {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 95dvh;
+    max-height: 95dvh;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+  }
+
+  .floating-window[data-snapped='left'],
+  .floating-window[data-snapped='right'],
+  .floating-window[data-snapped='top'],
+  .floating-window[data-snapped='maximised'] {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 95dvh;
+    max-height: 95dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

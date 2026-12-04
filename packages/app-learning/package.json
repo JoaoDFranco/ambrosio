@@ -1,0 +1,33 @@
+{
+  "name": "@ambrosio/app-learning",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-learning",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/domain-learning": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.33"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "CardPorts": "./src/ports/digests.ts",
+      "DigestPorts": "./src/ports/digests.ts",
+      "StoredDigest": "./src/ports/digests.ts",
+      "StoredLearningCard": "./src/ports/digests.ts",
+      "LearningPorts": "./src/ports/learning.ts",
+      "ModelJobs": "./src/ports/learning.ts",
+      "ProposalSink": "./src/ports/learning.ts"
+    }
+  }
+}

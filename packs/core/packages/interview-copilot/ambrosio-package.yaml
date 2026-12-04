@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: core/interview-copilot
+version: 1.0.0
+description: Helps an interviewer keep structured notes and a scorecard in an encrypted local sidecar. Only de-identified lessons can reach the brain.
+license: Apache-2.0
+category: Teacher/Rubber-Duck
+writingStandard: ASD-STE100
+preferredModelRole: local_jev
+featureTags:
+  - area:interviews
+repoTags: []
+requiredPorts:
+  - SidecarStorePort
+storageScope: external_sidecar
+brainIngest: lessons_only
+sidecar:
+  encryption: age-keychain
+  relativeDir: sidecars/interview-copilot
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-sdk-local
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours: []
+    scope: from-request
+    maxTokens: 8000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh pr
+        - curl
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.interview-session@1
+  outputs:
+    - path: scorecard.md
+      schema: ambrosio.interview-scorecard@1
+  budgets:
+    maxTurns: 30
+    timeoutSec: 1800
+  evals: ''

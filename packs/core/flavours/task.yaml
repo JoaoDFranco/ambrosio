@@ -1,0 +1,74 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/task
+  version: 1.0.0
+  description: Engineering task with scope, testing notes, and conditional feature-flag planning.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: goal_or_background
+      heading: Goal or Background
+      required: true
+      format: paragraph
+    - key: scope
+      heading: Scope
+      required: true
+      format: bullets
+    - key: acceptance_criteria
+      heading: Acceptance criteria
+      required: true
+      format: checklist
+    - key: risks
+      heading: Risks
+      required: false
+      format: bullets
+    - key: testing
+      heading: Testing
+      required: true
+      format: paragraph
+    - key: references
+      heading: References
+      required: false
+      format: links
+    - id: featureFlagPlan
+      requiredWhen: changesUserVisibleBehaviour || touchesHotPath || changesDataSemantics
+      fields:
+        - flagName
+        - type
+        - scope
+        - default
+        - rolloutSteps
+        - cleanupTicket
+  rules:
+    - title-is-imperative
+    - acceptance-criteria-are-checklist
+    - one-testable-item-per-line
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/task-01.json
+      - exemplars/task-02.json
+    antiExamples:
+      - exemplars/task-anti-01.json
+  policyBundles:
+    - good-code
+    - feature-flags
+  workflow: feature-task

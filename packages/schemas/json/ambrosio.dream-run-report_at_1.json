@@ -1,0 +1,324 @@
+{
+  "$id": "ambrosio.dream-run-report@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "additionalProperties": false,
+      "properties": {
+        "minutes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "usd": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "usd",
+        "minutes"
+      ],
+      "type": "object"
+    },
+    "deferred": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "dreamRun": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "phases": {
+      "additionalProperties": false,
+      "properties": {
+        "forget": {
+          "anyOf": [
+            {
+              "const": "pending",
+              "type": "string"
+            },
+            {
+              "const": "running",
+              "type": "string"
+            },
+            {
+              "const": "done",
+              "type": "string"
+            },
+            {
+              "const": "failed",
+              "type": "string"
+            },
+            {
+              "const": "skipped",
+              "type": "string"
+            }
+          ]
+        },
+        "integrate": {
+          "anyOf": [
+            {
+              "const": "pending",
+              "type": "string"
+            },
+            {
+              "const": "running",
+              "type": "string"
+            },
+            {
+              "const": "done",
+              "type": "string"
+            },
+            {
+              "const": "failed",
+              "type": "string"
+            },
+            {
+              "const": "skipped",
+              "type": "string"
+            }
+          ]
+        },
+        "rehearse": {
+          "anyOf": [
+            {
+              "const": "pending",
+              "type": "string"
+            },
+            {
+              "const": "running",
+              "type": "string"
+            },
+            {
+              "const": "done",
+              "type": "string"
+            },
+            {
+              "const": "failed",
+              "type": "string"
+            },
+            {
+              "const": "skipped",
+              "type": "string"
+            }
+          ]
+        },
+        "replay": {
+          "anyOf": [
+            {
+              "const": "pending",
+              "type": "string"
+            },
+            {
+              "const": "running",
+              "type": "string"
+            },
+            {
+              "const": "done",
+              "type": "string"
+            },
+            {
+              "const": "failed",
+              "type": "string"
+            },
+            {
+              "const": "skipped",
+              "type": "string"
+            }
+          ]
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "const": "pending",
+              "type": "string"
+            },
+            {
+              "const": "running",
+              "type": "string"
+            },
+            {
+              "const": "done",
+              "type": "string"
+            },
+            {
+              "const": "failed",
+              "type": "string"
+            },
+            {
+              "const": "skipped",
+              "type": "string"
+            }
+          ]
+        },
+        "verify": {
+          "anyOf": [
+            {
+              "const": "pending",
+              "type": "string"
+            },
+            {
+              "const": "running",
+              "type": "string"
+            },
+            {
+              "const": "done",
+              "type": "string"
+            },
+            {
+              "const": "failed",
+              "type": "string"
+            },
+            {
+              "const": "skipped",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "snapshot",
+        "replay",
+        "integrate",
+        "verify",
+        "forget",
+        "rehearse"
+      ],
+      "type": "object"
+    },
+    "proposals": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "diff": {
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "op": {
+            "anyOf": [
+              {
+                "const": "ADD",
+                "type": "string"
+              },
+              {
+                "const": "UPDATE",
+                "type": "string"
+              },
+              {
+                "const": "NOOP",
+                "type": "string"
+              },
+              {
+                "const": "DEPRECATE",
+                "type": "string"
+              },
+              {
+                "const": "LINK",
+                "type": "string"
+              },
+              {
+                "const": "MERGE",
+                "type": "string"
+              },
+              {
+                "const": "SPLIT",
+                "type": "string"
+              },
+              {
+                "const": "MOVE",
+                "type": "string"
+              }
+            ]
+          },
+          "riskClass": {
+            "anyOf": [
+              {
+                "const": "A",
+                "type": "string"
+              },
+              {
+                "const": "B",
+                "type": "string"
+              },
+              {
+                "const": "C",
+                "type": "string"
+              },
+              {
+                "const": "D",
+                "type": "string"
+              }
+            ]
+          },
+          "units": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "op",
+          "riskClass",
+          "units",
+          "evidence",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "spent": {
+      "additionalProperties": false,
+      "properties": {
+        "minutes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "usd": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "usd",
+        "minutes"
+      ],
+      "type": "object"
+    },
+    "watermark": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "dreamRun",
+    "watermark",
+    "budget",
+    "spent",
+    "phases",
+    "proposals",
+    "deferred"
+  ],
+  "type": "object"
+}

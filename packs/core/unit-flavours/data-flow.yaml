@@ -1,0 +1,31 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/data-flow
+memoryType: semantic
+schema:
+  required: [producer, consumers, schemaReferences, guarantees, failureModes]
+  properties:
+    producer: { type: string }
+    consumers: { type: array }
+    schemaReferences: { type: array }
+    guarantees: { type: string }
+    failureModes: { type: array }
+verification:
+  method: code-anchor
+halfLifeDays: 90
+verificationMode: truth
+ordering: commit-sha
+timePrecisionRule: default-instant
+outcomeContractRequired: false
+dok: [1, 2]
+template: book/data-flow
+# Default chosen: extract only from sources that state this flavour directly.
+extractors: [pr-diff, doc]
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand].
+# Code-pointer verification daily when verification.method is code-anchor.
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

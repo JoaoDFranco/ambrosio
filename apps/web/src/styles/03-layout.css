@@ -1,0 +1,150 @@
+/* App shell grid, panes, sidebar modes, and mobile drawer layout. */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--rail-w) var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'rail sidebar main'
+    'status status status';
+  min-height: 100dvh;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+}
+
+.app-shell:has(.pane-right) {
+  grid-template-columns: var(--rail-w) var(--sidebar-w) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'rail sidebar main right'
+    'status status status status';
+}
+
+.app-shell > .icon-rail {
+  grid-area: rail;
+}
+
+.app-shell > .sidebar {
+  grid-area: sidebar;
+}
+
+.app-shell > .pane-main,
+.app-shell > main.pane {
+  grid-area: main;
+}
+
+.app-shell > .pane-right {
+  grid-area: right;
+}
+
+.app-shell > .status-bar {
+  grid-area: status;
+}
+
+:root[data-sidebar='off'] .app-shell,
+.app-shell[data-sidebar='off'] {
+  grid-template-columns: var(--rail-w) 0 minmax(0, 1fr);
+}
+
+:root[data-sidebar='off'] .app-shell:has(.pane-right),
+.app-shell[data-sidebar='off']:has(.pane-right) {
+  grid-template-columns: var(--rail-w) 0 minmax(0, 1fr) minmax(0, 1fr);
+}
+
+:root[data-sidebar='mini'] .app-shell,
+.app-shell[data-sidebar='mini'] {
+  grid-template-columns: var(--rail-w) var(--sp-16) minmax(0, 1fr);
+}
+
+:root[data-sidebar='mini'] .app-shell:has(.pane-right),
+.app-shell[data-sidebar='mini']:has(.pane-right) {
+  grid-template-columns: var(--rail-w) var(--sp-16) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+:root[data-sidebar='wide'] .app-shell,
+.app-shell[data-sidebar='wide'] {
+  grid-template-columns: var(--rail-w) var(--sidebar-w) minmax(0, 1fr);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--c-bg);
+}
+
+.pane-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6);
+  border-bottom: var(--bw) solid var(--c-border-subtle);
+  background-color: var(--c-surface);
+  color: var(--c-text-strong);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-ui);
+}
+
+.pane-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-6);
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-6);
+  padding-bottom: max(var(--sp-2), env(safe-area-inset-bottom));
+  border-top: var(--bw) solid var(--c-border-subtle);
+  background-color: var(--c-surface);
+  color: var(--c-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-areas:
+      'rail main'
+      'status status';
+  }
+
+  .app-shell:has(.pane-right) {
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-areas:
+      'rail main'
+      'status status';
+  }
+
+  .app-shell > .sidebar {
+    position: fixed;
+    z-index: var(--z-window);
+    top: env(safe-area-inset-top);
+    bottom: env(safe-area-inset-bottom);
+    left: var(--rail-w);
+    width: min(80vw, 340px);
+    max-width: calc(100vw - var(--rail-w));
+    margin: 0;
+    transform: translateX(-110%);
+    transition: transform var(--dur-base) var(--ease-out);
+    box-shadow: var(--sh-drawer);
+    backdrop-filter: var(--glass);
+    -webkit-backdrop-filter: var(--glass);
+  }
+
+  .app-shell[data-drawer-open='true'] > .sidebar {
+    transform: translateX(0);
+  }
+
+  :root[data-sidebar='off'] .app-shell > .sidebar,
+  .app-shell[data-sidebar='off'] > .sidebar {
+    width: min(80vw, 340px);
+  }
+}

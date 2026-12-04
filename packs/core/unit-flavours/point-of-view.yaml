@@ -1,0 +1,29 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/point-of-view
+memoryType: normative
+schema:
+  required: [statement, reasoning, supportingUnits, opposingUnits]
+  properties:
+    statement: { type: string }
+    reasoning: { type: string }
+    supportingUnits: { type: array }
+    opposingUnits: { type: array }
+verification:
+  # Never machine-adjudicated.
+  method: human-review
+# A 365-day review cadence maps to halfLifeDays for staleness review.
+halfLifeDays: 365
+verificationMode: owner
+ordering: none
+timePrecisionRule: unused
+outcomeContractRequired: false
+dok: [4]
+template: book/point-of-view
+extractors: []
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand].
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+requiresHumanAuthorship: true

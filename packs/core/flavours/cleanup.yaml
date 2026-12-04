@@ -1,0 +1,52 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/cleanup
+  version: 1.0.0
+  description: Safe removal work with preservation checks and verification steps.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: inventory_with_reference_checks
+      heading: Inventory with reference checks
+      required: true
+      format: bullets
+    - key: what_must_be_preserved
+      heading: What must be preserved
+      required: true
+      format: bullets
+    - key: removal_steps
+      heading: Removal steps
+      required: true
+      format: bullets
+    - key: verification
+      heading: Verification
+      required: true
+      format: checklist
+  rules:
+    - title-is-imperative
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/cleanup-01.json
+      - exemplars/cleanup-02.json
+    antiExamples:
+      - exemplars/cleanup-anti-01.json
+  workflow: cleanup

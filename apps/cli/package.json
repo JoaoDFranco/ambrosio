@@ -1,0 +1,27 @@
+{
+  "name": "@ambrosio/cli",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/cli-harness.ts"
+  },
+  "bin": {
+    "ambrosio": "./dist/main.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project apps --dir apps/cli",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/adapters": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "commander": "^13.1.0",
+    "yaml": "^2.8.0"
+  }
+}

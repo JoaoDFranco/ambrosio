@@ -1,0 +1,33 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/metric-definition
+memoryType: semantic
+schema:
+  required: [formula, population, filters, edgeCases, owners, consumers]
+  properties:
+    formula: { type: string }
+    population: { type: string }
+    filters: { type: string }
+    edgeCases: { type: string }
+    owners: { type: array }
+    consumers: { type: array }
+verification:
+  method: schema-code-or-owner
+halfLifeDays: 120
+verificationMode: truth
+ordering: schema-version
+timePrecisionRule: required
+outcomeContractRequired: false
+dataSemantics:
+  required: [unit, timeGrain, timeZone, defaultFilters, canonicalSource]
+dok: [1]
+template: book/metric-definition
+# Default chosen: extract only from sources that state this flavour directly.
+extractors: [doc]
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand]; condensation monthly on DOK1 flavours.
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

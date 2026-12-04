@@ -1,0 +1,38 @@
+{
+  "schema": "ambrosio.ticket/task@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567892",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/task",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Validate writer anti-example paths",
+  "sections": {
+    "goal_or_background": "Add writer path parity checks for exemplar files.",
+    "scope": ["Conformance test enumerates YAML and JSON paths"],
+    "acceptance_criteria": [
+      {
+        "id": "ac1",
+        "text": "Test fails when a writer path is missing on disk."
+      }
+    ],
+    "risks": ["Flavour manifest drift"],
+    "testing": "Run vitest on the conformance suite locally.",
+    "references": ["https://example.com/docs/tests"]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal"
+}

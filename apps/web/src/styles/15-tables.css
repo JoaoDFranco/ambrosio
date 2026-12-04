@@ -1,0 +1,80 @@
+/* Data tables: sticky headers, sort affordances, selection, and empty state. */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+}
+
+.data-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table th {
+  padding: var(--sp-3) var(--sp-5);
+  border-bottom: var(--bw) solid var(--c-border);
+  background-color: var(--c-surface-2);
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table th[aria-sort='ascending']::after {
+  content: ' ↑';
+  color: var(--c-accent);
+  font-size: var(--fs-xs);
+}
+
+.data-table th[aria-sort='descending']::after {
+  content: ' ↓';
+  color: var(--c-accent);
+  font-size: var(--fs-xs);
+}
+
+.data-table th[aria-sort='none'] {
+  cursor: pointer;
+}
+
+.data-table td {
+  padding: var(--sp-3) var(--sp-5);
+  border-bottom: var(--bw) solid var(--c-border-subtle);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--c-accent-a05);
+}
+
+.data-table tbody tr[aria-selected='true'] {
+  background-color: var(--c-accent-a10);
+}
+
+.data-table tbody tr:focus-visible {
+  outline: var(--bw) solid var(--c-accent);
+  outline-offset: calc(var(--bw) * -1);
+}
+
+.data-table td:focus-visible {
+  box-shadow: inset 0 0 0 var(--bw) var(--c-accent);
+}
+
+.data-table td[data-numeric='true'],
+.data-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table-empty {
+  padding: var(--sp-12) var(--sp-8);
+  text-align: center;
+  color: var(--c-text-muted);
+  font-size: var(--fs-base);
+}
+
+.data-table-empty td {
+  border-bottom: none;
+}

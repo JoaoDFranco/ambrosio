@@ -1,0 +1,58 @@
+# Investigation workflow: written findings and follow-up ticket drafts; no pull request.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: investigation
+  version: 1.0.0
+spec:
+  steps:
+    - id: intake
+      kind: agent
+      uses: intake
+      mandatory: true
+    - id: confirm-spec
+      kind: gate
+      mandatory: true
+      approvalAction: intake.confirm
+      skipWhen: baseline-unchanged
+    - id: orchestrate
+      kind: agent
+      uses: orchestrate
+      enabledBy: orchestrator.enabled
+    - id: approve-plan
+      kind: gate
+      mandatory: true
+      approvalAction: plan.approve
+    - id: refresh-spec
+      kind: deterministic
+      action: ticket.sync-spec
+    - id: research
+      kind: agent
+      blueprint: researcher
+      outputs:
+        - research.md
+    - id: plan
+      kind: agent
+      blueprint: planner
+      inputs:
+        - research.md
+      outputs:
+        - plan.json
+        - plan.md
+    - id: approve-impl-plan
+      kind: gate
+    - id: investigate
+      kind: agent
+      blueprint: researcher
+      outputs:
+        - findings.md
+    - id: draft-followups
+      kind: agent
+      blueprint: ticket-writer
+      outputs:
+        - ticket-drafts/
+    - id: retrospective
+      kind: agent
+      blueprint: retrospective
+    - id: approve-learning
+      kind: gate

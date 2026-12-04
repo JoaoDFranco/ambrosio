@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: brain-ask
+version: 0.1.0
+description: Answers brain chat from the compiled context pack with unit citations and optional
+  explainer requests. Use read-only in ask mode in the scratch workspace; never reads outside the
+  injected pack.
+license: Apache-2.0
+category: Investigator
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: fast-coder
+  thinking: low
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - decision
+      - concept
+      - metric-definition
+      - pitfall
+    scope: from-context-manifest
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.context-manifest@1
+  outputs:
+    - path: final-blocks.json
+      schema: ambrosio.agent-final-blocks@1
+  budgets:
+    maxTurns: 20
+    timeoutSec: 600
+  evals: evals/

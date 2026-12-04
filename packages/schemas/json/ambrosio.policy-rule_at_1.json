@@ -1,0 +1,110 @@
+{
+  "$id": "ambrosio.policy-rule@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "appliesWhen": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "check": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "agentic": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deterministic": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "deterministic",
+            "agentic"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "agentic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "deterministic": {
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "deterministic",
+            "agentic"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "evidenceRequired": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "const": "blocker",
+          "type": "string"
+        },
+        {
+          "const": "important",
+          "type": "string"
+        },
+        {
+          "const": "nit",
+          "type": "string"
+        }
+      ]
+    },
+    "source": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "source",
+    "appliesWhen",
+    "check",
+    "severity",
+    "evidenceRequired"
+  ],
+  "type": "object"
+}

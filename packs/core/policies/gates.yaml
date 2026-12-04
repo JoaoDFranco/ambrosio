@@ -1,0 +1,28 @@
+# Mandatory workflow gates; lower layers cannot remove them when preventRemoval is locked.
+
+policies:
+  gates:
+    # Default chosen: org and team packs cannot disable mandatory gate removal prevention.
+    preventRemoval: true
+
+mandatoryGates:
+  - id: intake.confirm
+    title: Spec confirmation after intake
+    approvalAction: intake.confirm
+  - id: plan.approve
+    title: Plan approval bound to plan hash
+    approvalAction: plan.approve
+  - id: pr.open
+    title: Pull request open approval
+    approvalAction: github.pr.create
+  - id: external.write
+    title: Every external write
+    bindsTo: each external write action
+  - id: retrospective.proposals
+    title: Retrospective improvement proposals
+    description: Proposals from a retrospective require explicit approval before application.
+
+rules:
+  - Plans cannot remove a mandatory gate; amendments need a new approval.
+  - The intake step is mandatory in every implementation workflow template.
+  - Agents never pass their own gates; human approval consumes the token.

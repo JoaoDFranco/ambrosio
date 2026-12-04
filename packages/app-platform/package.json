@@ -1,0 +1,46 @@
+{
+  "name": "@ambrosio/app-platform",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-platform",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/domain-platform": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.33"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "ApprovalPreview": "./src/ports/approvals.ts",
+      "ApprovalRecord": "./src/ports/approvals.ts",
+      "ApprovalRepository": "./src/ports/approvals.ts",
+      "PersistedApprovalToken": "./src/ports/approvals.ts",
+      "ContentScanner": "./src/ports/outbox.ts",
+      "OutboxListFilter": "./src/ports/outbox.ts",
+      "OutboxRepository": "./src/ports/outbox.ts",
+      "SlackAllowlistSource": "./src/ports/outbox.ts",
+      "SlackDeepLinks": "./src/ports/outbox.ts",
+      "SlackPoster": "./src/ports/outbox.ts",
+      "EventLogFilter": "./src/ports/events.ts",
+      "EventRecord": "./src/ports/events.ts",
+      "JobKind": "./src/jobs.ts",
+      "ReadOnlySqlExecutor": "./src/ports/sql.ts",
+      "SqlDrafter": "./src/ports/sql.ts",
+      "SqlQueryRepository": "./src/ports/sql.ts",
+      "SqlTargetRegistry": "./src/ports/sql.ts",
+      "StoredSqlQuery": "./src/ports/sql.ts",
+      "VerifiedQueryLookup": "./src/ports/sql.ts",
+      "VerifiedQuerySink": "./src/ports/sql.ts"
+    }
+  }
+}

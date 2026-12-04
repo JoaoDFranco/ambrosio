@@ -1,0 +1,66 @@
+# Model classes, lanes, and background job profiles for the core pack (org packs map classes to concrete models).
+
+classes:
+  fast-coder:
+    description: Routine coding, search, and small edits in the interactive lane.
+  planner:
+    description: Decomposition, acceptance criteria, and structured implementation plans.
+  writer:
+    description: Documentation and prose that explains code and architecture.
+  deep-reasoner:
+    description: Complex reasoning; delegates codebase research to faster interactive agents.
+  reviewer:
+    description: Independent review of diffs against policy bundles and rubrics.
+  verifier:
+    description: Checks that claimed outcomes match evidence in the repository.
+
+lanes:
+  interactive:
+    provider: cursor
+    apiKeys: false
+    description: Chats and language-only steps run only through Cursor; no external API keys.
+  background:
+    description: Overnight and ingestion jobs use job profiles below with Cursor as fallback.
+
+jobs:
+  decision:
+    provider: local
+    model: small-local-model
+    fallback: cursor
+    budget:
+      nightlyMinutes: 30
+  extraction:
+    provider: local
+    model: mid-local-model
+    params:
+      temperature: 0
+    fallback: cursor
+  summary:
+    provider: local
+    model: mid-local-model
+    fallback: cursor
+  judge:
+    provider: cursor
+    modelClass: deep-reasoner
+    fallback: cursor
+  embedding:
+    provider: local
+    model: local-embedding-model
+    enabled: false
+
+dataPolicy:
+  allowCode: true
+  allowedClassifications:
+    - internal
+    - confidential
+  neverSend:
+    - restricted
+    - customer-data
+
+providers:
+  local:
+    baseUrl: http://127.0.0.1:11434/v1
+    effectiveWhen: models.local
+  api:
+    enabled: false
+    approvedProviderRequired: true

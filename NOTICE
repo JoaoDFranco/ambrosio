@@ -1,0 +1,23 @@
+Ambrosio
+Copyright 2026 The Ambrosio Authors
+
+This product is licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Attributions
+
+Ambrosio implements or adapts the following concepts and formats. Each remains the work of its
+authors under the licence named here; their use in this project does not imply endorsement by
+those authors or projects.
+
+- Open Knowledge Format bundles: the bundle layout used for knowledge export and import follows
+  the published format and its upstream licence terms.
+- Elephant-Goldfish spec workflow: the two-role specification workflow is implemented from its
+  public description under the upstream project's licence terms.
+- SkillSpector risk taxonomy: skill risk categories follow the upstream taxonomy under the
+  upstream project's licence terms.
+- W3C PROV-O vocabulary: provenance terms follow the W3C PROV Ontology, published under the
+  W3C Software and Document License.
+- LongCapHarness decomposition idea: the long-task decomposition approach is reimplemented from
+  the published idea; no upstream code is included.
+- Semantica context-graph ideas: context-graph concepts are reimplemented from the published
+  ideas under the MIT licence; no upstream code is included.

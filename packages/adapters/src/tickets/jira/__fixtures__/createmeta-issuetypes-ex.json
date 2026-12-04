@@ -1,0 +1,15 @@
+{
+  "startAt": 0,
+  "maxResults": 50,
+  "total": 2,
+  "issueTypes": [
+    {
+      "id": "10002",
+      "name": "Task"
+    },
+    {
+      "id": "10003",
+      "name": "Bug"
+    }
+  ]
+}

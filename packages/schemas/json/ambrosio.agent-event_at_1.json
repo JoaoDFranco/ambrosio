@@ -1,0 +1,328 @@
+{
+  "$id": "ambrosio.agent-event@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "cursorChatId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "started",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "const": "delta",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "requested",
+              "type": "string"
+            },
+            {
+              "const": "allowed",
+              "type": "string"
+            },
+            {
+              "const": "denied",
+              "type": "string"
+            }
+          ]
+        },
+        "type": {
+          "const": "tool",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "status"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "answer",
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "citations",
+                    "type": "string"
+                  },
+                  "refs": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "refs"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "explainer_request",
+                    "type": "string"
+                  },
+                  "subject": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "ref": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "ref"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "subject"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "items": {
+                    "items": {},
+                    "type": "array"
+                  },
+                  "kind": {
+                    "const": "proposals",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "items"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "type": {
+          "const": "final",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "blocks"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "const": "validation_failed",
+              "type": "string"
+            },
+            {
+              "const": "not_found",
+              "type": "string"
+            },
+            {
+              "const": "conflict",
+              "type": "string"
+            },
+            {
+              "const": "approval_required",
+              "type": "string"
+            },
+            {
+              "const": "approval_invalid",
+              "type": "string"
+            },
+            {
+              "const": "approval_used",
+              "type": "string"
+            },
+            {
+              "const": "forbidden",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            },
+            {
+              "const": "precondition_failed",
+              "type": "string"
+            },
+            {
+              "const": "external_failed",
+              "type": "string"
+            },
+            {
+              "const": "timeout",
+              "type": "string"
+            },
+            {
+              "const": "unavailable",
+              "type": "string"
+            },
+            {
+              "const": "rate_limited",
+              "type": "string"
+            },
+            {
+              "const": "invariant_violated",
+              "type": "string"
+            },
+            {
+              "const": "unsupported",
+              "type": "string"
+            },
+            {
+              "const": "cancelled",
+              "type": "string"
+            },
+            {
+              "const": "budget_exceeded",
+              "type": "string"
+            },
+            {
+              "const": "toggle_off",
+              "type": "string"
+            },
+            {
+              "const": "schema_mismatch",
+              "type": "string"
+            },
+            {
+              "const": "unknown_outcome",
+              "type": "string"
+            },
+            {
+              "const": "base_revision_changed",
+              "type": "string"
+            },
+            {
+              "const": "payload_hash_mismatch",
+              "type": "string"
+            },
+            {
+              "const": "ground_truth_changed",
+              "type": "string"
+            },
+            {
+              "const": "changeset_pending",
+              "type": "string"
+            },
+            {
+              "const": "unsupported_in_none_mode",
+              "type": "string"
+            },
+            {
+              "const": "workspace_mismatch",
+              "type": "string"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "type": {
+          "const": "error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "unavailable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "reason"
+      ],
+      "type": "object"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "maxResults": 50,
+  "startAt": 0,
+  "total": 2,
+  "isLast": true,
+  "values": [
+    {
+      "id": 7,
+      "name": "DEMO Scrum",
+      "type": "scrum",
+      "location": {
+        "projectKey": "DEMO"
+      }
+    },
+    {
+      "id": 9,
+      "name": "DEMO Flow",
+      "type": "kanban",
+      "location": {
+        "projectKey": "DEMO"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Intake, plan review and run detail screens. */
+
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.work-row {
+  padding: var(--sp-3) var(--sp-4);
+  background-color: var(--c-surface);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+}
+
+.work-banner {
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--r-md);
+  background-color: var(--c-surface);
+  color: var(--c-text);
+}
+
+.work-banner[data-tone='warning'] {
+  border-color: var(--c-warning);
+}
+
+.work-banner[data-tone='danger'] {
+  border-color: var(--c-danger);
+}
+
+.work-panes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.work-run-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-6);
+}
+
+@media (min-width: 900px) {
+  .work-run-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .work-panes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+
+  .work-panes > .work-pane-tabs {
+    display: none;
+  }
+
+  .work-panes > [role='tabpanel'][hidden] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Brain: Dream runner bar and contest resolution drawer. */
+
+.dream-bar {
+  padding: var(--sp-4) var(--sp-6);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface);
+}
+
+.dream-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dialog-content.contest-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: min(560px, 100vw);
+  max-height: none;
+  overflow-y: auto;
+  transform: none;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+
+.contest-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+.contest-side {
+  padding: var(--sp-4);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+  background-color: var(--c-surface-2);
+}
+
+@media (max-width: 640px) {
+  .contest-sides {
+    grid-template-columns: 1fr;
+  }
+}
+
+.category-badge {
+  --category-color: var(--c-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border: var(--bw) solid color-mix(in srgb, var(--category-color) 45%, var(--c-border));
+  border-radius: var(--r-pill);
+  background-color: color-mix(in srgb, var(--category-color) 14%, var(--c-surface));
+  color: var(--category-color);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.category-badge[data-category='implementer'] {
+  --category-color: var(--category-implementer);
+}
+.category-badge[data-category='reviewer'] {
+  --category-color: var(--category-reviewer);
+}
+.category-badge[data-category='planner'] {
+  --category-color: var(--category-planner);
+}
+.category-badge[data-category='investigator'] {
+  --category-color: var(--category-investigator);
+}
+.category-badge[data-category='fixer'] {
+  --category-color: var(--category-fixer);
+}
+.category-badge[data-category='debater-refuter'] {
+  --category-color: var(--category-debater-refuter);
+}
+.category-badge[data-category='communicator'] {
+  --category-color: var(--category-communicator);
+}
+.category-badge[data-category='verifier'] {
+  --category-color: var(--category-verifier);
+}
+.category-badge[data-category='teacher-rubber-duck'] {
+  --category-color: var(--category-teacher-rubber-duck);
+}
+.category-badge[data-category='synthesizer-curator'] {
+  --category-color: var(--category-synthesizer-curator);
+}
+.category-badge[data-category='automator'] {
+  --category-color: var(--category-automator);
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-6);
+}
+
+.flavour-editor-text {
+  font-family: var(--font-mono);
+  min-height: 12em;
+}

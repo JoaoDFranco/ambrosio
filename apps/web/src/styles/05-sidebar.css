@@ -1,0 +1,114 @@
+/* Sidebar navigation, sections, and live status indicators. */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-w);
+  min-width: 0;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--c-surface) 82%, transparent);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border-right: var(--bw) solid var(--c-border-subtle);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+:root[data-sidebar='mini'] .sidebar,
+.app-shell[data-sidebar='mini'] .sidebar {
+  width: var(--sp-16);
+}
+
+:root[data-sidebar='off'] .sidebar,
+.app-shell[data-sidebar='off'] .sidebar {
+  width: 0;
+  border-right-width: 0;
+  visibility: hidden;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
+}
+
+.sidebar-section-label {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--c-text-muted);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  transition:
+    color var(--dur-instant) var(--ease-out),
+    background-color var(--dur-instant) var(--ease-out);
+}
+
+.sidebar-nav-item:hover {
+  color: var(--c-text);
+  background-color: var(--c-accent-a05);
+}
+
+.sidebar-nav-item[aria-current='page'] {
+  color: var(--c-text-strong);
+  background-color: var(--c-accent-a10);
+  font-weight: var(--fw-medium);
+}
+
+.status-dot {
+  width: var(--sp-3);
+  height: var(--sp-3);
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  background-color: var(--c-text-faint);
+}
+
+.status-dot[data-status='streaming'] {
+  background-color: var(--c-info);
+  animation: status-pulse var(--dur-slow) var(--ease-out) infinite;
+}
+
+.status-dot[data-status='running'] {
+  background-color: var(--c-live);
+  animation: status-pulse var(--dur-slow) var(--ease-out) infinite;
+}
+
+.status-dot[data-status='attention'] {
+  background-color: var(--c-warning);
+  animation: status-pulse var(--dur-slow) var(--ease-out) infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot[data-status='streaming'],
+  .status-dot[data-status='running'],
+  .status-dot[data-status='attention'] {
+    animation: none;
+  }
+}

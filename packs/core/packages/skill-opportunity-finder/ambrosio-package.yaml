@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: core/skill-opportunity-finder
+version: 1.0.0
+description: Finds workflow patterns that repeat and proposes new skills for them. It proposes only and never installs.
+license: Apache-2.0
+category: Automator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags:
+  - area:skills
+repoTags: []
+requiredPorts: []
+storageScope: ephemeral
+brainIngest: none
+spec:
+  lane: interactive
+  modelClass: planner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - pitfall
+      - decision
+    scope: from-history
+    maxTokens: 8000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh pr
+        - curl
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.workflow-observations@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.skill-proposals@1
+  budgets:
+    maxTurns: 15
+    timeoutSec: 600
+  evals: ''

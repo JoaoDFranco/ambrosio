@@ -1,0 +1,29 @@
+{
+  "data": {
+    "teams": {
+      "nodes": [
+        {
+          "id": "team-eng-id",
+          "key": "ENG",
+          "states": {
+            "nodes": [
+              {
+                "id": "state-done",
+                "name": "Done",
+                "type": "completed"
+              },
+              {
+                "id": "state-shipped",
+                "name": "Shipped",
+                "type": "completed"
+              }
+            ]
+          },
+          "labels": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  }
+}

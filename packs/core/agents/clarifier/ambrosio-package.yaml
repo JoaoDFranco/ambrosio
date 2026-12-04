@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: clarifier
+version: 0.1.0
+description: Turns dossier gaps into a small set of blocking or hygiene questions in questions.json.
+  Use after intake facts exist and before planning when sources cannot answer high-impact gaps.
+license: Apache-2.0
+category: Planner
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: planner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - question
+      - decision
+      - pitfall
+    scope: from-dossier
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.intake-dossier@1
+  outputs:
+    - path: questions.json
+      schema: ambrosio.intake-questions@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 600
+  evals: evals/

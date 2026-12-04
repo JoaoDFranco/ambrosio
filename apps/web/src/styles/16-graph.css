@@ -1,0 +1,172 @@
+/* Plan and PR dependency graph nodes, lanes, edges, and inferred markers. */
+
+.graph-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  overflow: auto;
+  background-color: var(--c-surface);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.graph-blocked-label {
+  margin: var(--sp-2) 0 var(--sp-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.graph-lane {
+  fill: none;
+  stroke: var(--c-border-subtle);
+  stroke-width: var(--bw-rail);
+}
+
+.graph-lane-label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  fill: var(--c-text-muted);
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node rect:not(.graph-node-focus-ring),
+.graph-node circle {
+  stroke: var(--c-border);
+  stroke-width: var(--bw);
+  fill: var(--c-surface-2);
+}
+
+.graph-node[data-ci='pending'] rect:not(.graph-node-focus-ring),
+.graph-node[data-ci='pending'] circle {
+  fill: color-mix(in srgb, var(--c-warning) 20%, var(--c-surface));
+  stroke: var(--c-warning);
+}
+
+.graph-node[data-ci='failing'] rect:not(.graph-node-focus-ring),
+.graph-node[data-ci='failing'] circle {
+  fill: color-mix(in srgb, var(--c-danger) 18%, var(--c-surface));
+  stroke: var(--c-danger);
+}
+
+.graph-node[data-ci='passing'] rect:not(.graph-node-focus-ring),
+.graph-node[data-ci='passing'] circle {
+  fill: color-mix(in srgb, var(--c-success) 18%, var(--c-surface));
+  stroke: var(--c-success);
+}
+
+.graph-node[data-review='waiting'] {
+  stroke-dasharray: none;
+}
+
+.graph-node[data-review='changes_requested'] rect:not(.graph-node-focus-ring),
+.graph-node[data-review='changes_requested'] circle {
+  stroke: var(--c-warning);
+  stroke-width: calc(var(--bw) * 2);
+}
+
+.graph-node[data-review='approved'] rect:not(.graph-node-focus-ring),
+.graph-node[data-review='approved'] circle {
+  stroke: var(--c-success);
+}
+
+.graph-node[data-blocked='true'] {
+  opacity: 0.85;
+}
+
+.graph-node[data-blocked='true'] rect:not(.graph-node-focus-ring),
+.graph-node[data-blocked='true'] circle {
+  fill: color-mix(in srgb, var(--c-danger) 10%, var(--c-surface));
+  stroke: var(--c-danger);
+  stroke-dasharray: var(--sp-2) var(--sp-2);
+}
+
+.graph-node:focus-visible {
+  outline: none;
+}
+
+.graph-node-focus-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0;
+  pointer-events: none;
+}
+
+.graph-node:focus-visible .graph-node-focus-ring {
+  /* SVG stroke maps the accent layer from --ring (see 00-tokens.css) */
+  stroke: var(--c-accent);
+  stroke-width: 2;
+  paint-order: stroke fill;
+}
+
+.graph-node[aria-pressed='true'] rect:not(.graph-node-focus-ring),
+.graph-node[aria-pressed='true'] circle {
+  stroke: var(--c-info);
+  stroke-width: calc(var(--bw) * 2);
+  paint-order: stroke fill;
+}
+
+.graph-node[data-critical-path='true'] rect:not(.graph-node-focus-ring),
+.graph-node[data-critical-path='true'] circle {
+  stroke: var(--c-accent);
+  stroke-width: calc(var(--bw) * 2);
+  fill: var(--c-accent-a10);
+}
+
+.graph-node[data-inferred='true'] rect:not(.graph-node-focus-ring),
+.graph-node[data-inferred='true'] circle {
+  stroke-dasharray: var(--sp-3) var(--sp-2);
+  opacity: 0.75;
+}
+
+.graph-edge {
+  fill: none;
+  stroke: var(--c-text-muted);
+  stroke-width: var(--bw-rail);
+}
+
+.graph-edge[data-kind='stacked_on'] {
+  stroke: var(--c-accent);
+  stroke-dasharray: none;
+}
+
+.graph-edge[data-kind='merge_after'] {
+  stroke: var(--c-info);
+  stroke-dasharray: var(--sp-4) var(--sp-3);
+}
+
+.graph-edge[data-kind='deploy_after'] {
+  stroke: var(--c-warning);
+  stroke-dasharray: var(--sp-2) var(--sp-3) var(--sp-1) var(--sp-3);
+}
+
+.graph-edge[data-kind='ships_with'] {
+  stroke: var(--c-success);
+  stroke-dasharray: var(--sp-6) var(--sp-2);
+}
+
+.graph-edge[data-inferred='true'] {
+  stroke-dasharray: var(--sp-1) var(--sp-3);
+  opacity: 0.65;
+}
+
+.graph-node-text {
+  font-family: var(--font-ui);
+  font-size: var(--fs-2xs);
+  fill: var(--c-text);
+}
+
+.graph-edge-label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-2xs);
+  fill: var(--c-text-faint);
+}
+
+.graph-edge[data-inferred='true'] + .graph-edge-label,
+.graph-edge-label[data-inferred='true'] {
+  font-style: italic;
+  fill: var(--c-text-muted);
+}

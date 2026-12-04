@@ -1,0 +1,38 @@
+{
+  "schema": "ambrosio.ticket/documentation@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567899",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/documentation",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Update docs",
+  "sections": {
+    "audience": "Ticket Studio users",
+    "affected_slab_topics": ["Ticket authoring", "Definition of Ready"],
+    "outline": ["Overview of exemplars", "How to add a new flavour"],
+    "acceptance_criteria": [
+      {
+        "id": "ac1",
+        "text": "Doc is good enough."
+      }
+    ]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal",
+  "antiExample": true,
+  "violatedRule": "one-testable-item-per-line"
+}

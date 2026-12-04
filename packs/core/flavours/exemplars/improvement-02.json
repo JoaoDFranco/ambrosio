@@ -1,0 +1,32 @@
+{
+  "schema": "ambrosio.ticket/improvement@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567892",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/improvement",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Link anti-examples from flavour manifests",
+  "sections": {
+    "problem": "Writers lack negative examples for each flavour.",
+    "proposal": "Add one anti-example JSON per flavour with a violatedRule field.",
+    "benefit": "Fewer invalid tickets reach review.",
+    "effort": "1 day",
+    "risks": ["Authors copy anti-example titles verbatim"]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal"
+}

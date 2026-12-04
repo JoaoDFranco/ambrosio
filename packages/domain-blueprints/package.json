@@ -1,0 +1,21 @@
+{
+  "name": "@ambrosio/domain-blueprints",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/domain-blueprints",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  }
+}

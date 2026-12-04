@@ -1,0 +1,37 @@
+{
+  "schema": "ambrosio.ticket/production-change@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567899",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/production-change",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Deploy now",
+  "sections": {
+    "change": "Enable core flavour pack in staging workspace.",
+    "blast_radius": "Ticket Studio drafting only; no production customer traffic.",
+    "pre_checks": ["TBD"],
+    "dry_run": "Load flavours in a local workspace and run conformance tests.",
+    "steps": ["Publish pack artifact", "Restart staging server"],
+    "rollback": "Revert pack version and restart server.",
+    "approval_boundary": "Requires platform owner approval token.",
+    "verification": ["Conformance suite passes on staging"]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal",
+  "antiExample": true,
+  "violatedRule": "no-placeholder-text"
+}

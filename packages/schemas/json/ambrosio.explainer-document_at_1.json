@@ -1,0 +1,858 @@
+{
+  "$id": "ambrosio.explainer-document@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "level": {
+                    "maximum": 6,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "heading",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "level",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "paragraph",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "cites": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "summary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text",
+                  "cites"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "callout",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "ordered": {
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "const": "list",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "ordered",
+                  "items"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "headers": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "rows": {
+                    "items": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "table",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "headers",
+                  "rows"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "additionalItems": false,
+                    "items": [
+                      {
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      {
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    ],
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "path": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "repo": {
+                    "pattern": "^[^/\\s]+/[^/\\s]+$",
+                    "type": "string"
+                  },
+                  "sha": {
+                    "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "code",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "repo",
+                  "path",
+                  "sha",
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "cites": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "format": {
+                    "anyOf": [
+                      {
+                        "const": "mermaid",
+                        "type": "string"
+                      },
+                      {
+                        "const": "graph",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "diagram",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "format",
+                  "source",
+                  "cites"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "steps": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "detail": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "detail"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "data-flow",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "steps"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "events": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "when": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "when",
+                        "label"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "timeline",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "events"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "columns": {
+                    "additionalItems": false,
+                    "items": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "rows": {
+                    "items": {
+                      "additionalItems": false,
+                      "items": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ],
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "comparison",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "columns",
+                  "rows"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "answerCites": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "check",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "question",
+                  "answerCites"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "explainerId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "freeform": {
+          "const": false,
+          "type": "boolean"
+        },
+        "subject": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "const": "pr",
+                  "type": "string"
+                },
+                {
+                  "const": "unit",
+                  "type": "string"
+                },
+                {
+                  "const": "file",
+                  "type": "string"
+                },
+                {
+                  "const": "symbol",
+                  "type": "string"
+                },
+                {
+                  "const": "chat",
+                  "type": "string"
+                }
+              ]
+            },
+            "ref": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "explainerId",
+        "subject",
+        "blocks",
+        "freeform"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "level": {
+                    "maximum": 6,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "heading",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "level",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "paragraph",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "cites": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "summary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text",
+                  "cites"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "callout",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "text"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "items": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "ordered": {
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "const": "list",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "ordered",
+                  "items"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "headers": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "rows": {
+                    "items": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "table",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "headers",
+                  "rows"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "additionalItems": false,
+                    "items": [
+                      {
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      {
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    ],
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "path": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "repo": {
+                    "pattern": "^[^/\\s]+/[^/\\s]+$",
+                    "type": "string"
+                  },
+                  "sha": {
+                    "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "code",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "repo",
+                  "path",
+                  "sha",
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "cites": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "format": {
+                    "anyOf": [
+                      {
+                        "const": "mermaid",
+                        "type": "string"
+                      },
+                      {
+                        "const": "graph",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "diagram",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "format",
+                  "source",
+                  "cites"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "steps": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "detail": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "detail"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "data-flow",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "steps"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "events": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "when": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "when",
+                        "label"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "timeline",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "events"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "columns": {
+                    "additionalItems": false,
+                    "items": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "rows": {
+                    "items": {
+                      "additionalItems": false,
+                      "items": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ],
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "comparison",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "columns",
+                  "rows"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "answerCites": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "check",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "question",
+                  "answerCites"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "explainerId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "freeform": {
+          "const": true,
+          "type": "boolean"
+        },
+        "html": {
+          "type": "string"
+        },
+        "subject": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "anyOf": [
+                {
+                  "const": "pr",
+                  "type": "string"
+                },
+                {
+                  "const": "unit",
+                  "type": "string"
+                },
+                {
+                  "const": "file",
+                  "type": "string"
+                },
+                {
+                  "const": "symbol",
+                  "type": "string"
+                },
+                {
+                  "const": "chat",
+                  "type": "string"
+                }
+              ]
+            },
+            "ref": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "explainerId",
+        "subject",
+        "blocks",
+        "freeform",
+        "html"
+      ],
+      "type": "object"
+    }
+  ]
+}

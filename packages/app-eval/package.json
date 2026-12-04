@@ -1,0 +1,21 @@
+{
+  "name": "@ambrosio/app-eval",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-eval",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/domain-knowledge": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  }
+}

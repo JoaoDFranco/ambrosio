@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: core/agent-empathy-prompt-fixer
+version: 1.0.0
+description: Rewrites a loose prompt into exactly six sections so another agent can act on it without guessing.
+license: Apache-2.0
+category: Fixer
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags:
+  - area:prompting
+repoTags: []
+requiredPorts: []
+storageScope: ephemeral
+brainIngest: none
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - convention
+      - pitfall
+    scope: from-request
+    maxTokens: 8000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh pr
+        - curl
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.prompt-text@1
+  outputs:
+    - path: prompt.md
+      schema: ambrosio.fixed-prompt@1
+  budgets:
+    maxTurns: 8
+    timeoutSec: 300
+  evals: ''

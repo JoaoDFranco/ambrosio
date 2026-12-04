@@ -1,0 +1,383 @@
+{
+  "$id": "ambrosio.pr-snapshot@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "blockedBy": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "environment": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "kind": {
+                "anyOf": [
+                  {
+                    "const": "stacked_on",
+                    "type": "string"
+                  },
+                  {
+                    "const": "merge_after",
+                    "type": "string"
+                  },
+                  {
+                    "const": "deploy_after",
+                    "type": "string"
+                  },
+                  {
+                    "const": "ships_with",
+                    "type": "string"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "const": "inferred",
+                    "type": "string"
+                  },
+                  {
+                    "const": "agent_plan",
+                    "type": "string"
+                  },
+                  {
+                    "const": "body_marker",
+                    "type": "string"
+                  },
+                  {
+                    "const": "human",
+                    "type": "string"
+                  }
+                ]
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "const": "open",
+                    "type": "string"
+                  },
+                  {
+                    "const": "satisfied",
+                    "type": "string"
+                  },
+                  {
+                    "const": "dismissed",
+                    "type": "string"
+                  }
+                ]
+              },
+              "to": {
+                "pattern": "^[^/\\s]+/[^#\\s]+#[1-9][0-9]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "status",
+              "to"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "environment": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "gate": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "kind": {
+                "anyOf": [
+                  {
+                    "const": "stacked_on",
+                    "type": "string"
+                  },
+                  {
+                    "const": "merge_after",
+                    "type": "string"
+                  },
+                  {
+                    "const": "deploy_after",
+                    "type": "string"
+                  },
+                  {
+                    "const": "ships_with",
+                    "type": "string"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "const": "inferred",
+                    "type": "string"
+                  },
+                  {
+                    "const": "agent_plan",
+                    "type": "string"
+                  },
+                  {
+                    "const": "body_marker",
+                    "type": "string"
+                  },
+                  {
+                    "const": "human",
+                    "type": "string"
+                  }
+                ]
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "const": "open",
+                    "type": "string"
+                  },
+                  {
+                    "const": "satisfied",
+                    "type": "string"
+                  },
+                  {
+                    "const": "dismissed",
+                    "type": "string"
+                  }
+                ]
+              },
+              "to": {
+                "pattern": "^[^/\\s]+/[^#\\s]+#[1-9][0-9]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "status",
+              "gate"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "pr": {
+      "additionalProperties": false,
+      "properties": {
+        "authoredByAgent": {
+          "type": "boolean"
+        },
+        "ci": {
+          "additionalProperties": false,
+          "properties": {
+            "failing": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "excerpt"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "const": "pending",
+                  "type": "string"
+                },
+                {
+                  "const": "failing",
+                  "type": "string"
+                },
+                {
+                  "const": "passing",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "failing"
+          ],
+          "type": "object"
+        },
+        "createdAt": {
+          "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+          "type": "string"
+        },
+        "draft": {
+          "type": "boolean"
+        },
+        "mergeable": {
+          "anyOf": [
+            {
+              "const": "MERGEABLE",
+              "type": "string"
+            },
+            {
+              "const": "CONFLICTING",
+              "type": "string"
+            },
+            {
+              "const": "UNKNOWN",
+              "type": "string"
+            }
+          ]
+        },
+        "mergeStateStatus": {
+          "anyOf": [
+            {
+              "const": "BEHIND",
+              "type": "string"
+            },
+            {
+              "const": "BLOCKED",
+              "type": "string"
+            },
+            {
+              "const": "CLEAN",
+              "type": "string"
+            },
+            {
+              "const": "DIRTY",
+              "type": "string"
+            },
+            {
+              "const": "DRAFT",
+              "type": "string"
+            },
+            {
+              "const": "HAS_HOOKS",
+              "type": "string"
+            },
+            {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            {
+              "const": "UNSTABLE",
+              "type": "string"
+            }
+          ]
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "repo": {
+          "pattern": "^[^/\\s]+/[^/\\s]+$",
+          "type": "string"
+        },
+        "reviewDecision": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "const": "APPROVED",
+                  "type": "string"
+                },
+                {
+                  "const": "CHANGES_REQUESTED",
+                  "type": "string"
+                },
+                {
+                  "const": "REVIEW_REQUIRED",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "anyOf": [
+            {
+              "const": "OPEN",
+              "type": "string"
+            },
+            {
+              "const": "CLOSED",
+              "type": "string"
+            },
+            {
+              "const": "MERGED",
+              "type": "string"
+            }
+          ]
+        },
+        "ticketKeys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "unresolvedThreads": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "workItemExternalKey": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "repo",
+        "number",
+        "title",
+        "createdAt",
+        "authoredByAgent",
+        "state",
+        "draft",
+        "mergeable",
+        "mergeStateStatus",
+        "reviewDecision",
+        "ci",
+        "unresolvedThreads",
+        "ticketKeys",
+        "workItemExternalKey"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "pr",
+    "dependencies",
+    "blockedBy"
+  ],
+  "type": "object"
+}

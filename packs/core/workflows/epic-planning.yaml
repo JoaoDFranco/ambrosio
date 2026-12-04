@@ -1,0 +1,60 @@
+# Epic planning: draft child tickets locally; ticket publish only after gate approval.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: epic-planning
+  version: 1.0.0
+spec:
+  steps:
+    - id: intake
+      kind: agent
+      uses: intake
+      mandatory: true
+    - id: confirm-spec
+      kind: gate
+      mandatory: true
+      approvalAction: intake.confirm
+      skipWhen: baseline-unchanged
+    - id: orchestrate
+      kind: agent
+      uses: orchestrate
+      enabledBy: orchestrator.enabled
+    - id: approve-plan
+      kind: gate
+      mandatory: true
+      approvalAction: plan.approve
+    - id: refresh-spec
+      kind: deterministic
+      action: ticket.sync-spec
+    - id: research
+      kind: agent
+      blueprint: researcher
+      outputs:
+        - research.md
+    - id: plan
+      kind: agent
+      blueprint: planner
+      inputs:
+        - research.md
+      outputs:
+        - plan.json
+        - plan.md
+    - id: approve-impl-plan
+      kind: gate
+    - id: draft-children
+      kind: agent
+      blueprint: ticket-writer
+      outputs:
+        - child-tickets/
+    - id: approve-publish
+      kind: gate
+      approvalAction: ticket.issue.create
+    - id: publish-children
+      kind: deterministic
+      action: ticket.issue.create
+      approvalAction: ticket.issue.create
+    - id: retrospective
+      kind: agent
+      blueprint: retrospective
+    - id: approve-learning
+      kind: gate

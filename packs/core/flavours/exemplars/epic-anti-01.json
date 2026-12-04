@@ -1,0 +1,46 @@
+{
+  "schema": "ambrosio.ticket/epic@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567899",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/epic",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Epic",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Was delivering flavours without validation",
+  "sections": {
+    "goal": "Ship twelve core ticket flavours with exemplars for Ticket Studio.",
+    "scope_in": ["YAML flavour manifests", "Synthetic exemplar tickets"],
+    "scope_out": ["Team-specific flavour overlays", "Ticket publish automation"],
+    "acceptance_criteria": [
+      {
+        "id": "ac1",
+        "text": "Ticket Studio lists all twelve core flavours."
+      },
+      {
+        "id": "ac2",
+        "text": "Each flavour validates against the shared schema."
+      }
+    ],
+    "rollout": "Land behind an internal flag, then enable for the team profile.",
+    "feature_flags": ["console.ticketFlavours"],
+    "monitoring_and_risk_checklist": ["Alert if flavour validation error rate exceeds 1%."],
+    "tickets": ["Task: wire flavour registry", "Task: add conformance tests"]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal",
+  "antiExample": true,
+  "violatedRule": "title-is-imperative"
+}

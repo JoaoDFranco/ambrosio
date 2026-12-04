@@ -1,0 +1,72 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/epic
+  version: 1.0.0
+  description: Epic that scopes work, rollout, and mandatory child tickets.
+spec:
+  target:
+    kind: Epic
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: goal
+      heading: Goal
+      required: true
+      format: paragraph
+    - key: scope_in
+      heading: Scope (in)
+      required: true
+      format: bullets
+    - key: scope_out
+      heading: Scope (out)
+      required: true
+      format: bullets
+    - key: acceptance_criteria
+      heading: Acceptance criteria
+      required: true
+      format: checklist
+    - key: rollout
+      heading: Rollout
+      required: true
+      format: paragraph
+    - key: feature_flags
+      heading: Feature flags
+      required: false
+      format: bullets
+    - key: monitoring_and_risk_checklist
+      heading: Monitoring and Risk checklist
+      required: true
+      format: checklist
+    - key: tickets
+      heading: Tickets
+      required: true
+      format: bullets
+      guidance: 'Mandatory child tickets with owners and rough sizing.'
+  rules:
+    - title-is-imperative
+    - acceptance-criteria-are-checklist
+    - one-testable-item-per-line
+    - no-placeholder-text
+    - has-out-of-scope
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/epic-01.json
+      - exemplars/epic-02.json
+    antiExamples:
+      - exemplars/epic-anti-01.json
+  workflow: epic-planning

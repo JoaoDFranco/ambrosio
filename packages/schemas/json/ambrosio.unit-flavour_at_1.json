@@ -1,0 +1,168 @@
+{
+  "$id": "ambrosio.unit-flavour@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "doc": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "meeting": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "slack": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "tests": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "code",
+        "tests",
+        "doc",
+        "meeting",
+        "slack"
+      ],
+      "type": "object"
+    },
+    "curationReviewDays": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "dok": {
+      "items": {
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "extractors": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "halfLifeDays": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "key": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "type": "string"
+    },
+    "memoryType": {
+      "anyOf": [
+        {
+          "const": "episodic",
+          "type": "string"
+        },
+        {
+          "const": "semantic",
+          "type": "string"
+        },
+        {
+          "const": "procedural",
+          "type": "string"
+        },
+        {
+          "const": "normative",
+          "type": "string"
+        },
+        {
+          "const": "meta",
+          "type": "string"
+        }
+      ]
+    },
+    "requiresHumanAuthorship": {
+      "type": "boolean"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "properties": {
+          "patternProperties": {
+            "^(.*)$": {}
+          },
+          "type": "object"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "required",
+        "properties"
+      ],
+      "type": "object"
+    },
+    "template": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "verification": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "key",
+    "memoryType",
+    "schema",
+    "verification",
+    "halfLifeDays",
+    "authority",
+    "dok",
+    "template",
+    "extractors"
+  ],
+  "type": "object"
+}

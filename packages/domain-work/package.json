@@ -1,0 +1,27 @@
+{
+  "name": "@ambrosio/domain-work",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/domain-work",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "MANDATORY_GATE_KINDS": "./src/gate.ts",
+      "PlanDiff": "./src/plan/plan.ts",
+      "PlanValidationReport": "./src/plan/plan.ts",
+      "PlanViolation": "./src/plan/plan.ts",
+      "PlanViolationCode": "./src/plan/plan.ts"
+    }
+  }
+}

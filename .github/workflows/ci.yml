@@ -1,0 +1,247 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PNPM_VERSION: '10.11.0'
+
+jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    name: Path filters
+    runs-on: ubuntu-latest
+    outputs:
+      database: ${{ steps.filter.outputs.database }}
+      schemas: ${{ steps.filter.outputs.schemas }}
+      licences: ${{ steps.filter.outputs.licences }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            database:
+              - 'db/**'
+              - 'docker/postgres/**'
+              - 'pnpm-lock.yaml'
+              - 'packages/**'
+              - 'apps/**'
+            schemas:
+              - 'packages/schemas/**'
+              - 'pnpm-lock.yaml'
+            licences:
+              - 'pnpm-lock.yaml'
+              - 'package.json'
+              - 'packages/**/package.json'
+              - 'scripts/check-oss-licenses.mjs'
+              - 'scripts/oss-license-exceptions.json'
+              - 'scripts/generate-sbom.mjs'
+
+  checks:
+    name: Lint, typecheck, test and guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Dependency rules
+        run: pnpm depcruise
+      - name: Identifier scan
+        run: pnpm check:identifiers
+      - name: Migration lint
+        run: pnpm check:migrations --base origin/${{ github.base_ref || 'main' }}
+      - name: Stub scan
+        run: pnpm check:stubs
+      - name: Reference scan
+        run: pnpm check:references
+      - name: SPDX headers
+        run: pnpm check:spdx
+      - name: Zero-vendor guard
+        run: pnpm check:zero-jira-core
+      - name: Production licence scan
+        run: pnpm check:oss-licenses
+      - name: Qualified SQL scan
+        run: pnpm check:qualified-sql
+      - name: Barrel check
+        run: pnpm check:barrels
+      - name: Package graph check
+        run: pnpm check:graph
+      - name: Tool tests
+        run: pnpm test:tools
+
+  database:
+    name: PostgreSQL, Flyway and database tests
+    needs: changes
+    if: >-
+      always() &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && needs.changes.outputs.database == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: ambrosio_bootstrap
+          POSTGRES_PASSWORD: ci-bootstrap-password
+          POSTGRES_DB: ambrosio_ci
+          AMBROSIO_OWNER_PASSWORD: ci-owner-password
+          AMBROSIO_APP_PASSWORD: ci-app-password
+          AMBROSIO_SQL_RO_PASSWORD: ci-ro-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ambrosio_bootstrap -d ambrosio_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      AMBROSIO_TEST_DATABASE_URL: postgres://ambrosio_app:ci-app-password@127.0.0.1:5432/ambrosio_ci
+      AMBROSIO_OWNER_PASSWORD: ci-owner-password
+      AMBROSIO_SQL_RO_PASSWORD: ci-ro-password
+      FLYWAY_URL: jdbc:postgresql://127.0.0.1:5432/ambrosio_ci
+      FLYWAY_USER: ambrosio_owner
+      FLYWAY_PASSWORD: ci-owner-password
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Bootstrap database roles
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql-client
+          export PGPASSWORD=ci-bootstrap-password
+          until pg_isready -h 127.0.0.1 -p 5432 -U ambrosio_bootstrap -d ambrosio_ci; do sleep 2; done
+          docker/postgres/initdb/01-roles.sh
+          docker/postgres/initdb/02-extensions.sh
+        env:
+          POSTGRES_USER: ambrosio_bootstrap
+          POSTGRES_DB: ambrosio_ci
+          AMBROSIO_OWNER_PASSWORD: ci-owner-password
+          AMBROSIO_APP_PASSWORD: ci-app-password
+          AMBROSIO_SQL_RO_PASSWORD: ci-ro-password
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+      - name: Flyway migrate (baseline and repeatable files)
+        run: |
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/db/flyway.toml:/flyway/conf/flyway.toml:ro" \
+            -v "$GITHUB_WORKSPACE/db/migrations:/flyway/sql:ro" \
+            -e FLYWAY_CONFIG_FILES=/flyway/conf/flyway.toml \
+            -e FLYWAY_URL \
+            -e FLYWAY_USER \
+            -e FLYWAY_PASSWORD \
+            flyway/flyway:11-alpine migrate
+      - name: Flyway validate
+        run: |
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/db/flyway.toml:/flyway/conf/flyway.toml:ro" \
+            -v "$GITHUB_WORKSPACE/db/migrations:/flyway/sql:ro" \
+            -e FLYWAY_CONFIG_FILES=/flyway/conf/flyway.toml \
+            -e FLYWAY_URL \
+            -e FLYWAY_USER \
+            -e FLYWAY_PASSWORD \
+            flyway/flyway:11-alpine validate
+      - name: Database-gated suites
+        run: pnpm exec vitest run --project packages --project apps --project apps-web --project db-migrations
+
+  schema-export:
+    name: JSON Schema export drift
+    needs: changes
+    if: >-
+      always() &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && needs.changes.outputs.schemas == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Export schemas
+        if: ${{ hashFiles('packages/schemas/scripts/export-json-schemas.ts') != '' }}
+        run: pnpm schemas:export
+      - name: Fail on generated drift
+        if: ${{ hashFiles('packages/schemas/scripts/export-json-schemas.ts') != '' }}
+        run: |
+          git add -N packages/schemas/json 2>/dev/null || true
+          git diff --exit-code -- packages/schemas/json
+      - name: Schema export not wired yet
+        if: ${{ hashFiles('packages/schemas/scripts/export-json-schemas.ts') == '' }}
+        run: echo "Skipping schema export until export-json-schemas.ts is present."
+
+  licences:
+    name: Production licence denylist
+    needs: changes
+    if: >-
+      always() &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && needs.changes.outputs.licences == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Check dependency licences
+        run: pnpm check:oss-licenses
+      - name: Generate software bill of materials
+        run: pnpm sbom --out "$RUNNER_TEMP/sbom.cdx.json"

@@ -1,0 +1,12 @@
+{
+  "id": "act005",
+  "date": "2026-01-15T10:05:00.000Z",
+  "type": "commentCard",
+  "data": {
+    "text": "Posted body\n\n<!-- ambrosio:idem:idem-1 -->"
+  },
+  "memberCreator": {
+    "id": "m1",
+    "fullName": "Ada Example"
+  }
+}

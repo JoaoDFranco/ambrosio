@@ -1,0 +1,19 @@
+{
+  "name": "@ambrosio/mcp-server",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project apps --dir apps/mcp-server",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0"
+  }
+}

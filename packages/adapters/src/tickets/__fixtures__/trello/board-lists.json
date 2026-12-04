@@ -1,0 +1,18 @@
+[
+  {
+    "id": "list-todo",
+    "name": "To Do"
+  },
+  {
+    "id": "list-doing",
+    "name": "Doing"
+  },
+  {
+    "id": "list-review",
+    "name": "Review"
+  },
+  {
+    "id": "list-done",
+    "name": "Done"
+  }
+]

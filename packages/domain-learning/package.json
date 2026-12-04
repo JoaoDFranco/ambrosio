@@ -1,0 +1,25 @@
+{
+  "name": "@ambrosio/domain-learning",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/domain-learning",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "ts-fsrs": "^4.4.0"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "BagReferenceIntent": "./src/improver.ts",
+      "defaultImproverCandidate": "./src/improver.ts"
+    }
+  }
+}

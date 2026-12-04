@@ -1,0 +1,53 @@
+# Read-only intake: snapshot, research, dossier synthesis, and spec confirmation before planning.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: intake
+  version: 1.0.0
+spec:
+  mandatory: true
+  budgets:
+    setting: intake.budgets
+  maxQuestionsPerRound:
+    setting: intake.maxQuestionsPerRound
+  maxRounds:
+    setting: intake.maxRounds
+  steps:
+    - id: snapshot
+      kind: deterministic
+      action: ticket.snapshot
+      readOnly: true
+    - id: precompute
+      kind: deterministic
+      action: intake.precompute
+      readOnly: true
+    - id: research
+      kind: agent
+      blueprint: orchestrator
+      mode: ask
+      readOnly: true
+    - id: research-slices
+      kind: agent
+      blueprint: intake-researcher
+      mode: ask
+      readOnly: true
+      parallel: true
+      foreach: intake.researchSlices
+      skipWhen: depth-not-deep
+    - id: synthesize
+      kind: agent
+      blueprint: orchestrator
+      readOnly: true
+      outputs:
+        - intake-dossier.json
+    - id: ask
+      kind: agent
+      blueprint: clarifier
+      readOnly: true
+      outputs:
+        - questions.json
+    - id: confirm-spec
+      kind: gate
+      mandatory: true
+      approvalAction: intake.confirm
+      skipWhen: baseline-unchanged

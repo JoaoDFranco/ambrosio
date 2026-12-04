@@ -1,0 +1,38 @@
+{
+  "$id": "ambrosio.policy-bundle@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "brainlifts": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9._-]*@r[1-9][0-9]*$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "bundleHash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "conventions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bundleHash",
+    "rules",
+    "brainlifts",
+    "conventions"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: meeting-extractor
+version: 0.1.0
+description: Turns meeting notes into meeting-note and decision proposals with action items. Use on
+  uploaded or pasted transcripts; never scores individuals or writes externally.
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - meeting-note
+      - decision
+      - action-item
+    scope: from-ingest-source
+    maxTokens: 10000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.ingest-source@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.knowledge-proposals@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 900
+  evals: evals/

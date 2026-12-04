@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a change to what Ambrosio does.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do and where Ambrosio gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The behaviour you want. Mention the screen, CLI command or API route it touches.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety
+      description: Does this add an external write, read new secrets or change what reaches a prompt? Say how it stays behind approvals.

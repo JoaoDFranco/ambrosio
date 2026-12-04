@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: curator
+version: 0.1.0
+description: "Proposes small brain maintenance deltas with evidence: staleness, contradictions,
+  merges, condensation, orphans, gaps and deprecation with successors. Never hard-deletes or writes
+  canonical insight text."
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - concept
+      - finding
+      - question
+      - code-map
+    scope: from-curation-scope
+    maxTokens: 16000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.curation-scope@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.curation-proposals@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 1800
+  evals: evals/

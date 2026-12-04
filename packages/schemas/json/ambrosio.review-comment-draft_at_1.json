@@ -1,0 +1,177 @@
+{
+  "$id": "ambrosio.review-comment-draft@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "const": "post",
+              "type": "string"
+            },
+            {
+              "const": "edit",
+              "type": "string"
+            }
+          ]
+        },
+        "finding": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "comment",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "const": "LEFT",
+              "type": "string"
+            },
+            {
+              "const": "RIGHT",
+              "type": "string"
+            }
+          ]
+        },
+        "startLine": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "finding",
+        "decision",
+        "path",
+        "line",
+        "side",
+        "body",
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "const": "post",
+              "type": "string"
+            },
+            {
+              "const": "edit",
+              "type": "string"
+            }
+          ]
+        },
+        "finding": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "inReplyToCommentId": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "reply",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "const": "LEFT",
+              "type": "string"
+            },
+            {
+              "const": "RIGHT",
+              "type": "string"
+            }
+          ]
+        },
+        "startLine": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "finding",
+        "decision",
+        "path",
+        "line",
+        "side",
+        "body",
+        "kind",
+        "inReplyToCommentId"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "private",
+          "type": "string"
+        },
+        "finding": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding",
+        "decision"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "drop",
+          "type": "string"
+        },
+        "finding": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding",
+        "decision"
+      ],
+      "type": "object"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: digest-writer
+version: 0.1.0
+description: Turns computed digest data into cited prose for overnight, daily or weekly digests.
+  Adds no numbers or list items absent from the input and writes nothing about individuals'
+  performance.
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: writer
+  thinking: low
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - decision
+      - finding
+      - pitfall
+    scope: from-digest-computed
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.digest-computed@1
+  outputs:
+    - path: digest.md
+      schema: ambrosio.digest-prose@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 1200
+  evals: evals/

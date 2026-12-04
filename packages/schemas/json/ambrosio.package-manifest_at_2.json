@@ -1,0 +1,459 @@
+{
+  "$id": "ambrosio.package-manifest@2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "ambrosio/v2",
+      "type": "string"
+    },
+    "brainIngest": {
+      "anyOf": [
+        {
+          "const": "full",
+          "type": "string"
+        },
+        {
+          "const": "lessons_only",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "type": "string"
+        }
+      ]
+    },
+    "category": {
+      "anyOf": [
+        {
+          "const": "Implementer",
+          "type": "string"
+        },
+        {
+          "const": "Reviewer",
+          "type": "string"
+        },
+        {
+          "const": "Planner",
+          "type": "string"
+        },
+        {
+          "const": "Investigator",
+          "type": "string"
+        },
+        {
+          "const": "Fixer",
+          "type": "string"
+        },
+        {
+          "const": "Debater/Refuter",
+          "type": "string"
+        },
+        {
+          "const": "Communicator",
+          "type": "string"
+        },
+        {
+          "const": "Verifier",
+          "type": "string"
+        },
+        {
+          "const": "Teacher/Rubber-Duck",
+          "type": "string"
+        },
+        {
+          "const": "Synthesizer/Curator",
+          "type": "string"
+        },
+        {
+          "const": "Automator",
+          "type": "string"
+        }
+      ]
+    },
+    "contentHash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 400,
+      "minLength": 1,
+      "type": "string"
+    },
+    "featureTags": {
+      "items": {
+        "pattern": "^(feature|area):[a-z0-9][a-z0-9-]*$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "installScript": {
+      "additionalProperties": false,
+      "properties": {
+        "entry": {
+          "pattern": "^scripts/[A-Za-z0-9._-]+$",
+          "type": "string"
+        },
+        "sandbox": {
+          "const": "docker-none-net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sandbox",
+        "entry"
+      ],
+      "type": "object"
+    },
+    "key": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "type": "string"
+    },
+    "kind": {
+      "const": "AgentPackage",
+      "type": "string"
+    },
+    "knowledgeBagRef": {
+      "type": "string"
+    },
+    "license": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "preferredModelRole": {
+      "anyOf": [
+        {
+          "const": "carbon_max",
+          "type": "string"
+        },
+        {
+          "const": "opus_max",
+          "type": "string"
+        },
+        {
+          "const": "local_jev",
+          "type": "string"
+        }
+      ]
+    },
+    "repoTags": {
+      "items": {
+        "pattern": "^repo:[A-Za-z0-9._/-]+$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "requiredPorts": {
+      "items": {
+        "pattern": "^[A-Z][A-Za-z]+Port$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "sidecar": {
+      "additionalProperties": false,
+      "properties": {
+        "encryption": {
+          "const": "age-keychain",
+          "type": "string"
+        },
+        "relativeDir": {
+          "pattern": "^sidecars/[a-z0-9][a-z0-9-]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "encryption",
+        "relativeDir"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "additionalProperties": false,
+          "properties": {
+            "maxCostUsd": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxTurns": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "timeoutSec": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "timeoutSec"
+          ],
+          "type": "object"
+        },
+        "context": {
+          "additionalProperties": false,
+          "properties": {
+            "knowledgeFlavours": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "maxTokens": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "knowledgeFlavours",
+            "scope",
+            "maxTokens"
+          ],
+          "type": "object"
+        },
+        "evals": {
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schema"
+          ],
+          "type": "object"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "lane": {
+          "anyOf": [
+            {
+              "const": "interactive",
+              "type": "string"
+            },
+            {
+              "const": "background",
+              "type": "string"
+            }
+          ]
+        },
+        "modelClass": {
+          "anyOf": [
+            {
+              "const": "fast-coder",
+              "type": "string"
+            },
+            {
+              "const": "planner",
+              "type": "string"
+            },
+            {
+              "const": "writer",
+              "type": "string"
+            },
+            {
+              "const": "deep-reasoner",
+              "type": "string"
+            },
+            {
+              "const": "reviewer",
+              "type": "string"
+            },
+            {
+              "const": "verifier",
+              "type": "string"
+            }
+          ]
+        },
+        "outputs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "schema": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "schema"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "rubrics": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "runtime": {
+          "items": {
+            "anyOf": [
+              {
+                "const": "cursor-sdk-local",
+                "type": "string"
+              },
+              {
+                "const": "cursor-cli",
+                "type": "string"
+              },
+              {
+                "const": "cursor-cloud",
+                "type": "string"
+              },
+              {
+                "const": "claude-code",
+                "type": "string"
+              },
+              {
+                "const": "manual",
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "thinking": {
+          "anyOf": [
+            {
+              "const": "low",
+              "type": "string"
+            },
+            {
+              "const": "medium",
+              "type": "string"
+            },
+            {
+              "const": "high",
+              "type": "string"
+            }
+          ]
+        },
+        "tools": {
+          "additionalProperties": false,
+          "properties": {
+            "mcp": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "network": {
+              "type": "boolean"
+            },
+            "shell": {
+              "additionalProperties": false,
+              "properties": {
+                "allow": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "deny": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "allow",
+                "deny"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "shell",
+            "mcp",
+            "network"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "lane",
+        "modelClass",
+        "thinking",
+        "runtime",
+        "instructions",
+        "skills",
+        "rubrics",
+        "context",
+        "tools",
+        "inputs",
+        "outputs",
+        "budgets",
+        "evals"
+      ],
+      "type": "object"
+    },
+    "storageScope": {
+      "anyOf": [
+        {
+          "const": "brain",
+          "type": "string"
+        },
+        {
+          "const": "external_sidecar",
+          "type": "string"
+        },
+        {
+          "const": "ephemeral",
+          "type": "string"
+        }
+      ]
+    },
+    "version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "type": "string"
+    },
+    "writingStandard": {
+      "const": "ASD-STE100",
+      "type": "string"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "key",
+    "version",
+    "description",
+    "license",
+    "category",
+    "writingStandard",
+    "preferredModelRole",
+    "featureTags",
+    "repoTags",
+    "requiredPorts",
+    "storageScope",
+    "brainIngest",
+    "spec"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,1 @@
+{"key":"researcher/ref/cite-locators@r1","agents":["researcher"],"layer":"public","kind":"convention","body":"Prefer gh locators and logged reads over paraphrase; mark code-behaviour verified only at a recorded SHA.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.35,"usage":{"injected":0,"cited":0}}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: PackageFlavour
+key: core/witty-sparring
+basePackage:
+  key: core/refute-debate-agent
+  versionRange: ^1.0.0
+tone: witty
+promptOverlay: |
+  Use dry humour and playful wording. Keep every turn short and factual.
+  This flavour changes tone only. It never changes a word cap, a citation rule or a round cap.

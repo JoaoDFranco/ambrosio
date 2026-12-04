@@ -1,0 +1,34 @@
+{
+  "schema": "ambrosio.ticket/investigation@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567891",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/investigation",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Fix investigation flavour section replacement",
+  "sections": {
+    "context": "Ticket validation fails only for investigation drafts.",
+    "symptoms_and_evidence": ["Missing customer impact section in preview"],
+    "hypotheses": ["Section list still inherits spike sections"],
+    "steps_taken": ["Compared investigation manifest with spike parent"],
+    "findings": "sectionsMode replace was omitted in a draft manifest.",
+    "next_actions": ["Fix manifest and add conformance coverage"],
+    "customer_impact": "Low; internal authoring tool only."
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal"
+}

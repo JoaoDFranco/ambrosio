@@ -1,0 +1,92 @@
+{
+  "$id": "ambrosio.agent-turn-request@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "chatKind": {
+      "anyOf": [
+        {
+          "const": "brain",
+          "type": "string"
+        },
+        {
+          "const": "ticket",
+          "type": "string"
+        },
+        {
+          "const": "intake",
+          "type": "string"
+        },
+        {
+          "const": "plan",
+          "type": "string"
+        },
+        {
+          "const": "run",
+          "type": "string"
+        },
+        {
+          "const": "review",
+          "type": "string"
+        },
+        {
+          "const": "sql",
+          "type": "string"
+        },
+        {
+          "const": "slack",
+          "type": "string"
+        }
+      ]
+    },
+    "contextPackPath": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "cursorChatId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "mode": {
+      "anyOf": [
+        {
+          "const": "ask",
+          "type": "string"
+        },
+        {
+          "const": "plan",
+          "type": "string"
+        },
+        {
+          "const": "agent",
+          "type": "string"
+        }
+      ]
+    },
+    "prompt": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sessionId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "skill": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "workspacePath": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "sessionId",
+    "chatKind",
+    "skill",
+    "mode",
+    "workspacePath",
+    "prompt"
+  ],
+  "type": "object"
+}

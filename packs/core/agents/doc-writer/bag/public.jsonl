@@ -1,0 +1,1 @@
+{"key":"doc-writer/ref/link-not-paste@r1","agents":["doc-writer"],"layer":"public","kind":"convention","body":"Prefer links and short quotes with citations over pasting large source excerpts into drafts.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.35,"usage":{"injected":0,"cited":0}}

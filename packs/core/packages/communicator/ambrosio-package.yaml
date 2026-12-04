@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: core/communicator
+version: 1.0.0
+description: Drafts a message for a recipient, a channel and an intent. Saves it to the outbox as a draft and never sends it.
+license: Apache-2.0
+category: Communicator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags:
+  - area:communication
+repoTags: []
+requiredPorts:
+  - OutboxPort
+storageScope: ephemeral
+brainIngest: none
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - convention
+    scope: from-request
+    maxTokens: 8000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh pr
+        - curl
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.message-request@1
+  outputs:
+    - path: draft.md
+      schema: ambrosio.outbox-draft@1
+  budgets:
+    maxTurns: 10
+    timeoutSec: 300
+  evals: ''

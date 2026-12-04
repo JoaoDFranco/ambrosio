@@ -1,0 +1,53 @@
+# Review pipeline snapshot through optional GitHub post; no approve or merge actions.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: own-review
+  version: 1.0.0
+spec:
+  steps:
+    - id: snapshot
+      kind: deterministic
+      action: review.snapshot
+      readOnly: true
+    - id: deterministic-checks
+      kind: deterministic
+      action: review.deterministic-checks
+      readOnly: true
+    - id: risk-tier
+      kind: deterministic
+      action: review.risk-tier
+      readOnly: true
+    - id: lenses
+      kind: agent
+      blueprint: reviewer-{lens}
+      readOnly: true
+      parallel: true
+      foreach: reviewDimensions
+    - id: verify
+      kind: agent
+      blueprint: verifier
+      readOnly: true
+      outputs:
+        - verdicts.json
+    - id: rank-dedupe
+      kind: deterministic
+      action: review.rank-dedupe
+      readOnly: true
+    - id: explain
+      kind: agent
+      blueprint: explainer
+      readOnly: true
+      outputs:
+        - walkthrough.md
+    - id: human-review
+      kind: gate
+    - id: approve-post
+      kind: gate
+      approvalAction: github.review.own
+      enabledBy: github.posting.enabled
+    - id: post-review
+      kind: deterministic
+      action: github.post-review
+      approvalAction: github.review.own
+      enabledBy: github.posting.enabled

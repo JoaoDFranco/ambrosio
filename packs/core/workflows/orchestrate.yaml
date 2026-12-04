@@ -1,0 +1,25 @@
+# Orchestrator plan: dossier-bound step graph, deterministic validation, and plan approval.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: orchestrate
+  version: 1.0.0
+spec:
+  steps:
+    - id: orchestrate
+      kind: agent
+      blueprint: orchestrator
+      mode: plan
+      readOnly: true
+      inputs:
+        - intake-dossier.json
+      outputs:
+        - orchestration-plan.json
+    - id: validate-plan
+      kind: deterministic
+      action: plan.validate
+      readOnly: true
+    - id: approve-plan
+      kind: gate
+      mandatory: true
+      approvalAction: plan.approve

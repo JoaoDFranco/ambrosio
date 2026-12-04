@@ -1,0 +1,8 @@
+{
+  "id": 7,
+  "name": "DEMO Scrum",
+  "type": "scrum",
+  "filter": {
+    "id": "10000"
+  }
+}

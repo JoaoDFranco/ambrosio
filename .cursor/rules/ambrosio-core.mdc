@@ -1,0 +1,11 @@
+---
+description: Ambrosio core engineering and safety summary for agents
+globs: "**/*"
+alwaysApply: true
+---
+
+Follow [AGENTS.md](../../AGENTS.md): strict TypeScript, hexagonal boundaries, fail-closed
+approvals, forward-only migrations, and localhost-only operation. External writes need
+payload-hash-bound approval tokens. Secrets stay in the OS keychain. Write comments, docs, test
+titles, config and skills so they stand alone: never cite tickets, planning documents, spec
+section numbers or rule codes.

@@ -1,0 +1,52 @@
+{
+  "startAt": 0,
+  "maxResults": 50,
+  "total": 4,
+  "fields": [
+    {
+      "fieldId": "summary",
+      "name": "Summary",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "system": "summary"
+      }
+    },
+    {
+      "fieldId": "description",
+      "name": "Description",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "system": "description"
+      }
+    },
+    {
+      "fieldId": "customfield_10500",
+      "name": "Acceptance criteria",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "custom": "com.example:textarea"
+      }
+    },
+    {
+      "fieldId": "priority",
+      "name": "Priority",
+      "required": false,
+      "schema": {
+        "type": "priority"
+      },
+      "allowedValues": [
+        {
+          "id": "1",
+          "name": "High"
+        },
+        {
+          "id": "2",
+          "name": "Low"
+        }
+      ]
+    }
+  ]
+}

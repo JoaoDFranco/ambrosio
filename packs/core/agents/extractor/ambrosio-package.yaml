@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: extractor
+version: 0.1.0
+description: Proposes DOK1 facts and DOK2 condensations with evidence spans into proposals.json. Use
+  on ingest snapshots; never writes accepted brain units or edits human notes.
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - metric-definition
+      - finding
+      - literature-note
+    scope: from-ingest-source
+    maxTokens: 12000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.ingest-source@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.knowledge-proposals@1
+  budgets:
+    maxTurns: 30
+    timeoutSec: 1200
+  evals: evals/

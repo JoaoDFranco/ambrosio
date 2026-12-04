@@ -1,0 +1,21 @@
+{
+  "name": "@ambrosio/sensor-dsl",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/sensor-dsl",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.33",
+    "node-sql-parser": "^5.3.9",
+    "web-tree-sitter": "^0.25.3"
+  }
+}

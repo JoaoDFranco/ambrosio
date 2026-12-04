@@ -1,0 +1,217 @@
+{
+  "$id": "ambrosio.step-result@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "hash": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "schemaValid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "hash",
+          "schemaValid"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "costUsd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "const": "validation_failed",
+              "type": "string"
+            },
+            {
+              "const": "not_found",
+              "type": "string"
+            },
+            {
+              "const": "conflict",
+              "type": "string"
+            },
+            {
+              "const": "approval_required",
+              "type": "string"
+            },
+            {
+              "const": "approval_invalid",
+              "type": "string"
+            },
+            {
+              "const": "approval_used",
+              "type": "string"
+            },
+            {
+              "const": "forbidden",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            },
+            {
+              "const": "precondition_failed",
+              "type": "string"
+            },
+            {
+              "const": "external_failed",
+              "type": "string"
+            },
+            {
+              "const": "timeout",
+              "type": "string"
+            },
+            {
+              "const": "unavailable",
+              "type": "string"
+            },
+            {
+              "const": "rate_limited",
+              "type": "string"
+            },
+            {
+              "const": "invariant_violated",
+              "type": "string"
+            },
+            {
+              "const": "unsupported",
+              "type": "string"
+            },
+            {
+              "const": "cancelled",
+              "type": "string"
+            },
+            {
+              "const": "budget_exceeded",
+              "type": "string"
+            },
+            {
+              "const": "toggle_off",
+              "type": "string"
+            },
+            {
+              "const": "schema_mismatch",
+              "type": "string"
+            },
+            {
+              "const": "unknown_outcome",
+              "type": "string"
+            },
+            {
+              "const": "base_revision_changed",
+              "type": "string"
+            },
+            {
+              "const": "payload_hash_mismatch",
+              "type": "string"
+            },
+            {
+              "const": "ground_truth_changed",
+              "type": "string"
+            },
+            {
+              "const": "changeset_pending",
+              "type": "string"
+            },
+            {
+              "const": "unsupported_in_none_mode",
+              "type": "string"
+            },
+            {
+              "const": "workspace_mismatch",
+              "type": "string"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "const": "succeeded",
+          "type": "string"
+        },
+        {
+          "const": "failed",
+          "type": "string"
+        },
+        {
+          "const": "cancelled",
+          "type": "string"
+        },
+        {
+          "const": "timed_out",
+          "type": "string"
+        },
+        {
+          "const": "budget_exceeded",
+          "type": "string"
+        }
+      ]
+    },
+    "usage": {
+      "additionalProperties": false,
+      "properties": {
+        "durationSec": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "inputTokens": {
+          "type": "integer"
+        },
+        "outputTokens": {
+          "type": "integer"
+        },
+        "turns": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "durationSec"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "artifacts",
+    "usage",
+    "costUsd"
+  ],
+  "type": "object"
+}

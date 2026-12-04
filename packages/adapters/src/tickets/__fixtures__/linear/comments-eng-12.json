@@ -1,0 +1,31 @@
+{
+  "data": {
+    "issue": {
+      "id": "6f1c0000-0000-4000-8000-000000000012",
+      "comments": {
+        "nodes": [
+          {
+            "id": "comment-1",
+            "body": "Looks good to me.",
+            "createdAt": "2026-01-15T10:01:00.000Z",
+            "user": {
+              "name": "Ada Example"
+            }
+          },
+          {
+            "id": "comment-2",
+            "body": "Needs a design pass.\n\n<!-- ambrosio:idem:earlier-key -->",
+            "createdAt": "2026-01-15T10:02:00.000Z",
+            "user": {
+              "name": "Grace Example"
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        }
+      }
+    }
+  }
+}

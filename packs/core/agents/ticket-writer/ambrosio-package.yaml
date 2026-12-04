@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: ticket-writer
+version: 0.1.0
+description: Interviews section by section and drafts ticket-spec.json per the active flavour. Use
+  in Ticket Studio before publishing; never writes to the ticket provider directly.
+license: Apache-2.0
+category: Communicator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: planner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - decision
+      - pitfall
+    scope: from-flavour
+    maxTokens: 14000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.ticket-flavour@1
+  outputs:
+    - path: ticket-spec.json
+      schema: ambrosio.ticket-spec@1
+  budgets:
+    maxTurns: 45
+    timeoutSec: 1800
+  evals: evals/

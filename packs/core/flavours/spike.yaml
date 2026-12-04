@@ -1,0 +1,67 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/spike
+  version: 1.0.0
+  description: Time-boxed investigation that ends in a written answer and broken-out tickets.
+spec:
+  target:
+    kind: Spike
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+    prefix: '[Spike] '
+  sections:
+    - key: goal
+      heading: Goal
+      required: true
+      format: paragraph
+      guidance: 'One or two sentences: the question this spike answers and why it matters now.'
+    - key: background
+      heading: Background
+      required: true
+      format: paragraph
+    - key: investigation_areas
+      heading: Investigation areas
+      required: true
+      format: bullets
+    - key: deliverables
+      heading: Deliverables
+      required: true
+      format: bullets
+      guidance: 'Written summary of impacted code paths; broken-out tickets with T-shirt sizes; open questions and dependencies.'
+    - key: acceptance_criteria
+      heading: Acceptance criteria
+      required: true
+      format: checklist
+    - key: references
+      heading: References
+      required: false
+      format: links
+    - key: timebox
+      heading: Timebox
+      required: true
+      format: short
+  rules:
+    - title-is-imperative
+    - acceptance-criteria-are-checklist
+    - one-testable-item-per-line
+    - deliverables-include-written-summary
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/spike-01.json
+      - exemplars/spike-02.json
+    antiExamples:
+      - exemplars/spike-anti-01.json
+  workflow: spike

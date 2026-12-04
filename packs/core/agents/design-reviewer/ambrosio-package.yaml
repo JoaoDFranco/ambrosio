@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: design-reviewer
+version: 0.1.0
+description: Fresh-context design-maintainability review before PR open; writes findings.json and
+  design-review.md. Use read-only in ask mode for non-trivial changes; never approves or merges PRs.
+license: Apache-2.0
+category: Reviewer
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: deep-reasoner
+  thinking: high
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - decision
+      - pitfall
+      - business-rule
+      - finding
+    scope: from-review-bundle
+    maxTokens: 20000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-bundle@1
+  outputs:
+    - path: findings.json
+      schema: ambrosio.review-findings@1
+    - path: design-review.md
+      schema: ambrosio.design-review@1
+  budgets:
+    maxTurns: 30
+    timeoutSec: 1800
+  evals: evals/

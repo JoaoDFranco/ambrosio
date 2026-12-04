@@ -1,0 +1,4 @@
+{
+  "id": "10000",
+  "jql": "project = DEMO AND labels = ambrosio AND sprint is not EMPTY ORDER BY Rank ASC"
+}

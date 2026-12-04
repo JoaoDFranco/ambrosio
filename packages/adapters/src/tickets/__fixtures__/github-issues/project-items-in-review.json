@@ -1,0 +1,23 @@
+{
+  "data": {
+    "repository": {
+      "issue": {
+        "projectItems": {
+          "nodes": [
+            {
+              "id": "PVTI_item12",
+              "project": {
+                "id": "PVT_project1"
+              },
+              "fieldValueByName": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "In Review",
+                "optionId": "opt-review"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

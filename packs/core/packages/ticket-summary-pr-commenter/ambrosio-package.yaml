@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: core/ticket-summary-pr-commenter
+version: 1.0.0
+description: Builds a terse work summary with pull request links and verification status. Posts it as one ticket comment only after an approval.
+license: Apache-2.0
+category: Communicator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags:
+  - area:tickets
+repoTags: []
+requiredPorts:
+  - TicketProviderPort
+storageScope: ephemeral
+brainIngest: none
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - pitfall
+      - convention
+    scope: from-ticket
+    maxTokens: 8000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh pr
+        - curl
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.work-summary-request@1
+  outputs:
+    - path: comment.md
+      schema: ambrosio.ticket-comment-draft@1
+  budgets:
+    maxTurns: 10
+    timeoutSec: 300
+  evals: ''

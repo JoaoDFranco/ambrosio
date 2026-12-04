@@ -1,0 +1,71 @@
+# Read-only colleague PR review; optional isolated execute; comment-only GitHub post when enabled.
+apiVersion: ambrosio/v1
+kind: Workflow
+metadata:
+  key: colleague-review
+  version: 1.0.0
+spec:
+  steps:
+    - id: checkout
+      kind: deterministic
+      action: review.checkout
+      readOnly: true
+    - id: snapshot
+      kind: deterministic
+      action: review.snapshot
+      readOnly: true
+    - id: dedupe-existing
+      kind: deterministic
+      action: review.dedupe-existing
+      readOnly: true
+    - id: deterministic-checks
+      kind: deterministic
+      action: review.deterministic-checks
+      readOnly: true
+    - id: risk-tier
+      kind: deterministic
+      action: review.risk-tier
+      readOnly: true
+    - id: lenses
+      kind: agent
+      blueprint: reviewer-{lens}
+      readOnly: true
+      parallel: true
+      foreach: reviewDimensions
+    - id: verify
+      kind: agent
+      blueprint: verifier
+      readOnly: true
+      outputs:
+        - verdicts.json
+    - id: rank-dedupe
+      kind: deterministic
+      action: review.rank-dedupe
+      readOnly: true
+    - id: explain
+      kind: agent
+      blueprint: explainer
+      readOnly: true
+      outputs:
+        - walkthrough.md
+    - id: execute-tests
+      kind: deterministic
+      action: review.execute-tests
+      readOnly: true
+      enabledBy: review.others.execute
+      skipWhen: pr.outside-org
+    - id: triage
+      kind: gate
+    - id: draft
+      kind: agent
+      blueprint: review-commenter
+      readOnly: true
+    - id: preview-and-approve
+      kind: gate
+      approvalAction: github.review.colleague
+      enabledBy: review.others.post
+    - id: post-colleague-review
+      kind: deterministic
+      action: github.post-colleague-review
+      approvalAction: github.review.colleague
+      enabledBy: review.others.post

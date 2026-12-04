@@ -1,0 +1,77 @@
+/* Command palette (cmdk) overlay and list styling. */
+
+[cmdk-root] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-pop);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 15vh var(--sp-8) var(--sp-8);
+  background-color: color-mix(in srgb, var(--c-bg) 55%, transparent);
+}
+
+[cmdk-root] > [cmdk-dialog] {
+  width: min(560px, 92vw);
+  border: var(--bw) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-pop);
+  overflow: hidden;
+}
+
+[cmdk-input] {
+  width: 100%;
+  padding: var(--sp-5) var(--sp-6);
+  border: none;
+  border-bottom: var(--bw) solid var(--c-border-subtle);
+  background-color: var(--c-input);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+}
+
+[cmdk-input]::placeholder {
+  color: var(--c-text-faint);
+}
+
+[cmdk-list] {
+  max-height: 360px;
+  overflow: auto;
+  padding: var(--sp-2);
+}
+
+[cmdk-group-heading] {
+  padding: var(--sp-3) var(--sp-5);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-md);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+[cmdk-item][data-selected='true'] {
+  background-color: var(--c-accent-a10);
+  color: var(--c-text-strong);
+}
+
+[cmdk-empty] {
+  padding: var(--sp-8) var(--sp-5);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}

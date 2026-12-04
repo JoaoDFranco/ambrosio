@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: explainer
+version: 0.1.0
+description: Produces dependency-ordered PR walkthroughs and typed explainer documents with cited
+  blocks. Use read-only in ask mode for pull requests under review, book pages, files or chat
+  subjects.
+license: Apache-2.0
+category: Teacher/Rubber-Duck
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - decision
+      - code-map
+      - pitfall
+      - concept
+    scope: from-explainer-request
+    maxTokens: 18000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.explainer-request@1
+  outputs:
+    - path: walkthrough.md
+      schema: ambrosio.pr-walkthrough@1
+    - path: explainer-document.json
+      schema: ambrosio.explainer-document@1
+  budgets:
+    maxTurns: 35
+    timeoutSec: 1800
+  evals: evals/

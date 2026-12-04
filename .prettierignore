@@ -1,0 +1,12 @@
+# Build workspace notes, tickets and queue state; formatted by the agents that write them.
+.dev/
+pnpm-lock.yaml
+dist/
+coverage/
+packages/schemas/json/
+packages/schemas/generated/
+packages/renderers/src/golden/
+# tools/barrels.py output; verified with python3 tools/barrels.py --root . --check
+packages/**/index.ts
+# Books use the book compiler frontmatter dialect, which Prettier would rewrite.
+packs/oss-starter/books/

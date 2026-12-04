@@ -1,0 +1,1 @@
+{"key":"implementer-backend/ref/tdd-yagni@r1","agents":["implementer-backend"],"layer":"public","kind":"exemplar","body":"One failing test, smallest green change, refactor without new scope; JVM and Python stacks only in core pack.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.35,"usage":{"injected":0,"cited":0}}

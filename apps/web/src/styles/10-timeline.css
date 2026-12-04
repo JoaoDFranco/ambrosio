@@ -1,0 +1,123 @@
+/* Run step timeline: rail, status dots, outputs, and limit banners. */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4) 0;
+  margin: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sp-4) + var(--bw-rail) / 2);
+  width: var(--bw-rail);
+  background-color: color-mix(in srgb, var(--c-accent) 18%, transparent);
+  border-radius: var(--r-pill);
+}
+
+.timeline-step {
+  position: relative;
+  padding-left: calc(var(--sp-12) + var(--sp-2));
+  min-height: var(--sp-8);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: var(--sp-4);
+  top: var(--sp-2);
+  width: var(--sp-4);
+  height: var(--sp-4);
+  border: var(--bw) solid var(--c-bg);
+  border-radius: var(--r-pill);
+  background-color: var(--c-text-faint);
+  box-sizing: border-box;
+}
+
+.timeline-step[data-status='queued'] .timeline-dot {
+  background-color: var(--c-text-muted);
+}
+
+.timeline-step[data-status='running'] .timeline-dot {
+  background-color: var(--c-accent);
+  animation: timeline-dot-pulse var(--dur-slow) var(--ease-out) infinite;
+}
+
+.timeline-step[data-status='waiting_gate'] .timeline-dot {
+  background-color: var(--c-warning);
+}
+
+.timeline-step[data-status='succeeded'] .timeline-dot {
+  background-color: var(--c-success);
+}
+
+.timeline-step[data-status='failed'] .timeline-dot {
+  background-color: var(--c-danger);
+}
+
+.timeline-step[data-status='cancelled'] .timeline-dot {
+  background-color: var(--c-text-faint);
+  opacity: 0.7;
+}
+
+.timeline-step[data-status='skipped'] .timeline-dot {
+  background-color: var(--c-surface-2);
+  border-style: dashed;
+}
+
+@keyframes timeline-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--c-accent-a30);
+  }
+
+  50% {
+    box-shadow: 0 0 0 var(--sp-2) var(--c-accent-a20);
+  }
+}
+
+.timeline-output {
+  margin-top: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6);
+  background-color: var(--c-accent-a05);
+  border: var(--bw) solid var(--c-accent-a30);
+  border-radius: var(--r-lg);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-code);
+  overflow: auto;
+}
+
+.timeline-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6);
+  margin: var(--sp-4) 0;
+  border-left: var(--bw-stripe) solid var(--c-warning);
+  background-color: color-mix(in srgb, var(--c-warning) 12%, var(--c-surface));
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-strong);
+}
+
+.timeline-banner[data-kind='budget-exceeded'] {
+  border-left-color: var(--c-danger);
+  background-color: color-mix(in srgb, var(--c-danger) 12%, var(--c-surface));
+}
+
+.timeline-banner[data-kind='rounds-exhausted'] {
+  border-left-color: var(--c-warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step[data-status='running'] .timeline-dot {
+    animation: none;
+  }
+}

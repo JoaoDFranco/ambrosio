@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: comment-classifier
+version: 0.1.0
+description: Classifies review notes and comments into six learning classes and emits proposal
+  targets only. Use read-only in ask mode after review triage; never copies repo guidance into bag
+  files.
+license: Apache-2.0
+category: Verifier
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: fast-coder
+  thinking: low
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - convention
+      - pitfall
+      - business-rule
+    scope: from-review-learning-signal
+    maxTokens: 8000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-learning-signal@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.knowledge-proposals@1
+  budgets:
+    maxTurns: 20
+    timeoutSec: 600
+  evals: evals/

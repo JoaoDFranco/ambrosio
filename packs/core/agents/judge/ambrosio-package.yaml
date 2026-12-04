@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: judge
+version: 0.1.0
+description: Adjudicates paired claims against code at a recorded HEAD SHA in a read-only worktree.
+  Returns a verdict with evidence locators and a proposed edit, or routes normative and
+  low-confidence cases to a human.
+license: Apache-2.0
+category: Verifier
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - code-map
+      - finding
+      - pitfall
+    scope: from-claim-adjudication-bundle
+    maxTokens: 14000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.claim-adjudication-bundle@1
+  outputs:
+    - path: verdict.json
+      schema: ambrosio.judge-verdict@1
+  budgets:
+    maxTurns: 30
+    timeoutSec: 900
+  evals: evals/

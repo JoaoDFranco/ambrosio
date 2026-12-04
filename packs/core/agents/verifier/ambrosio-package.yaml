@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: verifier
+version: 0.1.0
+description: Verifies each candidate finding against read-only code at the bundle head. Votes
+  confirmed, rejected, uncertain, or stale; never creates findings or runs tests itself.
+license: Apache-2.0
+category: Verifier
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: verifier
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - finding
+      - pitfall
+    scope: from-diff
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-bundle@1
+  outputs:
+    - path: verdicts.json
+      schema: ambrosio.verifier-verdicts@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 900
+  evals: evals/

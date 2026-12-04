@@ -1,0 +1,135 @@
+{
+  "$id": "ambrosio.pack-manifest@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "anyOf": [
+        {
+          "const": "ambrosio/v1",
+          "type": "string"
+        },
+        {
+          "const": "ambrosio/v2",
+          "type": "string"
+        }
+      ]
+    },
+    "kind": {
+      "const": "Pack",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+          "type": "string"
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "const": "public",
+              "type": "string"
+            },
+            {
+              "const": "private",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "visibility"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "contents": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "dependsOn": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "const": "core",
+              "type": "string"
+            },
+            {
+              "const": "org",
+              "type": "string"
+            },
+            {
+              "const": "brain",
+              "type": "string"
+            },
+            {
+              "const": "project",
+              "type": "string"
+            },
+            {
+              "const": "personal",
+              "type": "string"
+            },
+            {
+              "const": "run",
+              "type": "string"
+            }
+          ]
+        },
+        "locked": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9]+(\\.[a-zA-Z0-9]+)+$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requires": {
+          "additionalProperties": false,
+          "properties": {
+            "ambrosio": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ambrosio"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "requires",
+        "dependsOn",
+        "layer",
+        "locked",
+        "contents"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: dream-integrator
+version: 0.1.0
+description: "Dream Cycle integrate phase: proposes small brain maintenance deltas with evidence and
+  risk class. Never deletes canonical units or rewrites whole units; Class D becomes questions, not
+  content."
+license: Apache-2.0
+category: Synthesizer/Curator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - concept
+      - business-rule
+      - question
+      - pitfall
+      - code-map
+    scope: from-dream-integrator-input
+    maxTokens: 18000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.dream-integrator-input@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.dream-proposals@1
+  budgets:
+    maxTurns: 50
+    timeoutSec: 2400
+  evals: evals/

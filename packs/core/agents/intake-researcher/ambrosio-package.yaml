@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: intake-researcher
+version: 0.1.0
+description: Researches one intake slice in isolation and returns cited intake-findings.json. Use
+  when the orchestrator delegates history, code, documents, or related-work slices.
+license: Apache-2.0
+category: Investigator
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: fast-coder
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - code-map
+      - finding
+      - dependency
+      - business-rule
+    scope: from-slice
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.intake-research-slice@1
+  outputs:
+    - path: intake-findings.json
+      schema: ambrosio.intake-findings@1
+  budgets:
+    maxTurns: 35
+    timeoutSec: 900
+  evals: evals/

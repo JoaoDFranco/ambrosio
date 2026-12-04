@@ -1,0 +1,1 @@
+{"key":"extractor/ref/dok-boundary@r1","agents":["extractor"],"layer":"public","kind":"pitfall","body":"DOK3 insights belong as questions for the human; DOK4 text is never proposed by the extractor.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.5,"usage":{"injected":0,"cited":0}}

@@ -1,0 +1,25 @@
+key: good-code
+version: 1.0.0
+description: Generic example policy bundle illustrating engineering quality rules (org packs replace with BrainLift-backed rules).
+
+rules:
+  - id: core-gc-001
+    title: Prefer small reviewable changes
+    source: core/policies/bundles/good-code
+    appliesWhen: always
+    check:
+      deterministic: diff.stat.additions + diff.stat.deletions <= 800
+      agentic: null
+    severity: important
+    evidenceRequired:
+      - diff-stat
+  - id: core-gc-002
+    title: Tests exercise production paths
+    source: core/policies/bundles/good-code
+    appliesWhen: diff.touches("**/*.{ts,tsx,scala,java}")
+    check:
+      deterministic: diff.includesTestChangesForProductionPaths
+      agentic: null
+    severity: blocker
+    evidenceRequired:
+      - test-file-list

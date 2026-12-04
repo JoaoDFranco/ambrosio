@@ -1,0 +1,15 @@
+{
+  "data": {
+    "commentCreate": {
+      "success": true,
+      "comment": {
+        "id": "comment-5",
+        "body": "Posted body\n\n<!-- ambrosio:idem:idem-1 -->",
+        "createdAt": "2026-01-15T10:05:00.000Z",
+        "user": {
+          "name": "Ada Example"
+        }
+      }
+    }
+  }
+}

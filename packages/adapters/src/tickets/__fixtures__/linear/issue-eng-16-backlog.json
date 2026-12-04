@@ -1,0 +1,29 @@
+{
+  "data": {
+    "issue": {
+      "id": "6f1c0000-0000-4000-8000-000000000016",
+      "identifier": "ENG-16",
+      "title": "Write docs",
+      "description": "",
+      "url": "https://linear.app/example-org/issue/ENG-16",
+      "updatedAt": "2026-01-15T11:00:00.000Z",
+      "state": {
+        "id": "state-backlog-backlog",
+        "name": "Backlog",
+        "type": "backlog"
+      },
+      "labels": {
+        "nodes": []
+      },
+      "assignee": {
+        "name": "Ada Example"
+      },
+      "parent": null,
+      "cycle": null,
+      "team": {
+        "id": "team-eng-id",
+        "key": "ENG"
+      }
+    }
+  }
+}

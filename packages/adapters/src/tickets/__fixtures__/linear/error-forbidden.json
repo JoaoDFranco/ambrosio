@@ -1,0 +1,11 @@
+{
+  "errors": [
+    {
+      "message": "You do not have access to this resource",
+      "extensions": {
+        "code": "FORBIDDEN"
+      }
+    }
+  ],
+  "data": null
+}

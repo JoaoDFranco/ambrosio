@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node {{hooksDir}}/before-shell-execution.mjs --root {{worktree}}",
+        "failClosed": true,
+        "timeout": 5000
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "node {{hooksDir}}/before-mcp-execution.mjs --root {{worktree}}",
+        "failClosed": true,
+        "timeout": 5000
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "node {{hooksDir}}/after-file-edit.mjs --root {{worktree}}"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node {{hooksDir}}/before-submit-prompt.mjs --root {{worktree}}",
+        "failClosed": true,
+        "timeout": 5000
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "node {{hooksDir}}/session-start.mjs --root {{worktree}}"
+      }
+    ]
+  }
+}

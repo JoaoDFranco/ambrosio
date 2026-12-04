@@ -1,0 +1,330 @@
+{
+  "$id": "ambrosio.ticket-flavour@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "ambrosio/v1",
+      "type": "string"
+    },
+    "kind": {
+      "const": "TicketFlavour",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "granularity": {
+          "additionalProperties": false,
+          "properties": {
+            "maxAcceptanceCriteria": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "splitWhen": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "policyBundles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fields": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "id": {
+                    "const": "featureFlagPlan",
+                    "type": "string"
+                  },
+                  "requiredWhen": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "requiredWhen",
+                  "fields"
+                ],
+                "type": "object"
+              },
+              {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "format": {
+                        "anyOf": [
+                          {
+                            "const": "paragraph",
+                            "type": "string"
+                          },
+                          {
+                            "const": "bullets",
+                            "type": "string"
+                          },
+                          {
+                            "const": "checklist",
+                            "type": "string"
+                          },
+                          {
+                            "const": "links",
+                            "type": "string"
+                          },
+                          {
+                            "const": "short",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "guidance": {
+                        "type": "string"
+                      },
+                      "heading": {
+                        "type": "string"
+                      },
+                      "key": {
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "heading",
+                      "required"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "format": {
+                        "anyOf": [
+                          {
+                            "const": "paragraph",
+                            "type": "string"
+                          },
+                          {
+                            "const": "bullets",
+                            "type": "string"
+                          },
+                          {
+                            "const": "checklist",
+                            "type": "string"
+                          },
+                          {
+                            "const": "links",
+                            "type": "string"
+                          },
+                          {
+                            "const": "short",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "guidance": {
+                        "type": "string"
+                      },
+                      "heading": {
+                        "type": "string"
+                      },
+                      "key": {
+                        "type": "string"
+                      },
+                      "requiredWhen": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "heading",
+                      "requiredWhen"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "target": {
+          "additionalProperties": false,
+          "properties": {
+            "board": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "iteration": {
+              "additionalProperties": false,
+              "properties": {
+                "allowBacklog": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "requiredFields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "additionalProperties": false,
+          "properties": {
+            "maxLength": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "style"
+          ],
+          "type": "object"
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "writer": {
+          "additionalProperties": false,
+          "properties": {
+            "blueprint": {
+              "type": "string"
+            },
+            "exemplars": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "blueprint"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "target",
+        "title",
+        "sections",
+        "rules",
+        "writer",
+        "workflow"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,159 @@
+{
+  "$id": "ambrosio.slack-outbox-message@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approvalId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "blocks": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "items": {},
+          "type": "array"
+        }
+      ]
+    },
+    "destination": {
+      "additionalProperties": false,
+      "properties": {
+        "threadTs": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "to": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "channel",
+              "type": "string"
+            },
+            {
+              "const": "thread",
+              "type": "string"
+            },
+            {
+              "const": "dm",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "to"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "payloadHash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "permalink": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "postedAt": {
+      "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+      "type": "string"
+    },
+    "scan": {
+      "additionalProperties": false,
+      "properties": {
+        "customerIds": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pii": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "secrets": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "secrets",
+        "pii",
+        "customerIds"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "const": "draft",
+          "type": "string"
+        },
+        {
+          "const": "awaiting_approval",
+          "type": "string"
+        },
+        {
+          "const": "approved",
+          "type": "string"
+        },
+        {
+          "const": "sending",
+          "type": "string"
+        },
+        {
+          "const": "sent",
+          "type": "string"
+        },
+        {
+          "const": "failed",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "type": "string"
+        }
+      ]
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "destination",
+    "text",
+    "blocks",
+    "source",
+    "scan",
+    "payloadHash",
+    "status"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,391 @@
+{
+  "$id": "ambrosio.ticket-spec@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "const": "public",
+              "type": "string"
+            },
+            {
+              "const": "internal",
+              "type": "string"
+            },
+            {
+              "const": "confidential",
+              "type": "string"
+            },
+            {
+              "const": "restricted",
+              "type": "string"
+            }
+          ]
+        },
+        "draftId": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "flavour": {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "version": {
+              "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "version"
+          ],
+          "type": "object"
+        },
+        "origin": {
+          "const": "studio",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "ku",
+                "type": "string"
+              },
+              "ref": {
+                "pattern": "^[a-z0-9][a-z0-9._-]*@r[1-9][0-9]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "pattern": "^ambrosio\\.ticket/[a-z0-9-]+@[1-9][0-9]*$",
+          "type": "string"
+        },
+        "sections": {
+          "patternProperties": {
+            "^(.*)$": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "sources": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "target": {
+          "additionalProperties": false,
+          "properties": {
+            "boardId": {
+              "type": "string"
+            },
+            "container": {
+              "type": "string"
+            },
+            "iterationId": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "parentKey": {
+              "type": "string"
+            },
+            "provider": {
+              "pattern": "^[a-z][a-z0-9_-]{1,31}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "container",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "flavour",
+        "target",
+        "title",
+        "references",
+        "classification",
+        "draftId",
+        "origin",
+        "sections"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "const": "public",
+              "type": "string"
+            },
+            {
+              "const": "internal",
+              "type": "string"
+            },
+            {
+              "const": "confidential",
+              "type": "string"
+            },
+            {
+              "const": "restricted",
+              "type": "string"
+            }
+          ]
+        },
+        "flavour": {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "version": {
+              "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "version"
+          ],
+          "type": "object"
+        },
+        "origin": {
+          "const": "imported",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "ku",
+                "type": "string"
+              },
+              "ref": {
+                "pattern": "^[a-z0-9][a-z0-9._-]*@r[1-9][0-9]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "pattern": "^ambrosio\\.ticket/[a-z0-9-]+@[1-9][0-9]*$",
+          "type": "string"
+        },
+        "sections": {
+          "patternProperties": {
+            "^(.*)$": {
+              "additionalProperties": false,
+              "properties": {
+                "sources": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "anyOf": [
+                          {
+                            "const": "field",
+                            "type": "string"
+                          },
+                          {
+                            "const": "comment",
+                            "type": "string"
+                          },
+                          {
+                            "const": "history",
+                            "type": "string"
+                          },
+                          {
+                            "const": "answer",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "ref": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "ref"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "sources": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "sources"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "issue": {
+              "type": "string"
+            },
+            "snapshot": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "issue",
+            "snapshot"
+          ],
+          "type": "object"
+        },
+        "target": {
+          "additionalProperties": false,
+          "properties": {
+            "boardId": {
+              "type": "string"
+            },
+            "container": {
+              "type": "string"
+            },
+            "iterationId": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "parentKey": {
+              "type": "string"
+            },
+            "provider": {
+              "pattern": "^[a-z][a-z0-9_-]{1,31}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "container",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "flavour",
+        "target",
+        "title",
+        "references",
+        "classification",
+        "origin",
+        "source",
+        "sections"
+      ],
+      "type": "object"
+    }
+  ]
+}

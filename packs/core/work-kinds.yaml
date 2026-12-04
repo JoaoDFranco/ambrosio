@@ -1,0 +1,29 @@
+# Default work kinds map intake recommendations to core workflow templates.
+
+workKinds:
+  - key: implement
+    workflow: feature-task
+    workflowFallback: feature-task
+    requiresIntake: true
+    description: Ticket implementation using the flavour default workflow when set.
+  - key: investigate
+    workflow: investigation
+    requiresIntake: true
+    description: Time-boxed exploration with written findings.
+  - key: review
+    workflow: own-review
+    workflowColleague: colleague-review
+    requiresIntake: true
+    description: Review of my PRs or a colleague PR on request.
+  - key: document
+    workflow: doc-writing
+    requiresIntake: true
+    description: Documentation and technical writing tasks.
+  - key: production-change
+    workflow: production-change
+    requiresIntake: true
+    description: Controlled production or infrastructure changes.
+  - key: analytics-question
+    workflow: investigation
+    requiresIntake: true
+    # Default chosen: analytics questions use the investigation template until a dedicated workflow exists.

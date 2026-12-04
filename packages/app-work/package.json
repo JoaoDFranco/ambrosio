@@ -1,0 +1,32 @@
+{
+  "name": "@ambrosio/app-work",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-work",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/domain-platform": "workspace:*",
+    "@ambrosio/domain-work": "workspace:*",
+    "@ambrosio/harnesses": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.33"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "ImportOutcome": "./src/import.ts",
+      "ImportRequest": "./src/import.ts",
+      "MAX_IMPORT_ISSUES": "./src/import.ts",
+      "WorkItemPorts": "./src/ports/work-items.ts"
+    }
+  }
+}

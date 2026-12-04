@@ -1,0 +1,342 @@
+{
+  "$id": "ambrosio.colleague-review@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approvalToken": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "brief": {
+      "additionalProperties": false,
+      "properties": {
+        "commentBudget": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "const": "quick",
+              "type": "string"
+            },
+            {
+              "const": "standard",
+              "type": "string"
+            },
+            {
+              "const": "deep",
+              "type": "string"
+            }
+          ]
+        },
+        "execution": {
+          "anyOf": [
+            {
+              "const": "off",
+              "type": "string"
+            },
+            {
+              "const": "sandboxed",
+              "type": "string"
+            }
+          ]
+        },
+        "focus": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tone": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "focus",
+        "depth",
+        "tone",
+        "commentBudget",
+        "execution"
+      ],
+      "type": "object"
+    },
+    "drafts": {
+      "items": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "decision": {
+                "anyOf": [
+                  {
+                    "const": "post",
+                    "type": "string"
+                  },
+                  {
+                    "const": "edit",
+                    "type": "string"
+                  }
+                ]
+              },
+              "finding": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "kind": {
+                "const": "comment",
+                "type": "string"
+              },
+              "line": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "side": {
+                "anyOf": [
+                  {
+                    "const": "LEFT",
+                    "type": "string"
+                  },
+                  {
+                    "const": "RIGHT",
+                    "type": "string"
+                  }
+                ]
+              },
+              "startLine": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "finding",
+              "decision",
+              "path",
+              "line",
+              "side",
+              "body",
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "decision": {
+                "anyOf": [
+                  {
+                    "const": "post",
+                    "type": "string"
+                  },
+                  {
+                    "const": "edit",
+                    "type": "string"
+                  }
+                ]
+              },
+              "finding": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "inReplyToCommentId": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "kind": {
+                "const": "reply",
+                "type": "string"
+              },
+              "line": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "side": {
+                "anyOf": [
+                  {
+                    "const": "LEFT",
+                    "type": "string"
+                  },
+                  {
+                    "const": "RIGHT",
+                    "type": "string"
+                  }
+                ]
+              },
+              "startLine": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "finding",
+              "decision",
+              "path",
+              "line",
+              "side",
+              "body",
+              "kind",
+              "inReplyToCommentId"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "decision": {
+                "const": "private",
+                "type": "string"
+              },
+              "finding": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "finding",
+              "decision"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "decision": {
+                "const": "drop",
+                "type": "string"
+              },
+              "finding": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "finding",
+              "decision"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "headSha": {
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "comments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "line": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "side": {
+                "anyOf": [
+                  {
+                    "const": "LEFT",
+                    "type": "string"
+                  },
+                  {
+                    "const": "RIGHT",
+                    "type": "string"
+                  }
+                ]
+              },
+              "start_line": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "line",
+              "side",
+              "body"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "commit_id": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "event": {
+          "const": "COMMENT",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "commit_id",
+        "body",
+        "comments"
+      ],
+      "type": "object"
+    },
+    "payloadHash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "pr": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "review": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "review",
+    "pr",
+    "headSha",
+    "brief",
+    "drafts",
+    "payload",
+    "payloadHash",
+    "approvalToken"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ambrosio">
+  <rect width="64" height="64" rx="16" fill="#18233a" />
+  <path d="M32 10 51 48H41l-3-7H26l-3 7H13L32 10Zm0 17-3 7h6l-3-7Z" fill="#75e0c2" />
+  <circle cx="50" cy="14" r="4" fill="#f5bd5c" />
+</svg>

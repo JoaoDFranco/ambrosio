@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: core/refute-debate-agent
+version: 1.0.0
+description: Challenges a claim in short, cited turns. Each turn has at most ninety words, one citation at least, and a debate has at most three rounds.
+license: Apache-2.0
+category: Debater/Refuter
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags:
+  - area:debate
+repoTags: []
+requiredPorts: []
+storageScope: ephemeral
+brainIngest: none
+spec:
+  lane: interactive
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - pitfall
+      - decision
+    scope: from-claim
+    maxTokens: 8000
+  tools:
+    shell:
+      allow: []
+      deny:
+        - git push
+        - gh pr
+        - curl
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.debate-claim@1
+  outputs:
+    - path: turns.json
+      schema: ambrosio.debate-turns@1
+  budgets:
+    maxTurns: 6
+    timeoutSec: 600
+  evals: ''

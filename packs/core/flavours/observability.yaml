@@ -1,0 +1,52 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/observability
+  version: 1.0.0
+  description: Observability follow-up for signals, dashboards, monitors, and runbooks.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: signals
+      heading: Signals
+      required: true
+      format: bullets
+    - key: dashboards
+      heading: Dashboards
+      required: true
+      format: links
+    - key: monitors
+      heading: Monitors
+      required: true
+      format: bullets
+    - key: runbook_links
+      heading: Runbook links
+      required: true
+      format: links
+  rules:
+    - title-is-imperative
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/observability-01.json
+      - exemplars/observability-02.json
+    antiExamples:
+      - exemplars/observability-anti-01.json
+  workflow: null # Writing-only ticket flavour; no automated workflow.

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Starter defaults: the license, the default ticket tracker, the agent harness and local models.
+
+license: Apache-2.0
+
+tickets:
+  defaultProvider: local_md
+  optionalProviders:
+    - github-issues
+    - linear
+    - trello
+
+harness:
+  default: opencode
+
+localModels:
+  runtime: ollama
+  # Profiles name a model family only. The install step picks and downloads a verified build.
+  profiles:
+    - family: qwen
+    - family: llama
+    - family: gemma

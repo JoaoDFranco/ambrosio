@@ -1,0 +1,29 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/scope-description
+memoryType: meta
+schema:
+  required: [scope, description, owners]
+  properties:
+    scope: { type: string }
+    description: { type: string }
+    owners: { type: array }
+verification:
+  method: source
+# A scope description is reviewed yearly.
+halfLifeDays: 365
+verificationMode: truth
+ordering: none
+timePrecisionRule: default-instant
+outcomeContractRequired: false
+# Several descriptions can cover nested scopes; the one for the longest matching path prefix applies.
+prefixRule: most-specific-wins
+dok: [1]
+template: book/scope-description
+# Default chosen: no generic extractors; owners write scope descriptions directly.
+extractors: []
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

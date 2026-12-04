@@ -1,0 +1,548 @@
+{
+  "$id": "ambrosio.intake-dossier@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assumptions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptedBy": {
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "acceptedBy"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "between": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "const": "open",
+                "type": "string"
+              },
+              {
+                "const": "resolved",
+                "type": "string"
+              },
+              {
+                "pattern": "^asked:[a-zA-Z0-9_-]+$",
+                "type": "string"
+              }
+            ]
+          },
+          "suggested": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "about",
+          "between",
+          "suggested",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "depth": {
+      "anyOf": [
+        {
+          "const": "baseline",
+          "type": "string"
+        },
+        {
+          "const": "standard",
+          "type": "string"
+        },
+        {
+          "const": "deep",
+          "type": "string"
+        }
+      ]
+    },
+    "depthReasons": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "const": "verified",
+                "type": "string"
+              },
+              {
+                "const": "supported",
+                "type": "string"
+              },
+              {
+                "const": "inferred",
+                "type": "string"
+              },
+              {
+                "const": "disputed",
+                "type": "string"
+              },
+              {
+                "const": "stale",
+                "type": "string"
+              }
+            ]
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "const": "code-behaviour",
+                "type": "string"
+              },
+              {
+                "const": "configuration",
+                "type": "string"
+              },
+              {
+                "const": "decision",
+                "type": "string"
+              },
+              {
+                "const": "process",
+                "type": "string"
+              },
+              {
+                "const": "product-intent",
+                "type": "string"
+              },
+              {
+                "const": "opinion",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "type",
+          "confidence",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "gaps": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": false,
+      "properties": {
+        "brainWatermark": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "repos": {
+          "patternProperties": {
+            "^(.*)$": {
+              "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "snapshotHash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "ticketSnapshot": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketSnapshot",
+        "snapshotHash",
+        "brainWatermark",
+        "repos"
+      ],
+      "type": "object"
+    },
+    "intakeId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "const": "studio",
+          "type": "string"
+        },
+        {
+          "const": "imported",
+          "type": "string"
+        },
+        {
+          "const": "local",
+          "type": "string"
+        }
+      ]
+    },
+    "questions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "anyOf": [
+              {
+                "const": "me",
+                "type": "string"
+              },
+              {
+                "const": "reporter",
+                "type": "string"
+              },
+              {
+                "const": "owner",
+                "type": "string"
+              },
+              {
+                "const": "other",
+                "type": "string"
+              }
+            ]
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "const": "open",
+                "type": "string"
+              },
+              {
+                "const": "sent",
+                "type": "string"
+              },
+              {
+                "const": "answered",
+                "type": "string"
+              },
+              {
+                "const": "assumed",
+                "type": "string"
+              },
+              {
+                "const": "withdrawn",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "blocking",
+          "audience",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "readiness": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "definitionOfReady": {
+          "anyOf": [
+            {
+              "const": "passes",
+              "type": "string"
+            },
+            {
+              "const": "fails",
+              "type": "string"
+            }
+          ]
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "definitionOfReady",
+        "missing",
+        "blocking"
+      ],
+      "type": "object"
+    },
+    "recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "profiles": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "repos": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workKind": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "workKind",
+        "profiles",
+        "repos"
+      ],
+      "type": "object"
+    },
+    "relatedWork": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "ref": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "ref"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "ambrosio.intake-dossier@1",
+      "type": "string"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "flavour": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sections": {
+          "patternProperties": {
+            "^(.*)$": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "sources": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "sources"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "sources": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "text",
+                      "sources"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "refreshed",
+              "type": "string"
+            },
+            {
+              "const": "reconstructed",
+              "type": "string"
+            },
+            {
+              "const": "confirmed",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "flavour",
+        "status",
+        "sections"
+      ],
+      "type": "object"
+    },
+    "usage": {
+      "additionalProperties": false,
+      "properties": {
+        "minutes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "toolCalls": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "toolCalls",
+        "minutes"
+      ],
+      "type": "object"
+    },
+    "workItem": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "intakeId",
+    "workItem",
+    "origin",
+    "depth",
+    "depthReasons",
+    "inputs",
+    "spec",
+    "facts",
+    "conflicts",
+    "relatedWork",
+    "gaps",
+    "readiness",
+    "questions",
+    "assumptions",
+    "recommendation",
+    "usage",
+    "hash"
+  ],
+  "type": "object"
+}

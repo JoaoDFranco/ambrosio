@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-58whKZ0waNNDZD655AU9MUbqGQ7c+ubuzQtOdwqJ8aE='; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ex_golden</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.5;margin:1.5rem;color:#111}.cite{display:inline-block;margin:0 .25rem .25rem 0;padding:.1rem .4rem;border:1px solid #ccc;border-radius:.25rem;font-size:.85rem}.callout{padding:.75rem;border-left:4px solid #666;background:#f6f6f6}.diagram-source{white-space:pre-wrap;background:#f4f4f4;padding:.75rem}.freeform-less-trusted iframe{width:100%;min-height:12rem;border:1px solid #ccc}.notice{padding:.75rem;border:1px solid #999;background:#fff8e6}</style>
+</head>
+<body>
+<header><p class="exported-at">2026-03-28T12:00:00Z</p><p class="subject">pr: example/platform#42</p></header>
+<main>
+<section class="summary"><p>The change gates the new metric path behind a feature flag.</p><p class="cites"><span class="cite">example/analytics/email/missing-pixel-outcome-uses-legacy-open-rate@r3</span></p></section>
+<section class="diagram"><pre class="diagram-source">flowchart LR; FlagOff--&gt;Legacy; FlagOn--&gt;NewPath</pre><p class="cites"><span class="cite">anchor_flag_gate</span></p></section>
+<figure class="code"><figcaption><a href="#">example/platform/services/metrics/RateCalculator.ts @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:10-30</a></figcaption></figure>
+<section class="check"><p class="check-question">What happens when the flag is off?</p><p class="check-answer" hidden><span class="cite">example/analytics/email/missing-pixel-outcome-uses-legacy-open-rate@r3</span></p><button type="button" data-check-toggle>Show answer cites</button></section>
+</main>
+<script>(function(){document.querySelectorAll("[data-check-toggle]").forEach(function(button){button.addEventListener("click",function(){var answer=button.parentElement.querySelector(".check-answer");if(answer){answer.hidden=false;}button.hidden=true;});});})();</script>
+</body>
+</html>

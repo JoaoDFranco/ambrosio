@@ -1,0 +1,21 @@
+# Data classification levels and export rules for the core pack.
+
+policies:
+  classification:
+    blockRestricted: true
+
+classification:
+  default: internal
+  levels:
+    - key: public
+      description: Safe to share outside the organization when explicitly marked.
+    - key: internal
+      description: Default for engineering work inside the organization.
+    - key: confidential
+      description: Sensitive business or operational detail; excluded from exports unless allowed.
+    - key: restricted
+      description: Must never be stored, prompted, or exported through Ambrosio.
+
+export:
+  allowConfidential: false
+  description: Confidential content stays out of exports unless a specific export enables allowConfidential.

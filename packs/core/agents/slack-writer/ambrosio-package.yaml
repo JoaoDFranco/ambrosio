@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: slack-writer
+version: 0.1.0
+description: Drafts Outbox Slack messages from allowlisted destinations only. Never posts or sets
+  payload hash, status or approval tokens; scans for secrets, personal data and customer
+  identifiers.
+license: Apache-2.0
+category: Communicator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: low
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - decision
+      - finding
+      - pitfall
+    scope: from-slack-writer-input
+    maxTokens: 8000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.slack-writer-input@1
+  outputs:
+    - path: outbox-draft.json
+      schema: ambrosio.slack-outbox-draft@1
+  budgets:
+    maxTurns: 15
+    timeoutSec: 600
+  evals: evals/

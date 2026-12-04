@@ -1,0 +1,18 @@
+[
+  {
+    "id": 7001,
+    "body": "Looks good to me.",
+    "created_at": "2026-01-15T10:01:00Z",
+    "user": {
+      "login": "ada-example"
+    }
+  },
+  {
+    "id": 7002,
+    "body": "Needs a design pass.\n\n<!-- ambrosio:idem:earlier-key -->",
+    "created_at": "2026-01-15T10:02:00Z",
+    "user": {
+      "login": "grace-example"
+    }
+  }
+]

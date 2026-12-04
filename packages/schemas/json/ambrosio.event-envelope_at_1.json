@@ -1,0 +1,306 @@
+{
+  "$id": "ambrosio.event-envelope@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "aggregate": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "aggregateId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "occurredAt": {
+      "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+      "type": "string"
+    },
+    "payload": {},
+    "type": {
+      "anyOf": [
+        {
+          "const": "source.ingested",
+          "type": "string"
+        },
+        {
+          "const": "proposal.created",
+          "type": "string"
+        },
+        {
+          "const": "proposal.decided",
+          "type": "string"
+        },
+        {
+          "const": "ku.revised",
+          "type": "string"
+        },
+        {
+          "const": "ticket.validated",
+          "type": "string"
+        },
+        {
+          "const": "ticket.published",
+          "type": "string"
+        },
+        {
+          "const": "ticket.placed",
+          "type": "string"
+        },
+        {
+          "const": "ticket.drifted",
+          "type": "string"
+        },
+        {
+          "const": "work.created",
+          "type": "string"
+        },
+        {
+          "const": "work.imported",
+          "type": "string"
+        },
+        {
+          "const": "work.state_changed",
+          "type": "string"
+        },
+        {
+          "const": "intake.started",
+          "type": "string"
+        },
+        {
+          "const": "intake.source_read",
+          "type": "string"
+        },
+        {
+          "const": "intake.question_asked",
+          "type": "string"
+        },
+        {
+          "const": "intake.answered",
+          "type": "string"
+        },
+        {
+          "const": "intake.confirmed",
+          "type": "string"
+        },
+        {
+          "const": "dossier.stale",
+          "type": "string"
+        },
+        {
+          "const": "plan.proposed",
+          "type": "string"
+        },
+        {
+          "const": "plan.approved",
+          "type": "string"
+        },
+        {
+          "const": "plan.stale",
+          "type": "string"
+        },
+        {
+          "const": "agent_request.recorded",
+          "type": "string"
+        },
+        {
+          "const": "run.started",
+          "type": "string"
+        },
+        {
+          "const": "run.step.started",
+          "type": "string"
+        },
+        {
+          "const": "run.step.completed",
+          "type": "string"
+        },
+        {
+          "const": "run.completed",
+          "type": "string"
+        },
+        {
+          "const": "run.cancelled",
+          "type": "string"
+        },
+        {
+          "const": "gate.requested",
+          "type": "string"
+        },
+        {
+          "const": "gate.decided",
+          "type": "string"
+        },
+        {
+          "const": "note.added",
+          "type": "string"
+        },
+        {
+          "const": "pr.detected",
+          "type": "string"
+        },
+        {
+          "const": "pr.synced",
+          "type": "string"
+        },
+        {
+          "const": "pr.dependency_changed",
+          "type": "string"
+        },
+        {
+          "const": "review.completed",
+          "type": "string"
+        },
+        {
+          "const": "finding.verdict",
+          "type": "string"
+        },
+        {
+          "const": "external_review.drafted",
+          "type": "string"
+        },
+        {
+          "const": "external_review.posted",
+          "type": "string"
+        },
+        {
+          "const": "retrospective.completed",
+          "type": "string"
+        },
+        {
+          "const": "blueprint.published",
+          "type": "string"
+        },
+        {
+          "const": "agent.installed",
+          "type": "string"
+        },
+        {
+          "const": "agent.trusted",
+          "type": "string"
+        },
+        {
+          "const": "reference.proposed",
+          "type": "string"
+        },
+        {
+          "const": "reference.decided",
+          "type": "string"
+        },
+        {
+          "const": "maintenance.report",
+          "type": "string"
+        },
+        {
+          "const": "dream.completed",
+          "type": "string"
+        },
+        {
+          "const": "digest.created",
+          "type": "string"
+        },
+        {
+          "const": "claim.checked",
+          "type": "string"
+        },
+        {
+          "const": "sweep.completed",
+          "type": "string"
+        },
+        {
+          "const": "outbox.sent",
+          "type": "string"
+        },
+        {
+          "const": "approval.issued",
+          "type": "string"
+        },
+        {
+          "const": "approval.consumed",
+          "type": "string"
+        },
+        {
+          "const": "ecosystem.scanned",
+          "type": "string"
+        },
+        {
+          "const": "export.created",
+          "type": "string"
+        },
+        {
+          "const": "proposal.discarded_invalid",
+          "type": "string"
+        },
+        {
+          "const": "ku.contested",
+          "type": "string"
+        },
+        {
+          "const": "changeset.staged",
+          "type": "string"
+        },
+        {
+          "const": "changeset.published",
+          "type": "string"
+        },
+        {
+          "const": "changeset.reverted",
+          "type": "string"
+        },
+        {
+          "const": "source.event_recorded",
+          "type": "string"
+        },
+        {
+          "const": "source.purged",
+          "type": "string"
+        },
+        {
+          "const": "ecosystem.restored",
+          "type": "string"
+        },
+        {
+          "const": "dream.stage_checkpointed",
+          "type": "string"
+        },
+        {
+          "const": "signal.received",
+          "type": "string"
+        },
+        {
+          "const": "brain.promoted",
+          "type": "string"
+        },
+        {
+          "const": "project.created",
+          "type": "string"
+        },
+        {
+          "const": "project.handoff_saved",
+          "type": "string"
+        },
+        {
+          "const": "unit.classification_raised",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "aggregate",
+    "aggregateId",
+    "occurredAt",
+    "actor",
+    "payload"
+  ],
+  "type": "object"
+}

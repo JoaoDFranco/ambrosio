@@ -1,0 +1,34 @@
+{
+  "transitions": [
+    {
+      "id": "11",
+      "name": "Back to To Do",
+      "to": {
+        "name": "To Do",
+        "statusCategory": {
+          "key": "new"
+        }
+      }
+    },
+    {
+      "id": "21",
+      "name": "Send to review",
+      "to": {
+        "name": "In Review",
+        "statusCategory": {
+          "key": "indeterminate"
+        }
+      }
+    },
+    {
+      "id": "31",
+      "name": "Finish",
+      "to": {
+        "name": "Done",
+        "statusCategory": {
+          "key": "done"
+        }
+      }
+    }
+  ]
+}

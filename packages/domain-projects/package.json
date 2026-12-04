@@ -1,0 +1,19 @@
+{
+  "name": "@ambrosio/domain-projects",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/domain-projects",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/book-compiler": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  }
+}

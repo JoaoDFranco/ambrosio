@@ -1,0 +1,89 @@
+{
+  "name": "@ambrosio/adapters",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./postgres": "./src/postgres/index.ts",
+    "./tickets": "./src/tickets/index.ts",
+    "./github": "./src/github/index.ts",
+    "./harnesses": "./src/harnesses/index.ts",
+    "./git": "./src/git/index.ts",
+    "./slack": "./src/slack/index.ts",
+    "./signals": "./src/signals/index.ts",
+    "./models": "./src/models/index.ts",
+    "./local-models": "./src/local-models/index.ts",
+    "./eval": "./src/eval/index.ts",
+    "./secrets": "./src/secrets/index.ts",
+    "./system": "./src/system/index.ts",
+    "./fs": "./src/fs/index.ts",
+    "./docker": "./src/docker/index.ts",
+    "./sql": "./src/sql/index.ts",
+    "./sidecar": "./src/sidecar/index.ts",
+    "./skill-gate": "./src/skill-gate/index.ts",
+    "./federation": "./src/federation/index.ts",
+    "./scip-ast": "./src/scip-ast/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/adapters",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-blueprints": "workspace:*",
+    "@ambrosio/app-collab": "workspace:*",
+    "@ambrosio/app-eval": "workspace:*",
+    "@ambrosio/app-federation": "workspace:*",
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/app-knowledge": "workspace:*",
+    "@ambrosio/app-learning": "workspace:*",
+    "@ambrosio/app-packs": "workspace:*",
+    "@ambrosio/app-platform": "workspace:*",
+    "@ambrosio/app-projects": "workspace:*",
+    "@ambrosio/app-reviews": "workspace:*",
+    "@ambrosio/app-tickets": "workspace:*",
+    "@ambrosio/app-work": "workspace:*",
+    "@ambrosio/book-compiler": "workspace:*",
+    "@ambrosio/domain-collab": "workspace:*",
+    "@ambrosio/domain-federation": "workspace:*",
+    "@ambrosio/domain-knowledge": "workspace:*",
+    "@ambrosio/domain-platform": "workspace:*",
+    "@ambrosio/domain-projects": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/renderers": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@ambrosio/sensor-dsl": "workspace:*",
+    "@sinclair/typebox": "^0.34.33",
+    "@types/mdast": "^4.0.4",
+    "@types/pg": "^8.15.4",
+    "@types/turndown": "^5.0.5",
+    "age-encryption": "^0.2.3",
+    "kysely": "^0.28.2",
+    "node-sql-parser": "^5.3.9",
+    "pg": "^8.16.0",
+    "pino": "^9.7.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "tar": "^7.4.3",
+    "turndown": "^7.2.0",
+    "unified": "^11.0.5",
+    "yaml": "^2.8.0"
+  },
+  "optionalDependencies": {
+    "kafkajs": "^2.2.4",
+    "nats": "^2.29.2",
+    "onnxruntime-node": "^1.21.0"
+  },
+  "ambrosio": {
+    "barrelExclude": [
+      "./src/tickets/*/*"
+    ],
+    "barrelOwners": {
+      "PgEvalRunRepository": "./src/postgres/repositories/eval-runs-repo.ts",
+      "REDACTED_PLACEHOLDER": "./src/secrets/keychain.ts",
+      "SecretRedactor": "./src/secrets/keychain.ts",
+      "isLoopbackBaseUrl": "./src/local-models/loopback-and-runtime-monitor.ts"
+    }
+  }
+}

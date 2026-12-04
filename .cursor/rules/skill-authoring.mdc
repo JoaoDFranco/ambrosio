@@ -1,0 +1,13 @@
+---
+description: Rules for writing SKILL.md files in Ambrosio agent packages
+globs: packs/**/SKILL.md
+alwaysApply: false
+---
+
+Follow [docs/skill-authoring.md](../../docs/skill-authoring.md) when creating or editing a skill.
+
+- Skills are self-contained and shareable: no ticket ids, spec section numbers, rule codes or
+  planning references; state each rule in plain words.
+- Frontmatter `name` equals the folder; sections are Role, Inputs, Procedure, Output contract,
+  Constraints, Failure handling; copy the guide's baseline blocks instead of linking packages.
+- Run `pnpm check:references` before handing off.

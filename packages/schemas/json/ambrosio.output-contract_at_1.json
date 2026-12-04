@@ -1,0 +1,21 @@
+{
+  "$id": "ambrosio.output-contract@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "minLength": 1,
+      "pattern": "^(?!.*\\.\\.)(?:[^/\\0]+(?:/[^/\\0]+)*)?$",
+      "type": "string"
+    },
+    "schema": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "schema"
+  ],
+  "type": "object"
+}

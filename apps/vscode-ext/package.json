@@ -1,0 +1,78 @@
+{
+  "name": "@ambrosio/vscode-ext",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "displayName": "Ambrosio",
+  "description": "Changed-hunk markers, WHAT and WHY hovers and follow-up questions from a local Ambrosio server.",
+  "publisher": "ambrosio",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ambrosio.connect",
+        "title": "Ambrosio: Connect to local server"
+      },
+      {
+        "command": "ambrosio.disconnect",
+        "title": "Ambrosio: Disconnect and forget token"
+      },
+      {
+        "command": "ambrosio.selectWorkspace",
+        "title": "Ambrosio: Select workspace"
+      },
+      {
+        "command": "ambrosio.askFollowUp",
+        "title": "Ambrosio: Ask a follow-up question"
+      },
+      {
+        "command": "ambrosio.lockPreference",
+        "title": "Ambrosio: Lock as my preference"
+      },
+      {
+        "command": "ambrosio.openCockpit",
+        "title": "Ambrosio: Open console"
+      },
+      {
+        "command": "ambrosio.toggleHoverTab",
+        "title": "Ambrosio: Switch hover tab (WHAT or WHY)"
+      }
+    ],
+    "configuration": {
+      "title": "Ambrosio",
+      "properties": {
+        "ambrosio.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3000",
+          "markdownDescription": "Loopback URL of the Ambrosio server. Only `http://127.0.0.1:<port>` and `http://[::1]:<port>` are accepted."
+        },
+        "ambrosio.workspace": {
+          "type": "string",
+          "default": "",
+          "description": "Workspace slug the extension talks to. Leave empty to use the default workspace."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project apps-vscode-ext",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.99.0",
+    "tsup": "^8.5.0"
+  }
+}

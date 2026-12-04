@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    command: ['postgres', '-c', 'max_connections=200', '-c', 'log_min_error_statement=panic']
+    environment:
+      POSTGRES_USER: ambrosio_bootstrap
+      POSTGRES_PASSWORD: ${AMBROSIO_BOOTSTRAP_PASSWORD:?Set AMBROSIO_BOOTSTRAP_PASSWORD in .env}
+      POSTGRES_DB: ${AMBROSIO_DB_NAME:?Set AMBROSIO_DB_NAME in .env}
+      AMBROSIO_OWNER_PASSWORD: ${AMBROSIO_OWNER_PASSWORD:?Set AMBROSIO_OWNER_PASSWORD in .env}
+      AMBROSIO_APP_PASSWORD: ${AMBROSIO_APP_PASSWORD:?Set AMBROSIO_APP_PASSWORD in .env}
+      AMBROSIO_SQL_RO_PASSWORD: ${AMBROSIO_SQL_RO_PASSWORD:?Set AMBROSIO_SQL_RO_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:${AMBROSIO_DB_PORT:?Set AMBROSIO_DB_PORT in .env}:5432'
+    volumes:
+      - ambrosio-pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  backup:
+    image: pgvector/pgvector:pg17
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: '5432'
+      PGUSER: ambrosio_owner
+      PGPASSWORD: ${AMBROSIO_OWNER_PASSWORD:?Set AMBROSIO_OWNER_PASSWORD in .env}
+      PGDATABASE: ${AMBROSIO_DB_NAME:?Set AMBROSIO_DB_NAME in .env}
+    volumes:
+      - ${AMBROSIO_BACKUP_DIR:-${AMBROSIO_HOME}/backups}:/backups
+    entrypoint: ['/bin/sh', '-ec']
+    command:
+      - 'stamp="$$(date -u +%Y%m%dT%H%M%SZ)"; pg_dump --format=custom --no-owner --file="/backups/ambrosio-$${PGDATABASE}-$${stamp}.dump"'
+    restart: 'no'
+
+  flyway:
+    image: flyway/flyway:11-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backup:
+        condition: service_completed_successfully
+    environment:
+      FLYWAY_CONFIG_FILES: /flyway/conf/flyway.toml
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/${AMBROSIO_DB_NAME:?Set AMBROSIO_DB_NAME in .env}
+      FLYWAY_USER: ambrosio_owner
+      FLYWAY_PASSWORD: ${AMBROSIO_OWNER_PASSWORD:?Set AMBROSIO_OWNER_PASSWORD in .env}
+    volumes:
+      - ./db/flyway.toml:/flyway/conf/flyway.toml:ro
+      - ./db/migrations:/flyway/sql:ro
+    command: ['migrate']
+    restart: 'no'
+
+  sandbox-image:
+    image: ${AMBROSIO_SANDBOX_IMAGE:-ambrosio-sandbox:local}
+    build:
+      context: ./docker/sandbox
+      args:
+        SANDBOX_BASE_IMAGE: ${AMBROSIO_SANDBOX_BASE_IMAGE:-node:22-bookworm-slim}
+    profiles: ['build-only']
+
+volumes:
+  ambrosio-pgdata:

@@ -1,0 +1,27 @@
+{
+  "name": "@ambrosio/app-tickets",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-tickets",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/domain-tickets": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@sinclair/typebox": "^0.34.33"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "TicketDraftStatus": "./src/studio.ts"
+    }
+  }
+}

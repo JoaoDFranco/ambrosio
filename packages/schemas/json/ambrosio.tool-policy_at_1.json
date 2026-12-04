@@ -1,0 +1,105 @@
+{
+  "$id": "ambrosio.tool-policy@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "forbiddenFlags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "mcp": {
+      "additionalProperties": false,
+      "properties": {
+        "allow": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "server": {
+                "minLength": 1,
+                "pattern": "^[^*]+$",
+                "type": "string"
+              },
+              "tool": {
+                "minLength": 1,
+                "pattern": "^[^*]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "server",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "allow"
+      ],
+      "type": "object"
+    },
+    "network": {
+      "type": "boolean"
+    },
+    "runId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "shell": {
+      "additionalProperties": false,
+      "properties": {
+        "allow": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deny": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "allow",
+        "deny"
+      ],
+      "type": "object"
+    },
+    "stepId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "type": "number"
+    },
+    "writeRoots": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "writeServers": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "runId",
+    "stepId",
+    "shell",
+    "mcp",
+    "network",
+    "writeRoots",
+    "forbiddenFlags"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Vendor-neutral starter pack for a fresh open-source install: no paid keys and no organisation ids.
+# Default ticket provider, harness and local models are set in starter.yaml.
+
+apiVersion: ambrosio/v2
+kind: Pack
+metadata:
+  id: oss-starter
+  version: 1.0.0
+  visibility: public
+spec:
+  requires:
+    ambrosio: '>=2.0.0'
+  dependsOn:
+    - core
+  layer: org
+  locked: []
+  contents:
+    - starter.yaml
+    - brainlifts
+    - books

@@ -1,0 +1,11 @@
+{
+  "errors": [
+    {
+      "message": "Something odd happened",
+      "extensions": {
+        "code": "INTERNAL_ERROR"
+      }
+    }
+  ],
+  "data": null
+}

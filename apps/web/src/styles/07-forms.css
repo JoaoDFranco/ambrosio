@@ -1,0 +1,194 @@
+/* Form fields, Radix controls, and validation affordances. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.field-label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+  letter-spacing: var(--tracking-ui);
+}
+
+.field-required {
+  color: var(--c-danger);
+  margin-inline-start: var(--sp-1);
+}
+
+.field-hint {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.field-error {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-danger);
+}
+
+.input,
+.textarea,
+.select-trigger {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--sp-2) var(--sp-4);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--r-sm);
+  background-color: var(--c-input);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-ui);
+  transition:
+    border-color var(--dur-instant) var(--ease-out),
+    box-shadow var(--dur-instant) var(--ease-out);
+}
+
+.textarea {
+  min-height: calc(var(--control-h) * 2);
+  resize: vertical;
+  line-height: var(--lh-base);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--c-text-muted);
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.select-trigger:focus-visible {
+  box-shadow: var(--ring);
+}
+
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'],
+.select-trigger[aria-invalid='true'] {
+  border-color: var(--c-danger);
+}
+
+.select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  cursor: pointer;
+}
+
+.select-content {
+  z-index: var(--z-pop);
+  min-width: var(--sp-16);
+  padding: var(--sp-2);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--r-md);
+  background-color: var(--c-surface);
+  box-shadow: var(--sh-pop);
+  color: var(--c-text);
+}
+
+.select-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+  cursor: pointer;
+  outline: none;
+}
+
+.select-item[data-highlighted] {
+  background-color: var(--c-accent-a10);
+  color: var(--c-text-strong);
+}
+
+.select-item[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  width: calc(var(--control-h) + var(--sp-4));
+  height: calc(var(--control-h) - var(--sp-4));
+  padding: var(--sp-1);
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--r-pill);
+  background-color: var(--c-input);
+  cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-out);
+}
+
+.switch[data-state='checked'] {
+  background-color: color-mix(in srgb, var(--c-accent) 35%, var(--c-input));
+  border-color: color-mix(in srgb, var(--c-accent) 55%, var(--c-border));
+}
+
+.switch[data-state='unchecked'] {
+  background-color: var(--c-input);
+}
+
+.switch[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.switch-thumb {
+  display: block;
+  width: calc(var(--control-h) - var(--sp-6));
+  height: calc(var(--control-h) - var(--sp-6));
+  border-radius: var(--r-pill);
+  background-color: var(--c-text-muted);
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.switch[data-state='checked'] .switch-thumb {
+  transform: translateX(calc(var(--control-h) - var(--sp-8)));
+  background-color: var(--c-accent);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--control-h) - var(--sp-4));
+  height: calc(var(--control-h) - var(--sp-4));
+  border: var(--bw) solid var(--c-border);
+  border-radius: var(--r-xs);
+  background-color: var(--c-input);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-instant) var(--ease-out),
+    border-color var(--dur-instant) var(--ease-out);
+}
+
+.checkbox[data-state='checked'],
+.checkbox[data-state='indeterminate'] {
+  background-color: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+.checkbox[data-state='unchecked'] {
+  background-color: var(--c-input);
+}
+
+.checkbox[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.checkbox-indicator {
+  color: var(--c-on-accent);
+  font-size: var(--fs-xs);
+  line-height: 1;
+}

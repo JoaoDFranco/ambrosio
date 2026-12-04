@@ -1,0 +1,1 @@
+{"key":"clarifier/ref/blocking-questions@r1","agents":["clarifier"],"layer":"public","kind":"pitfall","body":"Treat scope, acceptance criteria, ownership, and conflicting instructions as blocking when sources disagree.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"import"},"status":"active","weight":0.45,"usage":{"injected":0,"cited":0}}

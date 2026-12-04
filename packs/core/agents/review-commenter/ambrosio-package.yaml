@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: review-commenter
+version: 0.1.0
+description: Drafts colleague-review inline comments and a summary from kept findings, owner notes
+  and the brief. Use read-only in ask mode; Ambrosio posts COMMENT reviews with disclosure after
+  approval.
+license: Apache-2.0
+category: Communicator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - finding
+      - convention
+      - pitfall
+    scope: from-review-commenter-input
+    maxTokens: 14000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-commenter-input@1
+  outputs:
+    - path: comment-drafts.json
+      schema: ambrosio.review-comment-drafts@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 900
+  evals: evals/

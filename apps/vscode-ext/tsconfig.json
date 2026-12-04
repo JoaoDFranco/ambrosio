@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vscode", "node"],
+    "incremental": true,
+    "tsBuildInfoFile": "../../node_modules/.cache/tsbuildinfo/apps-vscode-ext.tsbuildinfo"
+  },
+  "include": ["src", "test", "tsup.config.ts"]
+}

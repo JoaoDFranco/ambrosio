@@ -1,0 +1,54 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/documentation
+  version: 1.0.0
+  description: Documentation update with audience, outline, and acceptance criteria.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: audience
+      heading: Audience
+      required: true
+      format: short
+    - key: affected_slab_topics
+      heading: Affected Slab topics
+      required: true
+      format: bullets
+    - key: outline
+      heading: Outline
+      required: true
+      format: bullets
+    - key: acceptance_criteria
+      heading: Acceptance criteria
+      required: true
+      format: checklist
+  rules:
+    - title-is-imperative
+    - acceptance-criteria-are-checklist
+    - one-testable-item-per-line
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/documentation-01.json
+      - exemplars/documentation-02.json
+    antiExamples:
+      - exemplars/documentation-anti-01.json
+  workflow: doc-writing

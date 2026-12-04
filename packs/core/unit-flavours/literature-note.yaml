@@ -1,0 +1,35 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/literature-note
+memoryType: meta
+schema:
+  required: [citation, quote, note, applicability]
+  properties:
+    citation:
+      type: object
+      required: [work, chapter, page]
+      properties:
+        work: { type: string }
+        chapter: { type: string }
+        page: { type: string }
+    quote: { type: string }
+    note: { type: string }
+    applicability: { type: string }
+verification:
+  method: source
+halfLifeDays: 365
+verificationMode: truth
+ordering: none
+timePrecisionRule: default-instant
+outcomeContractRequired: false
+dok: [1, 2]
+template: book/literature-note
+# Default chosen: extract only from sources that state this flavour directly.
+extractors: [doc]
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand].
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

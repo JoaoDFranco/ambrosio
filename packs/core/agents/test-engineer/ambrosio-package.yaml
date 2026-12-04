@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: test-engineer
+version: 0.1.0
+description: Adds tests per the test-pyramid rubric through the production path and writes
+  test-report.md. Use in agent mode after implementation when acceptance criteria need cited test
+  coverage.
+license: Apache-2.0
+category: Implementer
+writingStandard: ASD-STE100
+preferredModelRole: opus_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: fast-coder
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - code-map
+      - pitfall
+      - finding
+    scope: from-approved-plan
+    maxTokens: 18000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+        - git status
+        - git add
+        - git commit
+        - pnpm
+        - npm
+        - node
+        - python
+        - python3
+        - make
+        - java
+        - mvn
+        - gradle
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.implementation-plan@1
+  outputs:
+    - path: test-report.md
+      schema: ambrosio.agent-test-report@1
+  budgets:
+    maxTurns: 70
+    timeoutSec: 4800
+  evals: evals/

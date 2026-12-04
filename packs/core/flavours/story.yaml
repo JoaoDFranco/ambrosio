@@ -1,0 +1,63 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/story
+  version: 1.0.0
+  description: User-facing story with proposed solution and explicit out-of-scope items.
+spec:
+  target:
+    kind: Story
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: background
+      heading: Background
+      required: true
+      format: paragraph
+    - key: goal_and_consumer_value
+      heading: Goal and consumer value
+      required: true
+      format: paragraph
+    - key: proposed_solution
+      heading: Proposed solution
+      required: true
+      format: paragraph
+    - key: acceptance_criteria
+      heading: Acceptance criteria
+      required: true
+      format: checklist
+    - key: out_of_scope
+      heading: Out of scope
+      required: true
+      format: bullets
+    - key: dependencies
+      heading: Dependencies
+      required: false
+      format: bullets
+  rules:
+    - title-is-imperative
+    - acceptance-criteria-are-checklist
+    - one-testable-item-per-line
+    - no-placeholder-text
+    - has-out-of-scope
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/story-01.json
+      - exemplars/story-02.json
+    antiExamples:
+      - exemplars/story-anti-01.json
+  workflow: feature-task

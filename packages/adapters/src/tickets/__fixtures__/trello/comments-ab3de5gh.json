@@ -1,0 +1,26 @@
+[
+  {
+    "id": "act001",
+    "date": "2026-01-15T10:01:00.000Z",
+    "type": "commentCard",
+    "data": {
+      "text": "Looks good to me."
+    },
+    "memberCreator": {
+      "id": "m1",
+      "fullName": "Ada Example"
+    }
+  },
+  {
+    "id": "act002",
+    "date": "2026-01-15T10:02:00.000Z",
+    "type": "commentCard",
+    "data": {
+      "text": "Needs a design pass.\n\n<!-- ambrosio:idem:earlier-key -->"
+    },
+    "memberCreator": {
+      "id": "m1",
+      "fullName": "Grace Example"
+    }
+  }
+]

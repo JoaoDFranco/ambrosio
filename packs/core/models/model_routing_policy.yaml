@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0
+# Routing policy for frontier tasks: each task kind names its preferred frontier model role, the
+# reasoning effort, and the local tier used when no frontier model is available. The critic rules keep
+# an author and its critic in different model families. Concrete models are mapped in models.yaml.
+apiVersion: ambrosio/v2
+kind: ModelRoutingPolicy
+spec:
+  routes:
+    - taskKind: long_context_graph_spec
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: multi_doc_drift
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: repo_bootstrap
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: root_cause_analysis
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: cwe_security_audit
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: skill_intent_audit
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: batch_dream_synthesis
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: pattern_mining
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: formal_schema_proof
+      preferredRole: carbon_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: repo_coding_refactor
+      preferredRole: opus_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: test_generation
+      preferredRole: opus_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: fixer_round
+      preferredRole: opus_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: ui_browser_artifact
+      preferredRole: opus_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: interactive_hover_debate
+      preferredRole: opus_max
+      reasoningEffort: max
+      localFallbackTier: L2
+    - taskKind: rubber_duck
+      preferredRole: opus_max
+      reasoningEffort: max
+      localFallbackTier: L2
+  critic:
+    familyRule: different-from-author
+    minLocalCriticParameterBillions: 27
+    order:
+      - rule: frontier-other-family
+        description: Prefer a frontier cloud model from a family that differs from the author.
+      - rule: verified-local-large
+        description: Pair a frontier author with a verified local open-weight model of at least the minimum size from another family.
+      - rule: local-only-multi-family
+        description: When no frontier model is installed, pair verified local models from different families.
+        banner: '[LOCAL-ONLY ROUTE]'
+      - rule: single-family-fallback
+        description: When only one family exists, reuse it and show the banner.
+        banner: '[SINGLE-FAMILY FALLBACK]'
+    reasoningEffort:
+      frontier: max
+      local: high
+  banners:
+    frontierFallback: '[FRONTIER FALLBACK]'
+    localOnly: '[LOCAL-ONLY ROUTE]'
+    singleFamilyFallback: '[SINGLE-FAMILY FALLBACK]'
+  airgap:
+    suppressCloudRoutes: true
+    appliesTo:
+      - air-gapped workspaces
+      - external sidecar work
+    route: local-l2-then-local-l1
+    banner: '[LOCAL-ONLY ROUTE]'

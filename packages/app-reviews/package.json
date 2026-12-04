@@ -1,0 +1,33 @@
+{
+  "name": "@ambrosio/app-reviews",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/app-reviews",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/app-kit": "workspace:*",
+    "@ambrosio/domain-reviews": "workspace:*",
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*",
+    "@ambrosio/sensor-dsl": "workspace:*",
+    "@sinclair/typebox": "^0.34.33"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "BLOCKER_COMMENT_MARKER": "./src/ports/github.ts",
+      "GitHubPort": "./src/ports/github.ts",
+      "PrRef": "./src/ports/github.ts",
+      "PrRepository": "./src/ports/github.ts",
+      "ReviewBundle": "./src/ports/review-agents.ts",
+      "ReviewPorts": "./src/ports/review-agents.ts"
+    }
+  }
+}

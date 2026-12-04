@@ -1,0 +1,8 @@
+{
+  "id": 9,
+  "name": "DEMO Flow",
+  "type": "kanban",
+  "location": {
+    "projectKey": "DEMO"
+  }
+}

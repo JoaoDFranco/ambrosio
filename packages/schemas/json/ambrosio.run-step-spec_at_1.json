@@ -1,0 +1,229 @@
+{
+  "$id": "ambrosio.run-step-spec@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "blueprint": {
+      "additionalProperties": false,
+      "properties": {
+        "compiledHash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "compiledHash"
+      ],
+      "type": "object"
+    },
+    "budgets": {
+      "additionalProperties": false,
+      "properties": {
+        "maxCostUsd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "maxTurns": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "timeoutSec": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "timeoutSec"
+      ],
+      "type": "object"
+    },
+    "contextPackPath": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "thinking": {
+          "anyOf": [
+            {
+              "const": "low",
+              "type": "string"
+            },
+            {
+              "const": "medium",
+              "type": "string"
+            },
+            {
+              "const": "high",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "outputs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "minLength": 1,
+            "pattern": "^(?!.*\\.\\.)(?:[^/\\0]+(?:/[^/\\0]+)*)?$",
+            "type": "string"
+          },
+          "schema": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "schema"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "prompt": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "toolPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "forbiddenFlags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mcp": {
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "server": {
+                    "minLength": 1,
+                    "pattern": "^[^*]+$",
+                    "type": "string"
+                  },
+                  "tool": {
+                    "minLength": 1,
+                    "pattern": "^[^*]+$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "server",
+                  "tool"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "allow"
+          ],
+          "type": "object"
+        },
+        "network": {
+          "type": "boolean"
+        },
+        "runId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shell": {
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "deny": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "allow",
+            "deny"
+          ],
+          "type": "object"
+        },
+        "stepId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "type": "number"
+        },
+        "writeRoots": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "writeServers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "version",
+        "runId",
+        "stepId",
+        "shell",
+        "mcp",
+        "network",
+        "writeRoots",
+        "forbiddenFlags"
+      ],
+      "type": "object"
+    },
+    "worktreePath": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "worktreePath",
+    "blueprint",
+    "model",
+    "prompt",
+    "contextPackPath",
+    "outputs",
+    "budgets",
+    "toolPolicy"
+  ],
+  "type": "object"
+}

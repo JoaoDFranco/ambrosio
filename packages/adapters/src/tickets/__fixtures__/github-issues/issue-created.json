@@ -1,0 +1,21 @@
+{
+  "id": 9000021,
+  "node_id": "I_kwDOExample21",
+  "number": 21,
+  "html_url": "https://github.com/example-org/example-repo/issues/21",
+  "title": "New work",
+  "body": "Details here.\n\n<!-- ambrosio:idem:idem-1 -->",
+  "state": "open",
+  "state_reason": null,
+  "labels": [
+    {
+      "id": 100,
+      "name": "ambrosio"
+    }
+  ],
+  "assignee": null,
+  "milestone": null,
+  "created_at": "2026-01-10T09:00:00Z",
+  "updated_at": "2026-01-15T12:00:00Z",
+  "type": null
+}

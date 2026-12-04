@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: reviewer-docs-sync
+version: 0.1.0
+description: Checks guidance files and PR body sections when conventions change. Deterministic
+  template checks run before lens judgement; read-only ask mode only.
+license: Apache-2.0
+category: Reviewer
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: reviewer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics:
+    - rubrics/docs-sync.yaml
+  context:
+    knowledgeFlavours:
+      - convention
+      - check
+      - source
+    scope: from-diff
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-bundle@1
+  outputs:
+    - path: findings.json
+      schema: ambrosio.review-findings@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 900
+  evals: evals/

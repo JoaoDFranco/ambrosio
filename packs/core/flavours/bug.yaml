@@ -1,0 +1,64 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/bug
+  version: 1.0.0
+  description: Bug report with reproduction, impact, and regression test expectations.
+spec:
+  target:
+    kind: Bug
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: summary
+      heading: Summary
+      required: true
+      format: paragraph
+    - key: observed_vs_expected
+      heading: Observed vs expected
+      required: true
+      format: paragraph
+    - key: reproduction
+      heading: Reproduction
+      required: true
+      format: bullets
+    - key: impact
+      heading: Impact
+      required: true
+      format: paragraph
+    - key: suspected_cause
+      heading: Suspected cause
+      required: false
+      format: paragraph
+    - key: fix_approach
+      heading: Fix approach
+      required: true
+      format: paragraph
+    - key: regression_test
+      heading: Regression test
+      required: true
+      format: paragraph
+  rules:
+    - title-is-imperative
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/bug-01.json
+      - exemplars/bug-02.json
+    antiExamples:
+      - exemplars/bug-anti-01.json
+  workflow: bugfix

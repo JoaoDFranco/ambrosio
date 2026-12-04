@@ -1,0 +1,193 @@
+{
+  "$id": "ambrosio.ecosystem-manifest-entry@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alwaysOnTokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "bytes": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "const": "keep",
+              "type": "string"
+            },
+            {
+              "const": "merge",
+              "type": "string"
+            },
+            {
+              "const": "move",
+              "type": "string"
+            },
+            {
+              "const": "archive",
+              "type": "string"
+            },
+            {
+              "const": "remove",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duplicateGroup": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "const": "skill",
+          "type": "string"
+        },
+        {
+          "const": "rule",
+          "type": "string"
+        },
+        {
+          "const": "agent",
+          "type": "string"
+        },
+        {
+          "const": "hook",
+          "type": "string"
+        },
+        {
+          "const": "mcp-server",
+          "type": "string"
+        },
+        {
+          "const": "guidance",
+          "type": "string"
+        },
+        {
+          "const": "command",
+          "type": "string"
+        },
+        {
+          "const": "plugin",
+          "type": "string"
+        },
+        {
+          "const": "extension",
+          "type": "string"
+        },
+        {
+          "const": "settings",
+          "type": "string"
+        },
+        {
+          "const": "env-name",
+          "type": "string"
+        }
+      ]
+    },
+    "lastModified": {
+      "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+      "type": "string"
+    },
+    "mcpWriteTools": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "onDemandTokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "const": "me",
+          "type": "string"
+        },
+        {
+          "const": "repo",
+          "type": "string"
+        }
+      ]
+    },
+    "path": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "const": "global",
+          "type": "string"
+        },
+        {
+          "const": "repo",
+          "type": "string"
+        }
+      ]
+    },
+    "tool": {
+      "anyOf": [
+        {
+          "const": "cursor",
+          "type": "string"
+        },
+        {
+          "const": "claude-code",
+          "type": "string"
+        },
+        {
+          "const": "codex",
+          "type": "string"
+        },
+        {
+          "const": "gemini",
+          "type": "string"
+        },
+        {
+          "const": "other",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "required": [
+    "path",
+    "kind",
+    "tool",
+    "scope",
+    "owner",
+    "bytes",
+    "alwaysOnTokens",
+    "onDemandTokens",
+    "duplicateGroup",
+    "mcpWriteTools",
+    "lastModified",
+    "decision"
+  ],
+  "type": "object"
+}

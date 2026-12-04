@@ -1,0 +1,1 @@
+{"key":"planner/ref/pr-stack-order@r1","agents":["planner"],"layer":"public","kind":"check","body":"Order PR stack dependencies migration-before-code-before-cleanup when the spec touches schema or flags.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.4,"usage":{"injected":0,"cited":0}}

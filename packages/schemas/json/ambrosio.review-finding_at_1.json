@@ -1,0 +1,694 @@
+{
+  "$id": "ambrosio.review-finding@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "class": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "const": "ticket-conformance",
+              "type": "string"
+            },
+            {
+              "const": "correctness",
+              "type": "string"
+            },
+            {
+              "const": "behaviour-preservation",
+              "type": "string"
+            },
+            {
+              "const": "tests-fidelity",
+              "type": "string"
+            },
+            {
+              "const": "error-handling",
+              "type": "string"
+            },
+            {
+              "const": "security-privacy",
+              "type": "string"
+            },
+            {
+              "const": "data-migrations",
+              "type": "string"
+            },
+            {
+              "const": "performance",
+              "type": "string"
+            },
+            {
+              "const": "rollout-flags",
+              "type": "string"
+            },
+            {
+              "const": "conventions-taste",
+              "type": "string"
+            },
+            {
+              "const": "design-maintainability",
+              "type": "string"
+            },
+            {
+              "const": "docs-sync",
+              "type": "string"
+            },
+            {
+              "const": "observability",
+              "type": "string"
+            },
+            {
+              "const": "policy-compliance",
+              "type": "string"
+            }
+          ]
+        },
+        "fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "headSha": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "humanVerdict": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "const": "accepted",
+                  "type": "string"
+                },
+                {
+                  "const": "false_positive",
+                  "type": "string"
+                },
+                {
+                  "const": "pre_existing",
+                  "type": "string"
+                },
+                {
+                  "const": "handled_in_stack",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "additionalProperties": false,
+          "properties": {
+            "endLine": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "startLine": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "startLine",
+            "endLine"
+          ],
+          "type": "object"
+        },
+        "policyVersion": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "ref": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "round": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scenario": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "const": "important",
+              "type": "string"
+            },
+            {
+              "const": "nit",
+              "type": "string"
+            },
+            {
+              "const": "pre_existing",
+              "type": "string"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "open",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            }
+          ]
+        },
+        "verifier": {
+          "additionalProperties": false,
+          "properties": {
+            "agree": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "checkedBy": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "votes": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "votes",
+            "agree",
+            "checkedBy"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "round",
+        "headSha",
+        "policyVersion",
+        "dimension",
+        "severity",
+        "class",
+        "location",
+        "claim",
+        "scenario",
+        "references",
+        "humanVerdict",
+        "status"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "class": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "const": "ticket-conformance",
+              "type": "string"
+            },
+            {
+              "const": "correctness",
+              "type": "string"
+            },
+            {
+              "const": "behaviour-preservation",
+              "type": "string"
+            },
+            {
+              "const": "tests-fidelity",
+              "type": "string"
+            },
+            {
+              "const": "error-handling",
+              "type": "string"
+            },
+            {
+              "const": "security-privacy",
+              "type": "string"
+            },
+            {
+              "const": "data-migrations",
+              "type": "string"
+            },
+            {
+              "const": "performance",
+              "type": "string"
+            },
+            {
+              "const": "rollout-flags",
+              "type": "string"
+            },
+            {
+              "const": "conventions-taste",
+              "type": "string"
+            },
+            {
+              "const": "design-maintainability",
+              "type": "string"
+            },
+            {
+              "const": "docs-sync",
+              "type": "string"
+            },
+            {
+              "const": "observability",
+              "type": "string"
+            },
+            {
+              "const": "policy-compliance",
+              "type": "string"
+            }
+          ]
+        },
+        "fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "headSha": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "humanVerdict": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "const": "accepted",
+                  "type": "string"
+                },
+                {
+                  "const": "false_positive",
+                  "type": "string"
+                },
+                {
+                  "const": "pre_existing",
+                  "type": "string"
+                },
+                {
+                  "const": "handled_in_stack",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "additionalProperties": false,
+          "properties": {
+            "endLine": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "startLine": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "startLine",
+            "endLine"
+          ],
+          "type": "object"
+        },
+        "policyVersion": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "ref": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "round": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scenario": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "const": "important",
+              "type": "string"
+            },
+            {
+              "const": "nit",
+              "type": "string"
+            },
+            {
+              "const": "pre_existing",
+              "type": "string"
+            }
+          ]
+        },
+        "status": {
+          "const": "verified",
+          "type": "string"
+        },
+        "verifier": {
+          "additionalProperties": false,
+          "properties": {
+            "agree": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "checkedBy": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "votes": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "votes",
+            "agree",
+            "checkedBy"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "round",
+        "headSha",
+        "policyVersion",
+        "dimension",
+        "severity",
+        "class",
+        "location",
+        "claim",
+        "scenario",
+        "references",
+        "humanVerdict",
+        "status",
+        "verifier"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "class": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "const": "ticket-conformance",
+              "type": "string"
+            },
+            {
+              "const": "correctness",
+              "type": "string"
+            },
+            {
+              "const": "behaviour-preservation",
+              "type": "string"
+            },
+            {
+              "const": "tests-fidelity",
+              "type": "string"
+            },
+            {
+              "const": "error-handling",
+              "type": "string"
+            },
+            {
+              "const": "security-privacy",
+              "type": "string"
+            },
+            {
+              "const": "data-migrations",
+              "type": "string"
+            },
+            {
+              "const": "performance",
+              "type": "string"
+            },
+            {
+              "const": "rollout-flags",
+              "type": "string"
+            },
+            {
+              "const": "conventions-taste",
+              "type": "string"
+            },
+            {
+              "const": "design-maintainability",
+              "type": "string"
+            },
+            {
+              "const": "docs-sync",
+              "type": "string"
+            },
+            {
+              "const": "observability",
+              "type": "string"
+            },
+            {
+              "const": "policy-compliance",
+              "type": "string"
+            }
+          ]
+        },
+        "fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "headSha": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "humanVerdict": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "const": "accepted",
+                  "type": "string"
+                },
+                {
+                  "const": "false_positive",
+                  "type": "string"
+                },
+                {
+                  "const": "pre_existing",
+                  "type": "string"
+                },
+                {
+                  "const": "handled_in_stack",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "additionalProperties": false,
+          "properties": {
+            "endLine": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "startLine": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "startLine",
+            "endLine"
+          ],
+          "type": "object"
+        },
+        "policyVersion": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "ref": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "ref"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "round": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scenario": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "const": "important",
+              "type": "string"
+            },
+            {
+              "const": "nit",
+              "type": "string"
+            },
+            {
+              "const": "pre_existing",
+              "type": "string"
+            }
+          ]
+        },
+        "status": {
+          "const": "dropped",
+          "type": "string"
+        },
+        "verifier": {
+          "additionalProperties": false,
+          "properties": {
+            "agree": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "checkedBy": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "votes": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "votes",
+            "agree",
+            "checkedBy"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "round",
+        "headSha",
+        "policyVersion",
+        "dimension",
+        "severity",
+        "class",
+        "location",
+        "claim",
+        "scenario",
+        "references",
+        "humanVerdict",
+        "status",
+        "verifier"
+      ],
+      "type": "object"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[KU example/analytics/email/missing-pixel-outcome-uses-legacy-open-rate@r3 | business-rule | human-confirmed | verified 2026-10-27]
+When an emailSend event has no pixelInjectionOutcome, use the legacy open-rate calculation. Never treat a missing outcome as Omit.
+Why: legacy and pre-enablement events omit the field, and there is no backfill.
+Evidence: PROJ-123, Background.

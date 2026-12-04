@@ -1,0 +1,24 @@
+[
+  {
+    "number": 12,
+    "title": "Add retry to sync",
+    "state": "OPEN",
+    "isDraft": false,
+    "headRefName": "feature/retry",
+    "baseRefName": "main",
+    "headRefOid": "1111111111111111111111111111111111111111",
+    "updatedAt": "2026-01-15T09:30:00Z",
+    "url": "https://github.com/example-org/example-repo/pull/12"
+  },
+  {
+    "number": 13,
+    "title": "Docs touch-up",
+    "state": "OPEN",
+    "isDraft": true,
+    "headRefName": "docs/touch-up",
+    "baseRefName": "main",
+    "headRefOid": "2222222222222222222222222222222222222222",
+    "updatedAt": "2026-01-16T10:00:00Z",
+    "url": "https://github.com/example-org/example-repo/pull/13"
+  }
+]

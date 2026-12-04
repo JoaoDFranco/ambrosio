@@ -1,0 +1,290 @@
+{
+  "$id": "ambrosio.blueprint-manifest@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "ambrosio/v1",
+      "type": "string"
+    },
+    "kind": {
+      "const": "Blueprint",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "role",
+        "description"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "additionalProperties": false,
+          "properties": {
+            "maxCostUsd": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxTurns": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "timeoutSec": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "timeoutSec"
+          ],
+          "type": "object"
+        },
+        "context": {
+          "additionalProperties": false,
+          "properties": {
+            "knowledgeFlavours": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "maxTokens": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "knowledgeFlavours",
+            "scope",
+            "maxTokens"
+          ],
+          "type": "object"
+        },
+        "evals": {
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schema"
+          ],
+          "type": "object"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "lane": {
+          "anyOf": [
+            {
+              "const": "interactive",
+              "type": "string"
+            },
+            {
+              "const": "background",
+              "type": "string"
+            }
+          ]
+        },
+        "modelClass": {
+          "anyOf": [
+            {
+              "const": "fast-coder",
+              "type": "string"
+            },
+            {
+              "const": "planner",
+              "type": "string"
+            },
+            {
+              "const": "writer",
+              "type": "string"
+            },
+            {
+              "const": "deep-reasoner",
+              "type": "string"
+            },
+            {
+              "const": "reviewer",
+              "type": "string"
+            },
+            {
+              "const": "verifier",
+              "type": "string"
+            }
+          ]
+        },
+        "outputs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "schema": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "schema"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "rubrics": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "runtime": {
+          "items": {
+            "anyOf": [
+              {
+                "const": "cursor-sdk-local",
+                "type": "string"
+              },
+              {
+                "const": "cursor-cli",
+                "type": "string"
+              },
+              {
+                "const": "cursor-cloud",
+                "type": "string"
+              },
+              {
+                "const": "claude-code",
+                "type": "string"
+              },
+              {
+                "const": "manual",
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "thinking": {
+          "anyOf": [
+            {
+              "const": "low",
+              "type": "string"
+            },
+            {
+              "const": "medium",
+              "type": "string"
+            },
+            {
+              "const": "high",
+              "type": "string"
+            }
+          ]
+        },
+        "tools": {
+          "additionalProperties": false,
+          "properties": {
+            "mcp": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "network": {
+              "type": "boolean"
+            },
+            "shell": {
+              "additionalProperties": false,
+              "properties": {
+                "allow": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "deny": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "allow",
+                "deny"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "shell",
+            "mcp",
+            "network"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "lane",
+        "modelClass",
+        "thinking",
+        "runtime",
+        "instructions",
+        "skills",
+        "rubrics",
+        "context",
+        "tools",
+        "inputs",
+        "outputs",
+        "budgets",
+        "evals"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

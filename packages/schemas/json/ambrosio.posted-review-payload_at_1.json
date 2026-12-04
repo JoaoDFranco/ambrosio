@@ -1,0 +1,67 @@
+{
+  "$id": "ambrosio.posted-review-payload@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "body": {
+      "type": "string"
+    },
+    "comments": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "line": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "const": "LEFT",
+                "type": "string"
+              },
+              {
+                "const": "RIGHT",
+                "type": "string"
+              }
+            ]
+          },
+          "start_line": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "line",
+          "side",
+          "body"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "commit_id": {
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+      "type": "string"
+    },
+    "event": {
+      "const": "COMMENT",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event",
+    "commit_id",
+    "body",
+    "comments"
+  ],
+  "type": "object"
+}

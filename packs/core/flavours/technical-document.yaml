@@ -1,0 +1,58 @@
+apiVersion: ambrosio/v1
+kind: TicketFlavour
+metadata:
+  key: core/technical-document
+  version: 1.0.0
+  description: First ticket of an epic that captures the technical document plan.
+spec:
+  target:
+    kind: Task
+    requiredFields: [components, estimate]
+    iteration:
+      allowBacklog: false
+  title:
+    style: imperative
+    maxLength: 120
+  sections:
+    - key: goal
+      heading: Goal
+      required: true
+      format: paragraph
+    - key: requirements_answered
+      heading: Requirements answered
+      required: true
+      format: bullets
+    - key: document_link
+      heading: Document link
+      required: true
+      format: links
+    - key: review_plan
+      heading: Review plan
+      required: true
+      format: paragraph
+    - key: acceptance_criteria
+      heading: Acceptance criteria
+      required: true
+      format: checklist
+  rules:
+    - title-is-imperative
+    - acceptance-criteria-are-checklist
+    - one-testable-item-per-line
+    - no-placeholder-text
+    - has-estimate
+  granularity:
+    maxAcceptanceCriteria: 8
+    # Default chosen: split thresholds when the authoring standard is silent on this flavour.
+    splitWhen:
+      - multiple-deployables
+      - multiple-team-dependencies
+      - multiple-repositories
+      - not-one-reviewable-pr
+  writer:
+    blueprint: ticket-writer
+    exemplars:
+      - exemplars/technical-document-01.json
+      - exemplars/technical-document-02.json
+    antiExamples:
+      - exemplars/technical-document-anti-01.json
+  workflow: doc-writing

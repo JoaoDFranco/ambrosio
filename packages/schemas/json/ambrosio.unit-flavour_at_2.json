@@ -1,0 +1,255 @@
+{
+  "$id": "ambrosio.unit-flavour@2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "curationReviewDays": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "dataSemantics": {
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "required"
+      ],
+      "type": "object"
+    },
+    "dok": {
+      "items": {
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "extractors": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "halfLifeDays": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "key": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+      "type": "string"
+    },
+    "liftTiers": {
+      "items": {
+        "anyOf": [
+          {
+            "const": "T1",
+            "type": "string"
+          },
+          {
+            "const": "T2",
+            "type": "string"
+          },
+          {
+            "const": "T3",
+            "type": "string"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "memoryType": {
+      "anyOf": [
+        {
+          "const": "episodic",
+          "type": "string"
+        },
+        {
+          "const": "semantic",
+          "type": "string"
+        },
+        {
+          "const": "procedural",
+          "type": "string"
+        },
+        {
+          "const": "normative",
+          "type": "string"
+        },
+        {
+          "const": "meta",
+          "type": "string"
+        }
+      ]
+    },
+    "ordering": {
+      "anyOf": [
+        {
+          "const": "commit-sha",
+          "type": "string"
+        },
+        {
+          "const": "deployment",
+          "type": "string"
+        },
+        {
+          "const": "decision-date",
+          "type": "string"
+        },
+        {
+          "const": "schema-version",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "type": "string"
+        }
+      ]
+    },
+    "orgRole": {
+      "anyOf": [
+        {
+          "const": "position",
+          "type": "string"
+        },
+        {
+          "const": "taxonomy",
+          "type": "string"
+        },
+        {
+          "const": "routing-index",
+          "type": "string"
+        },
+        {
+          "const": "gateway",
+          "type": "string"
+        },
+        {
+          "const": "unit",
+          "type": "string"
+        }
+      ]
+    },
+    "outcomeContractRequired": {
+      "type": "boolean"
+    },
+    "prefixRule": {
+      "const": "most-specific-wins",
+      "type": "string"
+    },
+    "requiresHumanAuthorship": {
+      "type": "boolean"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "properties": {
+          "patternProperties": {
+            "^(.*)$": {}
+          },
+          "type": "object"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "required",
+        "properties"
+      ],
+      "type": "object"
+    },
+    "template": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "timePrecisionRule": {
+      "anyOf": [
+        {
+          "const": "default-instant",
+          "type": "string"
+        },
+        {
+          "const": "required",
+          "type": "string"
+        },
+        {
+          "const": "unused",
+          "type": "string"
+        }
+      ]
+    },
+    "verification": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "type": "object"
+    },
+    "verificationMode": {
+      "anyOf": [
+        {
+          "const": "truth",
+          "type": "string"
+        },
+        {
+          "const": "outcome",
+          "type": "string"
+        },
+        {
+          "const": "owner",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "memoryType",
+    "schema",
+    "verification",
+    "halfLifeDays",
+    "dok",
+    "template",
+    "extractors",
+    "verificationMode",
+    "ordering",
+    "timePrecisionRule",
+    "outcomeContractRequired"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ambrosio.ticket/story@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567891",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/story",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Story",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Show flavour exemplars in Ticket Studio",
+  "sections": {
+    "background": "Operators need consistent ticket drafting guidance.",
+    "goal_and_consumer_value": "Reduce rework by giving writers gold examples per flavour.",
+    "proposed_solution": "Ship core exemplar JSON files referenced from each flavour manifest.",
+    "acceptance_criteria": [
+      {
+        "id": "ac1",
+        "text": "Studio shows two positive exemplars per flavour."
+      }
+    ],
+    "out_of_scope": ["Imported ticket reconstruction", "Custom team flavours"],
+    "dependencies": ["Flavour registry ticket"]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal"
+}

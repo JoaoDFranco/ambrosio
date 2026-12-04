@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: ecosystem-auditor
+version: 0.1.0
+description: Compares overlapping rules and skills read-only, reporting contradictions and duplicate
+  groups with keep, merge, move, archive or remove suggestions. Never edits files or prints secret
+  config values.
+license: Apache-2.0
+category: Automator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - pitfall
+      - convention
+    scope: from-ecosystem-scan-bundle
+    maxTokens: 16000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.ecosystem-scan-bundle@1
+  outputs:
+    - path: audit-report.json
+      schema: ambrosio.ecosystem-audit-report@1
+  budgets:
+    maxTurns: 35
+    timeoutSec: 1200
+  evals: evals/

@@ -1,0 +1,103 @@
+{
+  "$id": "ambrosio.context-manifest@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bagSnapshotHash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "brainWatermark": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "budgetTokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "tokens": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "const": "ticket-spec",
+                "type": "string"
+              },
+              {
+                "const": "intake-dossier",
+                "type": "string"
+              },
+              {
+                "const": "ku",
+                "type": "string"
+              },
+              {
+                "const": "code-example",
+                "type": "string"
+              },
+              {
+                "const": "skill",
+                "type": "string"
+              },
+              {
+                "const": "rubric",
+                "type": "string"
+              },
+              {
+                "const": "reference",
+                "type": "string"
+              },
+              {
+                "const": "artifact",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "ref",
+          "tokens"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "policyBundleHash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "stepId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "usedTokens": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "stepId",
+    "budgetTokens",
+    "usedTokens",
+    "items",
+    "hash"
+  ],
+  "type": "object"
+}

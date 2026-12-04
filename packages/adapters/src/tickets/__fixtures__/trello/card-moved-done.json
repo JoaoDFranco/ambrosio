@@ -1,0 +1,42 @@
+{
+  "id": "64b000000000000000000001",
+  "name": "Add login page",
+  "desc": "## Goal\n\nUsers can sign in.",
+  "idList": "list-done",
+  "idBoard": "5f0a1b2c3d4e5f6a7b8c9d0e",
+  "labels": [
+    {
+      "id": "label-ambrosio",
+      "name": "ambrosio"
+    }
+  ],
+  "dateLastActivity": "2026-01-15T12:10:00.000Z",
+  "shortLink": "aB3dE5gH",
+  "shortUrl": "https://trello.com/c/aB3dE5gH",
+  "url": "https://trello.com/c/aB3dE5gH/1-card",
+  "pos": 1000,
+  "checklists": [
+    {
+      "id": "chk1",
+      "name": "Tasks",
+      "checkItems": [
+        {
+          "id": "item1",
+          "name": "Write the form",
+          "state": "complete"
+        },
+        {
+          "id": "item2",
+          "name": "Add validation",
+          "state": "incomplete"
+        }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "m1",
+      "fullName": "Ada Example"
+    }
+  ]
+}

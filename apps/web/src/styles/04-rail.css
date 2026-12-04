@@ -1,0 +1,83 @@
+/* Vertical icon rail navigation and resize handle. */
+
+.icon-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--rail-w);
+  min-width: var(--rail-w);
+  padding: var(--sp-4) 0;
+  gap: var(--sp-2);
+  background-color: var(--c-surface);
+  border-right: var(--bw) solid var(--c-border-subtle);
+  position: relative;
+}
+
+.icon-rail[data-side='right'] {
+  border-right: none;
+  border-left: var(--bw) solid var(--c-border-subtle);
+}
+
+.icon-rail a,
+.icon-rail button,
+.icon-rail .icon-rail-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  padding: 0;
+  border: var(--bw) solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--dur-instant) var(--ease-out),
+    background-color var(--dur-instant) var(--ease-out),
+    border-color var(--dur-instant) var(--ease-out);
+}
+
+.icon-rail a:hover,
+.icon-rail button:hover,
+.icon-rail .icon-rail-item:hover {
+  color: var(--c-text);
+  background-color: var(--c-accent-a10);
+  border-color: var(--c-border-subtle);
+}
+
+.icon-rail a[aria-current='page'],
+.icon-rail button[aria-current='page'],
+.icon-rail .icon-rail-item[aria-current='page'] {
+  color: var(--c-accent);
+  background-color: var(--c-accent-a10);
+  box-shadow: inset var(--bw-rail) 0 0 0 var(--c-accent);
+}
+
+.icon-rail[data-side='right'] a[aria-current='page'],
+.icon-rail[data-side='right'] button[aria-current='page'],
+.icon-rail[data-side='right'] .icon-rail-item[aria-current='page'] {
+  box-shadow: inset calc(-1 * var(--bw-rail)) 0 0 0 var(--c-accent);
+}
+
+.icon-rail-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--sp-3);
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.icon-rail-handle:hover {
+  background-color: var(--c-accent-a20);
+}
+
+.icon-rail[data-side='right'] .icon-rail-handle {
+  right: auto;
+  left: 0;
+}

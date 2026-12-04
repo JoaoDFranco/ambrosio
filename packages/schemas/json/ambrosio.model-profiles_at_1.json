@@ -1,0 +1,172 @@
+{
+  "$id": "ambrosio.model-profiles@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dataPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowCode": {
+          "type": "boolean"
+        },
+        "allowedClassifications": {
+          "items": {
+            "anyOf": [
+              {
+                "const": "public",
+                "type": "string"
+              },
+              {
+                "const": "internal",
+                "type": "string"
+              },
+              {
+                "const": "confidential",
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "neverSend": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "allowCode",
+        "allowedClassifications",
+        "neverSend"
+      ],
+      "type": "object"
+    },
+    "jobs": {
+      "patternProperties": {
+        "^(.*)$": {
+          "additionalProperties": false,
+          "properties": {
+            "budget": {
+              "additionalProperties": false,
+              "properties": {
+                "nightlyMinutes": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "fallback": {
+              "const": "cursor",
+              "type": "string"
+            },
+            "model": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "modelClass": {
+              "anyOf": [
+                {
+                  "const": "fast-coder",
+                  "type": "string"
+                },
+                {
+                  "const": "planner",
+                  "type": "string"
+                },
+                {
+                  "const": "writer",
+                  "type": "string"
+                },
+                {
+                  "const": "deep-reasoner",
+                  "type": "string"
+                },
+                {
+                  "const": "reviewer",
+                  "type": "string"
+                },
+                {
+                  "const": "verifier",
+                  "type": "string"
+                }
+              ]
+            },
+            "params": {
+              "patternProperties": {
+                "^(.*)$": {}
+              },
+              "type": "object"
+            },
+            "provider": {
+              "anyOf": [
+                {
+                  "const": "cursor",
+                  "type": "string"
+                },
+                {
+                  "const": "local",
+                  "type": "string"
+                },
+                {
+                  "const": "api",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "required": [
+            "provider"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "providers": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "additionalProperties": false,
+          "properties": {
+            "approvedProviderRequired": {
+              "type": "boolean"
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled",
+            "approvedProviderRequired"
+          ],
+          "type": "object"
+        },
+        "local": {
+          "additionalProperties": false,
+          "properties": {
+            "baseUrl": {
+              "pattern": "^https?://(?:127\\.0\\.0\\.1|localhost|\\[::1\\])(?::[0-9]{1,5})?(?:/[^\\s]*)?$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "baseUrl"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "jobs",
+    "dataPolicy",
+    "providers"
+  ],
+  "type": "object"
+}

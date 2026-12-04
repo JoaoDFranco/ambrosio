@@ -1,0 +1,31 @@
+# Quality bar: atomic, scoped, sourced (evidence quote and locator, or explicit human authorship), verifiable, dated, explained,
+# not duplicated, classified (restricted content is rejected), readable by an outsider, typed.
+
+key: core/pitfall
+memoryType: procedural
+schema:
+  required: [trap, symptom, safeApproach]
+  properties:
+    trap: { type: string }
+    symptom: { type: string }
+    safeApproach: { type: string }
+    preconditions: { type: string }
+    expectedObservation: { type: string }
+    failureCondition: { type: string }
+verification:
+  method: last-successful-use
+halfLifeDays: 90
+verificationMode: outcome
+ordering: commit-sha
+timePrecisionRule: default-instant
+outcomeContractRequired: true
+dok: [2]
+template: book/pitfall
+# Default chosen: extract only from sources that state this flavour directly.
+extractors: [pr-diff, doc]
+# Curation: staleness review, contradiction scan, duplicates, and orphans weekly;
+# deprecation [weekly, on-demand].
+# Default chosen: weekly staleness review is 7 days.
+curationReviewDays: 7
+# Machine statements need a human decision before acceptance.
+requiresHumanAuthorship: false

@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: sql-analyst
+version: 0.1.0
+description: Drafts one read-only SELECT with a mandatory row limit from allowlisted tables and
+  cited brain units. Never executes SQL or targets production customer-data stores; refuses writes
+  and disallowed tables.
+license: Apache-2.0
+category: Investigator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: planner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - code-map
+      - data-asset
+      - metric-definition
+      - query-example
+      - pitfall
+    scope: from-sql-analyst-input
+    maxTokens: 10000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.sql-analyst-input@1
+  outputs:
+    - path: query-draft.json
+      schema: ambrosio.sql-query-draft@1
+  budgets:
+    maxTurns: 20
+    timeoutSec: 600
+  evals: evals/

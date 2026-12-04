@@ -1,0 +1,24 @@
+{
+  "name": "@ambrosio/domain-packs",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. --project packages --dir packages/domain-packs",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ambrosio/kernel": "workspace:*",
+    "@ambrosio/schemas": "workspace:*"
+  },
+  "ambrosio": {
+    "barrelOwners": {
+      "LintIssue": "./src/pack.ts",
+      "LintReport": "./src/pack.ts"
+    }
+  }
+}

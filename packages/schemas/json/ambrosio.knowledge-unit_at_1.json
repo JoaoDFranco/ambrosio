@@ -1,0 +1,849 @@
+{
+  "$id": "ambrosio.knowledge-unit@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "patternProperties": {
+            "^(.*)$": {}
+          },
+          "type": "object"
+        },
+        "classification": {
+          "anyOf": [
+            {
+              "const": "public",
+              "type": "string"
+            },
+            {
+              "const": "internal",
+              "type": "string"
+            },
+            {
+              "const": "confidential",
+              "type": "string"
+            },
+            {
+              "const": "restricted",
+              "type": "string"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "const": "verified",
+              "type": "string"
+            },
+            {
+              "const": "supported",
+              "type": "string"
+            },
+            {
+              "const": "inferred",
+              "type": "string"
+            },
+            {
+              "const": "disputed",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            }
+          ]
+        },
+        "dok": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "maximum": 4,
+              "minimum": 1,
+              "type": "integer"
+            }
+          ]
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "locator": {
+                "patternProperties": {
+                  "^(.*)$": {}
+                },
+                "type": "object"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "stance": {
+                "anyOf": [
+                  {
+                    "const": "supports",
+                    "type": "string"
+                  },
+                  {
+                    "const": "contradicts",
+                    "type": "string"
+                  },
+                  {
+                    "const": "mentions",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "locator",
+              "stance"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "flavour": {
+          "const": "question",
+          "type": "string"
+        },
+        "halfLife": {
+          "anyOf": [
+            {
+              "const": "short",
+              "type": "string"
+            },
+            {
+              "const": "medium",
+              "type": "string"
+            },
+            {
+              "const": "long",
+              "type": "string"
+            }
+          ]
+        },
+        "humanConfirmed": {
+          "type": "boolean"
+        },
+        "key": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "acceptedAt": {
+              "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+              "type": "string"
+            },
+            "acceptedBy": {
+              "type": "string"
+            },
+            "createdBy": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "createdBy",
+            "acceptedBy",
+            "acceptedAt"
+          ],
+          "type": "object"
+        },
+        "relations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "const": "refines",
+                    "type": "string"
+                  },
+                  {
+                    "const": "supports",
+                    "type": "string"
+                  },
+                  {
+                    "const": "contradicts",
+                    "type": "string"
+                  },
+                  {
+                    "const": "supersedes",
+                    "type": "string"
+                  },
+                  {
+                    "const": "depends_on",
+                    "type": "string"
+                  },
+                  {
+                    "const": "part_of",
+                    "type": "string"
+                  },
+                  {
+                    "const": "implements",
+                    "type": "string"
+                  },
+                  {
+                    "const": "example_of",
+                    "type": "string"
+                  },
+                  {
+                    "const": "applies_to",
+                    "type": "string"
+                  },
+                  {
+                    "const": "cites",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "target"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "rev": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schema": {
+          "pattern": "^ambrosio\\.ku/[a-z0-9-]+@[1-9][0-9]*$",
+          "type": "string"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "concepts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "domains": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "paths": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repos": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "services": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "domains",
+            "concepts",
+            "repos"
+          ],
+          "type": "object"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "proposed",
+              "type": "string"
+            },
+            {
+              "const": "accepted",
+              "type": "string"
+            },
+            {
+              "const": "deprecated",
+              "type": "string"
+            },
+            {
+              "const": "superseded",
+              "type": "string"
+            },
+            {
+              "const": "rejected",
+              "type": "string"
+            }
+          ]
+        },
+        "tracks": {
+          "additionalProperties": false,
+          "properties": {
+            "human": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actor": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "statement": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "statement",
+                    "actor",
+                    "model"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "machine": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actor": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "statement": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "statement",
+                    "actor",
+                    "model"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "human",
+            "machine"
+          ],
+          "type": "object"
+        },
+        "validity": {
+          "additionalProperties": false,
+          "properties": {
+            "lastVerifiedAt": {
+              "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+              "type": "string"
+            },
+            "observedAt": {
+              "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+              "type": "string"
+            },
+            "validFrom": {
+              "anyOf": [
+                {
+                  "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "validTo": {
+              "anyOf": [
+                {
+                  "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observedAt",
+            "validFrom",
+            "validTo",
+            "lastVerifiedAt"
+          ],
+          "type": "object"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "key",
+        "rev",
+        "workspace",
+        "status",
+        "confidence",
+        "humanConfirmed",
+        "classification",
+        "halfLife",
+        "scope",
+        "statement",
+        "body",
+        "tracks",
+        "evidence",
+        "validity",
+        "relations",
+        "provenance",
+        "flavour",
+        "dok"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "patternProperties": {
+            "^(.*)$": {}
+          },
+          "type": "object"
+        },
+        "classification": {
+          "anyOf": [
+            {
+              "const": "public",
+              "type": "string"
+            },
+            {
+              "const": "internal",
+              "type": "string"
+            },
+            {
+              "const": "confidential",
+              "type": "string"
+            },
+            {
+              "const": "restricted",
+              "type": "string"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "const": "verified",
+              "type": "string"
+            },
+            {
+              "const": "supported",
+              "type": "string"
+            },
+            {
+              "const": "inferred",
+              "type": "string"
+            },
+            {
+              "const": "disputed",
+              "type": "string"
+            },
+            {
+              "const": "stale",
+              "type": "string"
+            }
+          ]
+        },
+        "dok": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "locator": {
+                "patternProperties": {
+                  "^(.*)$": {}
+                },
+                "type": "object"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "stance": {
+                "anyOf": [
+                  {
+                    "const": "supports",
+                    "type": "string"
+                  },
+                  {
+                    "const": "contradicts",
+                    "type": "string"
+                  },
+                  {
+                    "const": "mentions",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "locator",
+              "stance"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "flavour": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "halfLife": {
+          "anyOf": [
+            {
+              "const": "short",
+              "type": "string"
+            },
+            {
+              "const": "medium",
+              "type": "string"
+            },
+            {
+              "const": "long",
+              "type": "string"
+            }
+          ]
+        },
+        "humanConfirmed": {
+          "type": "boolean"
+        },
+        "key": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\/[a-z0-9]+(-[a-z0-9]+)*)*$",
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "acceptedAt": {
+              "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+              "type": "string"
+            },
+            "acceptedBy": {
+              "type": "string"
+            },
+            "createdBy": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "createdBy",
+            "acceptedBy",
+            "acceptedAt"
+          ],
+          "type": "object"
+        },
+        "relations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "const": "refines",
+                    "type": "string"
+                  },
+                  {
+                    "const": "supports",
+                    "type": "string"
+                  },
+                  {
+                    "const": "contradicts",
+                    "type": "string"
+                  },
+                  {
+                    "const": "supersedes",
+                    "type": "string"
+                  },
+                  {
+                    "const": "depends_on",
+                    "type": "string"
+                  },
+                  {
+                    "const": "part_of",
+                    "type": "string"
+                  },
+                  {
+                    "const": "implements",
+                    "type": "string"
+                  },
+                  {
+                    "const": "example_of",
+                    "type": "string"
+                  },
+                  {
+                    "const": "applies_to",
+                    "type": "string"
+                  },
+                  {
+                    "const": "cites",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "target"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "rev": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schema": {
+          "pattern": "^ambrosio\\.ku/[a-z0-9-]+@[1-9][0-9]*$",
+          "type": "string"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "concepts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "domains": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "paths": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repos": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "services": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "domains",
+            "concepts",
+            "repos"
+          ],
+          "type": "object"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "proposed",
+              "type": "string"
+            },
+            {
+              "const": "accepted",
+              "type": "string"
+            },
+            {
+              "const": "deprecated",
+              "type": "string"
+            },
+            {
+              "const": "superseded",
+              "type": "string"
+            },
+            {
+              "const": "rejected",
+              "type": "string"
+            }
+          ]
+        },
+        "tracks": {
+          "additionalProperties": false,
+          "properties": {
+            "human": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actor": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "statement": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "statement",
+                    "actor",
+                    "model"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "machine": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actor": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "statement": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "statement",
+                    "actor",
+                    "model"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "human",
+            "machine"
+          ],
+          "type": "object"
+        },
+        "validity": {
+          "additionalProperties": false,
+          "properties": {
+            "lastVerifiedAt": {
+              "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+              "type": "string"
+            },
+            "observedAt": {
+              "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+              "type": "string"
+            },
+            "validFrom": {
+              "anyOf": [
+                {
+                  "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "validTo": {
+              "anyOf": [
+                {
+                  "pattern": "^(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observedAt",
+            "validFrom",
+            "validTo",
+            "lastVerifiedAt"
+          ],
+          "type": "object"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "key",
+        "rev",
+        "workspace",
+        "status",
+        "confidence",
+        "humanConfirmed",
+        "classification",
+        "halfLife",
+        "scope",
+        "statement",
+        "body",
+        "tracks",
+        "evidence",
+        "validity",
+        "relations",
+        "provenance",
+        "flavour",
+        "dok"
+      ],
+      "type": "object"
+    }
+  ]
+}

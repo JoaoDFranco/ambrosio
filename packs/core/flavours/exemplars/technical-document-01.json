@@ -1,0 +1,37 @@
+{
+  "schema": "ambrosio.ticket/technical-document@1",
+  "draftId": "018f1234-5678-7890-abcd-ef1234567891",
+  "origin": "studio",
+  "flavour": {
+    "key": "core/technical-document",
+    "version": "1.0.0"
+  },
+  "target": {
+    "provider": "local_md",
+    "container": "DEMO",
+    "kind": "Task",
+    "parentKey": "DEMO-100",
+    "boardId": "7",
+    "iterationId": "Sprint 3"
+  },
+  "title": "Write the ticket flavour architecture note",
+  "sections": {
+    "goal": "Capture the architecture for ticket flavour inheritance.",
+    "requirements_answered": ["How extends resolves", "How sectionsMode replace works"],
+    "document_link": "https://example.com/docs/ticket-flavours",
+    "review_plan": "Architecture review with platform and ticket studio owners.",
+    "acceptance_criteria": [
+      {
+        "id": "ac1",
+        "text": "Published doc lists all twelve core flavours."
+      }
+    ]
+  },
+  "references": [
+    {
+      "kind": "ku",
+      "ref": "ticket-writing@r1"
+    }
+  ],
+  "classification": "internal"
+}

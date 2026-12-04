@@ -1,0 +1,62 @@
+apiVersion: ambrosio/v1
+kind: Rubric
+metadata:
+  key: rollout-flags
+  version: 1.0.0
+  number: 9
+spec:
+  appliesTo:
+    - own
+    - colleague
+  findingsOnly: true
+  colleagueReview:
+    staticOnly: true
+    executeOptIn: review.others.execute
+    executeConstraints:
+      container: throwaway
+      network: false
+      credentials: false
+      outOfOrgPrs: staticOnlyAlways
+    agentConfigChanges:
+      reportAsFindingIn: security-privacy
+      manualReview: true
+      paths:
+        - .cursor/**
+        - AGENTS.md
+        - CLAUDE.md
+    instructionsToAgents:
+      reportAsFindingIn: security-privacy
+      neverFollow: true
+  question: Is the change contained (flag, org list, per-project rollout for hot paths), and is there a cleanup plan?
+  evidenceRequired: The flag and the rollout plan
+  checks:
+    deterministic:
+      - id: rollout-flags/flag-doc-comment
+        description: A new flag is declared with a doc comment stating what it gates, its scope, and off behaviour.
+      - id: rollout-flags/flag-sorted-order
+        description: The flag registry list remains in sorted order.
+      - id: rollout-flags/no-flag-rename
+        description: No existing flag is renamed.
+      - id: rollout-flags/flag-check-wired
+        description: Changed code paths invoke the flag check.
+      - id: rollout-flags/tests-enable-flag
+        description: Tests enable the flag explicitly.
+      - id: rollout-flags/cleanup-ticket
+        description: A cleanup ticket exists for temporary flags.
+    lens:
+      - id: rollout-flags/off-path-legacy
+        description: Agentic check that the off path preserves legacy behaviour.
+  severityGuidance:
+    important: Real defects, security issues, and policy rule failures with severity blocker.
+    nit: Minor gaps that do not block merge.
+    pre_existing: Issues already present on the base commit and not introduced by this diff.
+  falsePositiveGuards:
+    - id: common/stack-handled
+      description: A finding resolved by a later PR in the declared stack is marked handled in stack, not raised again.
+    - id: common/fingerprint-dedup
+      description: A fingerprint already posted in an earlier review round is never repeated.
+    - id: common/head-sha-bound
+      description: Findings bind to the review bundle head SHA; a new commit makes earlier verdicts stale.
+    - id: rollout-flags/no-flag-touch
+      description: When the diff does not touch flags or gated behaviour, skip flag checklist findings.
+  flagRegistryGlobs: []

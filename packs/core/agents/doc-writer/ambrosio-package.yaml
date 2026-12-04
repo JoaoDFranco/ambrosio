@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: doc-writer
+version: 0.1.0
+description: Drafts technical or documentation flavours into draft.md and draft.meta.json. Use for
+  Slab-ready drafts and RFC edit proposals; never publishes externally.
+license: Apache-2.0
+category: Implementer
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: writer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - business-rule
+      - decision
+      - literature-note
+      - concept
+    scope: from-document-brief
+    maxTokens: 16000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.document-brief@1
+  outputs:
+    - path: draft.md
+      schema: ambrosio.document-draft@1
+    - path: draft.meta.json
+      schema: ambrosio.document-draft-meta@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 1800
+  evals: evals/

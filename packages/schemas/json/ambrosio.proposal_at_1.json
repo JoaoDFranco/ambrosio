@@ -1,0 +1,372 @@
+{
+  "$id": "ambrosio.proposal@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "diff": {
+          "type": "string"
+        },
+        "dreamRunId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "eval": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "number"
+            },
+            "before": {
+              "type": "number"
+            },
+            "regressions": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "before",
+            "after",
+            "regressions"
+          ],
+          "type": "object"
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "refs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "refs"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "const": "ku_create",
+              "type": "string"
+            },
+            {
+              "const": "ku_update",
+              "type": "string"
+            },
+            {
+              "const": "ku_merge",
+              "type": "string"
+            },
+            {
+              "const": "ku_deprecate",
+              "type": "string"
+            },
+            {
+              "const": "relation",
+              "type": "string"
+            },
+            {
+              "const": "skill_delta",
+              "type": "string"
+            },
+            {
+              "const": "rubric_delta",
+              "type": "string"
+            },
+            {
+              "const": "flavour_delta",
+              "type": "string"
+            },
+            {
+              "const": "blueprint_delta",
+              "type": "string"
+            },
+            {
+              "const": "eval_case",
+              "type": "string"
+            }
+          ]
+        },
+        "op": {
+          "anyOf": [
+            {
+              "const": "ADD",
+              "type": "string"
+            },
+            {
+              "const": "UPDATE",
+              "type": "string"
+            },
+            {
+              "const": "NOOP",
+              "type": "string"
+            },
+            {
+              "const": "DEPRECATE",
+              "type": "string"
+            },
+            {
+              "const": "LINK",
+              "type": "string"
+            },
+            {
+              "const": "MERGE",
+              "type": "string"
+            },
+            {
+              "const": "SPLIT",
+              "type": "string"
+            },
+            {
+              "const": "MOVE",
+              "type": "string"
+            }
+          ]
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "riskClass": {
+          "anyOf": [
+            {
+              "const": "A",
+              "type": "string"
+            },
+            {
+              "const": "B",
+              "type": "string"
+            },
+            {
+              "const": "C",
+              "type": "string"
+            },
+            {
+              "const": "D",
+              "type": "string"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "open",
+              "type": "string"
+            },
+            {
+              "const": "accepted",
+              "type": "string"
+            },
+            {
+              "const": "rejected",
+              "type": "string"
+            },
+            {
+              "const": "superseded",
+              "type": "string"
+            }
+          ]
+        },
+        "target": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "rationale",
+        "evidence",
+        "status"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "contradictedQuote": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "diff": {
+          "type": "string"
+        },
+        "dreamRunId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "eval": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "number"
+            },
+            "before": {
+              "type": "number"
+            },
+            "regressions": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "before",
+            "after",
+            "regressions"
+          ],
+          "type": "object"
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "refs": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "refs"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "evidenceSha": {
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+          "type": "string"
+        },
+        "kind": {
+          "const": "doc_correction",
+          "type": "string"
+        },
+        "op": {
+          "anyOf": [
+            {
+              "const": "ADD",
+              "type": "string"
+            },
+            {
+              "const": "UPDATE",
+              "type": "string"
+            },
+            {
+              "const": "NOOP",
+              "type": "string"
+            },
+            {
+              "const": "DEPRECATE",
+              "type": "string"
+            },
+            {
+              "const": "LINK",
+              "type": "string"
+            },
+            {
+              "const": "MERGE",
+              "type": "string"
+            },
+            {
+              "const": "SPLIT",
+              "type": "string"
+            },
+            {
+              "const": "MOVE",
+              "type": "string"
+            }
+          ]
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "riskClass": {
+          "anyOf": [
+            {
+              "const": "A",
+              "type": "string"
+            },
+            {
+              "const": "B",
+              "type": "string"
+            },
+            {
+              "const": "C",
+              "type": "string"
+            },
+            {
+              "const": "D",
+              "type": "string"
+            }
+          ]
+        },
+        "sourceUri": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "const": "open",
+              "type": "string"
+            },
+            {
+              "const": "accepted",
+              "type": "string"
+            },
+            {
+              "const": "rejected",
+              "type": "string"
+            },
+            {
+              "const": "superseded",
+              "type": "string"
+            }
+          ]
+        },
+        "suggestedText": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "sourceUri",
+        "contradictedQuote",
+        "evidenceSha",
+        "suggestedText",
+        "target",
+        "rationale",
+        "evidence",
+        "status"
+      ],
+      "type": "object"
+    }
+  ]
+}

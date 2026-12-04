@@ -1,0 +1,1 @@
+{"key":"intake-researcher/ref/slice-budget@r1","agents":["intake-researcher"],"layer":"public","kind":"convention","body":"Stay within the assigned slice and slice budget; return gaps instead of borrowing from other slices.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.35,"usage":{"injected":0,"cited":0}}

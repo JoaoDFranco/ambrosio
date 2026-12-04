@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: improver
+version: 0.1.0
+description: "Clusters learning signals into evidence-backed proposals: bag references first,
+  versioned skill or blueprint deltas only when method is wrong, with eval before and after. Never
+  publishes or weakens gates."
+license: Apache-2.0
+category: Automator
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: background
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - pitfall
+      - convention
+      - finding
+      - business-rule
+    scope: from-improver-signals
+    maxTokens: 16000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.improver-signals@1
+  outputs:
+    - path: proposals.json
+      schema: ambrosio.improver-proposals@1
+  budgets:
+    maxTurns: 45
+    timeoutSec: 2100
+  evals: evals/

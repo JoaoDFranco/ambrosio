@@ -1,0 +1,22 @@
+{
+  "data": {
+    "cycles": {
+      "nodes": [
+        {
+          "id": "cycle-7",
+          "name": "Cycle 7",
+          "number": 7,
+          "isActive": true,
+          "isFuture": false
+        },
+        {
+          "id": "cycle-8",
+          "name": null,
+          "number": 8,
+          "isActive": false,
+          "isFuture": true
+        }
+      ]
+    }
+  }
+}

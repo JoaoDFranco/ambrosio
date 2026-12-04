@@ -1,0 +1,108 @@
+{
+  "number": 12,
+  "title": "DEMO-42 Add retry to sync",
+  "body": "Implements retries.",
+  "state": "OPEN",
+  "isDraft": false,
+  "url": "https://github.com/example-org/example-repo/pull/12",
+  "createdAt": "2026-03-20T09:00:00Z",
+  "mergedAt": null,
+  "closedAt": null,
+  "headRefName": "feature/retry",
+  "baseRefName": "main",
+  "headRefOid": "1111111111111111111111111111111111111111",
+  "baseRefOid": "3333333333333333333333333333333333333333",
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "CLEAN",
+  "reviewDecision": null,
+  "author": { "login": "example-author" },
+  "labels": { "nodes": [{ "name": "backend" }] },
+  "headCommit": {
+    "nodes": [
+      {
+        "commit": {
+          "oid": "1111111111111111111111111111111111111111",
+          "statusCheckRollup": {
+            "state": "FAILURE",
+            "contexts": {
+              "nodes": [
+                {
+                  "__typename": "CheckRun",
+                  "name": "unit",
+                  "status": "COMPLETED",
+                  "conclusion": "FAILURE",
+                  "detailsUrl": "https://example.invalid/checks/1",
+                  "isRequired": true
+                },
+                {
+                  "__typename": "StatusContext",
+                  "context": "lint",
+                  "state": "SUCCESS",
+                  "targetUrl": null
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "commits": {
+    "nodes": [
+      {
+        "commit": {
+          "oid": "1111111111111111111111111111111111111111",
+          "messageHeadline": "Add retry",
+          "committedDate": "2026-01-15T09:00:00Z"
+        }
+      }
+    ],
+    "pageInfo": { "hasNextPage": false, "endCursor": null }
+  },
+  "timelineItems": {
+    "nodes": [
+      {
+        "__typename": "HeadRefForcePushedEvent",
+        "createdAt": "2026-01-15T09:10:00Z",
+        "beforeCommit": { "oid": "4444444444444444444444444444444444444444" },
+        "afterCommit": { "oid": "1111111111111111111111111111111111111111" }
+      }
+    ],
+    "pageInfo": { "hasNextPage": false, "endCursor": null }
+  },
+  "reviews": {
+    "nodes": [
+      {
+        "databaseId": 900,
+        "state": "COMMENTED",
+        "body": "Looks fine",
+        "submittedAt": "2026-01-15T10:00:00Z",
+        "commit": { "oid": "1111111111111111111111111111111111111111" },
+        "author": { "login": "example-reviewer" }
+      }
+    ],
+    "pageInfo": { "hasNextPage": false, "endCursor": null }
+  },
+  "reviewThreads": {
+    "nodes": [
+      {
+        "id": "thread-1",
+        "path": "src/sync.ts",
+        "line": 10,
+        "isResolved": false,
+        "isOutdated": false,
+        "comments": {
+          "nodes": [
+            { "databaseId": 1, "body": "Consider a cap", "author": { "login": "example-reviewer" } }
+          ]
+        }
+      }
+    ],
+    "pageInfo": { "hasNextPage": false, "endCursor": null }
+  },
+  "comments": { "nodes": [], "pageInfo": { "hasNextPage": false, "endCursor": null } },
+  "files": {
+    "nodes": [{ "path": "src/sync.ts", "additions": 10, "deletions": 2, "changeType": "MODIFIED" }],
+    "pageInfo": { "hasNextPage": false, "endCursor": null }
+  }
+}

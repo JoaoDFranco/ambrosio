@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: review-explain
+version: 0.1.0
+description: Answers review-chat questions about findings and counterfactuals with cited final
+  blocks. Use read-only in ask mode at the pull request head; never edits the worktree or posts
+  reviews.
+license: Apache-2.0
+category: Teacher/Rubber-Duck
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: deep-reasoner
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics: []
+  context:
+    knowledgeFlavours:
+      - finding
+      - business-rule
+      - pitfall
+      - decision
+    scope: from-review-chat-turn
+    maxTokens: 16000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git log
+        - git show
+        - git diff
+      deny:
+        - git push
+        - gh
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-chat-turn@1
+  outputs:
+    - path: final-blocks.json
+      schema: ambrosio.agent-final-blocks@1
+  budgets:
+    maxTurns: 25
+    timeoutSec: 900
+  evals: evals/

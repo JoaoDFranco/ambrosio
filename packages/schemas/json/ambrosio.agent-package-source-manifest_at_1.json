@@ -1,0 +1,278 @@
+{
+  "$id": "ambrosio.agent-package-source-manifest@1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "ambrosio/v1",
+      "type": "string"
+    },
+    "kind": {
+      "const": "AgentPackage",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "contentHash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "commit": {
+                  "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "git",
+                  "type": "string"
+                },
+                "url": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "url",
+                "commit"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "commit": {
+                  "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+                  "type": "string"
+                },
+                "kind": {
+                  "anyOf": [
+                    {
+                      "const": "local",
+                      "type": "string"
+                    },
+                    {
+                      "const": "catalogue",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "description",
+        "license"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "blueprint": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "card": {
+          "additionalProperties": false,
+          "properties": {
+            "inputs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "notFor": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "outputs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "typicalCost": {
+              "additionalProperties": false,
+              "properties": {
+                "cursorUsage": {
+                  "anyOf": [
+                    {
+                      "const": "low",
+                      "type": "string"
+                    },
+                    {
+                      "const": "medium",
+                      "type": "string"
+                    },
+                    {
+                      "const": "high",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "minutes": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "minutes",
+                "cursorUsage"
+              ],
+              "type": "object"
+            },
+            "whenToUse": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "whenToUse",
+            "notFor",
+            "inputs",
+            "outputs",
+            "typicalCost"
+          ],
+          "type": "object"
+        },
+        "compat": {
+          "additionalProperties": false,
+          "properties": {
+            "ambrosio": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ambrosio"
+          ],
+          "type": "object"
+        },
+        "knowledgeBag": {
+          "additionalProperties": false,
+          "properties": {
+            "layers": {
+              "items": {
+                "anyOf": [
+                  {
+                    "const": "public",
+                    "type": "string"
+                  },
+                  {
+                    "const": "team",
+                    "type": "string"
+                  },
+                  {
+                    "const": "personal",
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "required": {
+              "const": false,
+              "type": "boolean"
+            },
+            "starter": {
+              "type": "string"
+            },
+            "tokenBudget": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "required",
+            "layers",
+            "tokenBudget"
+          ],
+          "type": "object"
+        },
+        "permissions": {
+          "additionalProperties": false,
+          "properties": {
+            "mcp": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "network": {
+              "type": "boolean"
+            },
+            "scripts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "shell": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "shell",
+            "mcp",
+            "network",
+            "scripts"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "blueprint",
+        "card",
+        "permissions",
+        "knowledgeBag",
+        "compat"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "spec",
+    "metadata"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,76 @@
+key: feature-flags
+version: 1.0.0
+description: Generic example policy bundle for feature-flag rollout discipline (org packs extend with repository-specific paths).
+
+rules:
+  - id: core-ff-001
+    title: New flag declared with doc comment
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.addsFeatureFlag
+    check:
+      deterministic: flag.hasDocComment
+      agentic: null
+    severity: blocker
+    evidenceRequired:
+      - diff-hunk
+  - id: core-ff-002
+    title: Never rename an existing feature flag
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.touchesFlagRegistry
+    check:
+      deterministic: no removed flag name reappears under a different name in the same diff
+      agentic: null
+    severity: blocker
+    evidenceRequired:
+      - diff-hunk
+  - id: core-ff-003
+    title: Changed paths call the flag check
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.changesGatedBehaviour
+    check:
+      deterministic: changed paths invoke flag.isEnabled or equivalent guard
+      agentic: null
+    severity: blocker
+    evidenceRequired:
+      - diff-hunk
+  - id: core-ff-004
+    title: Tests enable the flag explicitly
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.addsFeatureFlag
+    check:
+      deterministic: tests set flag enabled in setup
+      agentic: null
+    severity: blocker
+    evidenceRequired:
+      - test-hunk
+  - id: core-ff-005
+    title: Cleanup ticket exists for temporary flags
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.addsTemporaryFlag
+    check:
+      deterministic: ticket.linksCleanupWorkItem
+      agentic: null
+    severity: important
+    evidenceRequired:
+      - ticket-link
+  - id: core-ff-006
+    title: New flag declared in sorted order
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.addsFeatureFlag
+    check:
+      deterministic: flag registry list remains lexicographically sorted
+      agentic: null
+    severity: blocker
+    evidenceRequired:
+      - diff-hunk
+  - id: core-ff-007
+    title: Off path preserves legacy behaviour
+    source: core/policies/bundles/feature-flags
+    appliesWhen: diff.changesGatedBehaviour
+    check:
+      deterministic: null
+      agentic: Confirm that when the flag is off, behaviour matches the pre-change legacy path.
+    severity: blocker
+    evidenceRequired:
+      - diff-hunk
+      - test-or-manual-note

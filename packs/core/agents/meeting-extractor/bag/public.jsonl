@@ -1,0 +1,1 @@
+{"key":"meeting-extractor/ref/decisions-not-opinions@r1","agents":["meeting-extractor"],"layer":"public","kind":"convention","body":"Extract decisions and action items only; do not store commentary about individuals.","pointers":[],"appliesWhen":{},"origin":"machine","source":{"kind":"manual"},"status":"active","weight":0.4,"usage":{"injected":0,"cited":0}}

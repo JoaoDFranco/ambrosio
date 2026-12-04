@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: ambrosio/v2
+kind: AgentPackage
+key: reviewer-tests-fidelity
+version: 0.1.0
+description: Checks tests cover criteria via production paths without mocking the boundary under
+  test. Use read-only in ask mode for reviewing test changes or acceptance-criterion coverage.
+license: Apache-2.0
+category: Reviewer
+writingStandard: ASD-STE100
+preferredModelRole: carbon_max
+featureTags: []
+repoTags: []
+requiredPorts: []
+knowledgeBagRef: bag/public.jsonl
+storageScope: brain
+brainIngest: full
+spec:
+  lane: interactive
+  modelClass: reviewer
+  thinking: medium
+  runtime:
+    - cursor-cli
+  instructions: SKILL.md
+  skills: []
+  rubrics:
+    - rubrics/tests-fidelity.yaml
+  context:
+    knowledgeFlavours:
+      - pitfall
+      - finding
+      - code-map
+    scope: from-diff
+    maxTokens: 12000
+  tools:
+    shell:
+      allow:
+        - rg
+        - git diff
+        - git log
+        - git show
+      deny:
+        - git push
+        - gh pr
+    mcp: []
+    network: false
+  inputs:
+    schema: ambrosio.review-bundle@1
+  outputs:
+    - path: findings.json
+      schema: ambrosio.review-findings@1
+  budgets:
+    maxTurns: 40
+    timeoutSec: 900
+  evals: evals/
